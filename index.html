@@ -51,6 +51,13 @@
             100% { background-position: 0% 50%; }
         }
 
+        @keyframes colorChange {
+            0%, 100% { color: #ff2a85; text-shadow: 0 0 10px rgba(255, 42, 133, 0.5); }
+            33% { color: #00d2ff; text-shadow: 0 0 10px rgba(0, 210, 255, 0.5); }
+            66% { color: #8b5cf6; text-shadow: 0 0 10px rgba(139, 92, 246, 0.5); }
+        }
+        .dev-name-colored { font-weight: 900; animation: colorChange 4s linear infinite; }
+
         .phone {
             width: 100%;
             max-width: 480px;
@@ -264,12 +271,6 @@
             background: linear-gradient(135deg, #1b1e2e, #2b2f48);
             overflow: hidden;
         }
-        .thumb-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
         .play-overlay-btn {
             position: absolute;
             left: 50%;
@@ -459,7 +460,7 @@
         .game-title { font-size: 12px; font-weight: 700; }
         .game-rate { font-size: 11px; color: var(--text-muted); }
 
-        /* ME / Profile View (Screenshot 2 Style + Dark/Light Switch) */
+        /* ME / Profile View */
         .me-top-card {
             background: var(--bg-card);
             padding: 16px 14px;
@@ -564,7 +565,6 @@
             padding: 6px;
             font-size: 10px;
             font-weight: 700;
-            position: relative;
         }
         .mini-video-foot {
             padding: 8px;
@@ -597,9 +597,11 @@
             padding: 8px;
             background: var(--bg-soft);
             border-bottom: 1px solid var(--border-line);
+            flex-wrap: wrap;
         }
         .browser-top input {
             flex: 1;
+            min-width: 130px;
             padding: 6px 10px;
             border-radius: 8px;
             border: 1px solid var(--border-line);
@@ -654,7 +656,7 @@
             white-space: nowrap;
         }
 
-        /* Bottom Navigation (5 Tabs Matching Screenshots) */
+        /* Bottom Navigation */
         .bottom-nav {
             position: fixed;
             bottom: 0;
@@ -680,7 +682,7 @@
         .nav-tab i { font-size: 17px; }
         .nav-tab.active { color: var(--accent-red); }
 
-        /* Modals & Toast */
+        /* Modals & Contact Options */
         .modal-overlay {
             position: fixed;
             inset: 0;
@@ -702,6 +704,29 @@
             max-width: 100%;
             text-align: center;
         }
+        .dev-card-img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent-red);
+            margin-bottom: 10px;
+        }
+        .dev-socials {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin: 12px 0 14px;
+            padding: 10px;
+            border-radius: 12px;
+            background: var(--bg-soft);
+        }
+        .dev-socials a {
+            font-size: 22px;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .dev-socials a:hover { transform: scale(1.15); }
         .modal-btn {
             width: 100%;
             padding: 11px;
@@ -778,14 +803,14 @@
                 <input type="text" id="browserUrlInput" value="https://m.youtube.com" onkeydown="if(event.key==='Enter') loadBrowserUrl()" />
                 <button type="button" class="b-btn" onclick="loadBrowserUrl()">Go</button>
                 <button type="button" class="b-btn primary" onclick="grabUrlToDownloader()">Grab</button>
-                <button type="button" class="b-btn" onclick="openExternalUrl()">External</button>
+                <button type="button" class="b-btn" onclick="openExternalUrl()">Open Externally</button>
                 <button type="button" class="b-btn" onclick="closeBrowserDrawer()">✕</button>
             </div>
             <div class="browser-frame-box">
                 <iframe id="browserFrame" src="about:blank" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
             </div>
             <div class="browser-note">
-                <span>Browser limitation: কিছু ওয়েবসাইট iframe-এ চলে না।</span>
+                <span>Browser limitation: কিছু ওয়েবসাইট iframe-এ চলতে দেয় না। সেক্ষেত্রে Open Externally ব্যবহার করবে।</span>
                 <button type="button" class="b-btn primary" onclick="openExternalUrl()">Open Externally</button>
             </div>
         </div>
@@ -855,7 +880,7 @@
             <div class="section-block">
                 <div class="section-head"><span>Instant Web &amp; Game Hub</span></div>
                 <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">
-                    যেকোনো সাইট বা গেম পেজ ব্রাউজারে খুলুন। iframe ব্লক করলে <strong>Open Externally</strong> ব্যবহার করুন।
+                    Browser limitation: কিছু ওয়েবসাইট iframe-এ চলতে দেয় না। সেক্ষেত্রে Open Externally ব্যবহার করবে।
                 </p>
                 <div class="games-2col" id="allGamesGrid"></div>
             </div>
@@ -893,7 +918,7 @@
                 <div class="me-top-row">
                     <button type="button" class="signin-pill" onclick="openModal('developerModal')">
                         <i class="far fa-user"></i>
-                        <span>SHADOW JOKER</span>
+                        <span class="dev-name-colored">SHADOW JOKER</span>
                     </button>
                     <button type="button" class="theme-switch-pill" id="themeBtn" onclick="toggleTheme()">
                         <i class="fas fa-sun"></i>
@@ -911,7 +936,7 @@
 
             <div class="me-tools-grid">
                 <div class="me-tool-btn" onclick="openModal('developerModal')"><i class="fas fa-share-square"></i><span>Share</span></div>
-                <div class="me-tool-btn" onclick="openModal('developerModal')"><i class="fab fa-facebook"></i><span>Like us</span></div>
+                <div class="me-tool-btn" onclick="window.open('https://www.facebook.com/profile.php?id=61587722491550','_blank')"><i class="fab fa-facebook"></i><span>Like us</span></div>
                 <div class="me-tool-btn" onclick="showToast('App is up to date')"><i class="fas fa-arrow-circle-up"></i><span>Update</span></div>
                 <div class="me-tool-btn" onclick="openModal('telegramModal')"><i class="far fa-comment-dots"></i><span>Logs</span></div>
                 <div class="me-tool-btn" onclick="openModal('permModal')"><i class="far fa-question-circle"></i><span>Permissions</span></div>
@@ -924,7 +949,7 @@
             <div class="hot-2col" id="hotVideosGrid"></div>
         </div>
 
-        <div class="dev-footer">SHADOW DOWNLOADER PRO • MEHEBUB HASAN SHIMUL</div>
+        <div class="dev-footer">SHADOW DOWNLOADER PRO • <strong class="dev-name-colored">SHADOW JOKER</strong></div>
     </div>
 
     <!-- Bottom 5-Tab Navigation -->
@@ -950,12 +975,21 @@
         </div>
     </div>
 
-    <!-- Developer Modal -->
+    <!-- Developer & Contact Options Modal -->
     <div class="modal-overlay" id="developerModal">
         <div class="modal-card">
-            <img src="https://i.postimg.cc/Wp8HCdyG/20260403-220111.jpg" alt="Developer" style="width:84px;height:84px;border-radius:50%;object-fit:cover;margin-bottom:8px;">
-            <h3>MEHEBUB HASAN SHIMUL</h3>
-            <p style="font-size:12px;color:var(--text-muted);margin:6px 0 12px;">SHADOW JOKER • Cyber Team Help</p>
+            <img src="https://i.postimg.cc/Wp8HCdyG/20260403-220111.jpg" alt="SHADOW JOKER" class="dev-card-img">
+            <h3 class="dev-name-colored">SHADOW JOKER</h3>
+            <p style="font-size:12px;color:var(--text-muted);margin:6px 0 10px;line-height:1.45;">
+                Web Designer • AI Tools Creator • Security Learner<br>
+                <span>Cyber Team Help Admin</span>
+            </p>
+            <div class="dev-socials">
+                <a href="https://wa.me/8801950178309" target="_blank" rel="noopener noreferrer" style="color:#25D366;" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://t.me/SHADOW_JOKER_CTH" target="_blank" rel="noopener noreferrer" style="color:#0088cc;" title="Telegram"><i class="fab fa-telegram"></i></a>
+                <a href="https://www.facebook.com/profile.php?id=61587722491550" target="_blank" rel="noopener noreferrer" style="color:#1877F2;" title="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.instagram.com/shadowjoker3690" target="_blank" rel="noopener noreferrer" style="color:#E4405F;" title="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
             <button type="button" class="modal-btn secondary" onclick="closeModal('developerModal')">Close</button>
         </div>
     </div>
@@ -1029,12 +1063,11 @@ function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", mode);
     localStorage.setItem("shadow_theme_mode", mode);
     const btn = document.getElementById("themeBtn");
-    const txt = document.getElementById("themeBtnText");
-    if (btn && txt) {
+    if (btn) {
         if (mode === "dark") {
-            btn.innerHTML = '<i class="fas fa-moon"></i><span>Dark</span>';
+            btn.innerHTML = '<i class="fas fa-moon"></i><span id="themeBtnText">Dark</span>';
         } else {
-            btn.innerHTML = '<i class="fas fa-sun"></i><span>Light</span>';
+            btn.innerHTML = '<i class="fas fa-sun"></i><span id="themeBtnText">Light</span>';
         }
     }
 }
@@ -1357,7 +1390,7 @@ async function handleDownload(customTitle) {
             throw new Error("No stream returned");
         }
     } catch (err) {
-        updateTaskBanner(customTitle || url, "Gateway busy — try External", 20);
+        updateTaskBanner(customTitle || url, "Gateway busy — try Open Externally", 20);
         showToast("Gateway busy");
     } finally {
         btn.disabled = false;
@@ -1406,4 +1439,4 @@ function clearDownloadHistory() {
 })();
 </script>
 </body>
-    </html>
+                    </html>
