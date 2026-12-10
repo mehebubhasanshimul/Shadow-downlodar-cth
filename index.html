@@ -1,341 +1,605 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>SHADOW DOWNLOADER PRO</title>
     <style>
+        :root {
+            --bg-base: #070912;
+            --bg-surface: rgba(16, 20, 36, 0.78);
+            --bg-card: rgba(22, 27, 48, 0.72);
+            --bg-elevated: rgba(31, 38, 66, 0.85);
+            --text-main: #f3f6ff;
+            --text-muted: #98a2c2;
+            --border-glow: rgba(0, 255, 224, 0.24);
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --neon-cyan: #00f5d4;
+            --neon-pink: #ff2a85;
+            --neon-purple: #8b5cf6;
+            --neon-blue: #38bdf8;
+            --holo-gradient: linear-gradient(125deg, #00f5d4, #8b5cf6, #ff2a85, #38bdf8, #00f5d4);
+            --shadow-glow: 0 0 24px rgba(0, 245, 212, 0.14), 0 12px 35px rgba(0, 0, 0, 0.55);
+        }
+
+        html[data-theme="light"] {
+            --bg-base: #eef2ff;
+            --bg-surface: rgba(255, 255, 255, 0.84);
+            --bg-card: rgba(255, 255, 255, 0.78);
+            --bg-elevated: rgba(241, 245, 249, 0.92);
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-glow: rgba(124, 58, 237, 0.28);
+            --border-subtle: rgba(15, 23, 42, 0.09);
+            --neon-cyan: #0284c7;
+            --neon-pink: #db2777;
+            --neon-purple: #7c3aed;
+            --neon-blue: #2563eb;
+            --holo-gradient: linear-gradient(125deg, #0284c7, #7c3aed, #db2777, #0d9488, #0284c7);
+            --shadow-glow: 0 8px 28px rgba(124, 58, 237, 0.12), 0 10px 25px rgba(15, 23, 42, 0.08);
+        }
+
         * { margin: 0; padding: 0; box-sizing: border-box; }
+
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: #07080c;
+            background: var(--bg-base);
+            color: var(--text-main);
             display: flex;
             justify-content: center;
             align-items: flex-start;
             min-height: 100vh;
-            color: #e8eaed;
+            overflow-x: hidden;
+            position: relative;
+            transition: background 0.35s ease, color 0.35s ease;
         }
+
+        /* Animated Background Coloring & Holographic Aurora */
+        .bg-aurora {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .aurora-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(85px);
+            opacity: 0.45;
+            animation: floatAurora 14s ease-in-out infinite alternate;
+        }
+        html[data-theme="light"] .aurora-orb { opacity: 0.28; }
+        .orb-1 {
+            width: 320px; height: 320px;
+            background: radial-gradient(circle, var(--neon-cyan), transparent 70%);
+            top: -80px; left: -60px;
+        }
+        .orb-2 {
+            width: 340px; height: 340px;
+            background: radial-gradient(circle, var(--neon-pink), transparent 70%);
+            top: 25%; right: -90px;
+            animation-delay: -4s;
+        }
+        .orb-3 {
+            width: 360px; height: 360px;
+            background: radial-gradient(circle, var(--neon-purple), transparent 70%);
+            bottom: -90px; left: 10%;
+            animation-delay: -8s;
+        }
+
+        @keyframes floatAurora {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(28px, -24px) scale(1.12); }
+            100% { transform: translate(-22px, 26px) scale(0.95); }
+        }
+
+        @keyframes holoShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes textGlowPulse {
+            0%, 100% { filter: drop-shadow(0 0 8px rgba(0, 245, 212, 0.35)); }
+            50% { filter: drop-shadow(0 0 14px rgba(255, 42, 133, 0.45)); }
+        }
+
+        /* Dashboard Shell */
         .phone {
             width: 100%;
-            max-width: 480px;
+            max-width: 490px;
             min-height: 100vh;
-            background: #101118;
+            background: var(--bg-surface);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border-left: 1px solid var(--border-subtle);
+            border-right: 1px solid var(--border-subtle);
             position: relative;
-            padding-top: env(safe-area-inset-top, 16px);
+            z-index: 1;
+            padding-top: env(safe-area-inset-top, 14px);
             padding-bottom: env(safe-area-inset-bottom, 20px);
             display: flex;
             flex-direction: column;
-            box-shadow: 0 0 50px rgba(0,0,0,0.75);
+            box-shadow: var(--shadow-glow);
         }
-        .main-content { flex: 1; padding-bottom: 16px; }
 
-        /* Header */
+        .main-content { flex: 1; padding-bottom: 14px; }
+
+        /* Holographic Top Header */
         .app-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
             padding: 14px 18px;
-            background: rgba(16, 17, 24, 0.9);
-            backdrop-filter: blur(12px);
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
             position: sticky;
             top: 0;
-            z-index: 20;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
+            z-index: 25;
+            border-bottom: 1px solid var(--border-glow);
         }
+        .app-header::after {
+            content: "";
+            position: absolute;
+            left: 0; right: 0; bottom: 0;
+            height: 2px;
+            background: var(--holo-gradient);
+            background-size: 300% 300%;
+            animation: holoShift 6s ease infinite;
+        }
+
         .app-header .left { display: flex; align-items: center; gap: 11px; }
         .app-icon {
-            width: 40px; height: 40px;
-            background: linear-gradient(135deg, #6c5ce7, #a29bfe, #fd79a8);
-            border-radius: 12px;
+            width: 42px; height: 42px;
+            background: var(--holo-gradient);
+            background-size: 250% 250%;
+            animation: holoShift 5s ease infinite;
+            border-radius: 13px;
             display: flex; align-items: center; justify-content: center;
-            font-weight: 900; font-size: 18px; color: #fff;
-            box-shadow: 0 4px 16px rgba(108,92,231,0.4);
+            font-weight: 900; font-size: 19px; color: #fff;
+            box-shadow: 0 0 18px rgba(139, 92, 246, 0.45);
         }
-        .app-name { font-size: 17px; font-weight: 800; color: #f3f4f6; letter-spacing: -0.3px; }
-        .app-name span { background: linear-gradient(135deg, #a29bfe, #fd79a8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .app-sub { font-size: 11px; color: #34d399; font-weight: 500; margin-top: 1px; }
-        .header-right { display: flex; gap: 10px; }
-        .header-right .icon-btn {
+        .app-name {
+            font-size: 17px; font-weight: 900; letter-spacing: -0.3px;
+            animation: textGlowPulse 3.5s ease-in-out infinite;
+        }
+        .app-name span {
+            background: var(--holo-gradient);
+            background-size: 250% 250%;
+            animation: holoShift 5s ease infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .app-sub {
+            font-size: 11px; font-weight: 600; color: var(--neon-cyan);
+            margin-top: 2px;
+        }
+
+        .header-right { display: flex; gap: 8px; }
+        .icon-btn {
             width: 36px; height: 36px;
-            background: #1a1c26; border: 1px solid #272a38;
-            border-radius: 12px; display: flex; align-items: center; justify-content: center;
-            font-size: 15px; cursor: pointer; transition: 0.2s;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-main);
+            border-radius: 11px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 14px; cursor: pointer; transition: 0.22s;
         }
-        .header-right .icon-btn:hover { background: #232636; border-color: #6c5ce7; transform: translateY(-1px); }
+        .icon-btn:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 12px rgba(0, 245, 212, 0.25);
+            transform: translateY(-1px);
+        }
+
+        /* Dashboard KPI Strip */
+        .stats-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 12px 16px 10px;
+        }
+        .stat-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 10px 10px;
+            text-align: center;
+            transition: 0.25s;
+        }
+        .stat-box:hover { border-color: var(--border-glow); }
+        .stat-val {
+            font-size: 15px; font-weight: 800;
+            background: var(--holo-gradient);
+            background-size: 250% 250%;
+            animation: holoShift 6s ease infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .stat-lbl { font-size: 10px; color: var(--text-muted); font-weight: 600; margin-top: 2px; }
 
         /* Permission Banner */
         .perm-banner {
-            margin: 12px 16px 14px;
+            margin: 0 16px 12px;
             padding: 12px 14px;
-            background: linear-gradient(135deg, #171925, #1e2030);
-            border-radius: 15px;
-            border: 1px solid #292c3e;
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid var(--border-glow);
             display: flex; align-items: center; gap: 11px;
         }
         .perm-banner .perm-icon {
-            width: 38px; height: 38px; background: rgba(108,92,231,0.16);
-            border-radius: 11px; display: flex; align-items: center; justify-content: center; font-size: 17px;
+            width: 38px; height: 38px;
+            background: rgba(139, 92, 246, 0.16);
+            border: 1px solid rgba(139, 92, 246, 0.35);
+            border-radius: 11px;
+            display: flex; align-items: center; justify-content: center; font-size: 17px;
         }
-        .perm-banner .perm-text { flex: 1; font-size: 12px; color: #9ca3af; line-height: 1.4; }
-        .perm-banner .perm-text strong { color: #f3f4f6; font-size: 13px; }
+        .perm-banner .perm-text { flex: 1; font-size: 12px; color: var(--text-muted); line-height: 1.4; }
+        .perm-banner .perm-text strong { color: var(--text-main); font-size: 13px; }
         .perm-banner .perm-btn {
-            background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+            background: var(--holo-gradient);
+            background-size: 250% 250%;
+            animation: holoShift 5s ease infinite;
             border: none; color: #fff; padding: 8px 13px; border-radius: 10px;
             font-size: 11px; font-weight: 700; cursor: pointer; transition: 0.2s; white-space: nowrap;
         }
-        .perm-banner .perm-btn:hover { opacity: 0.92; }
-        .perm-banner .perm-btn.granted { background: rgba(52, 211, 153, 0.15); color: #34d399; border: 1px solid rgba(52,211,153,0.3); }
+        .perm-banner .perm-btn.granted {
+            background: rgba(16, 185, 129, 0.18);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            animation: none;
+        }
 
         /* Live capture status bar */
         .capture-bar {
-            margin: 0 16px 14px;
+            margin: 0 16px 12px;
             padding: 11px 14px;
-            background: linear-gradient(135deg, #280e14, #17090d);
-            border: 1px solid #3c1821;
+            background: rgba(239, 68, 68, 0.12);
+            border: 1px solid rgba(239, 68, 68, 0.35);
             border-radius: 14px;
             display: none; align-items: center; gap: 11px;
         }
         .capture-bar.active { display: flex; }
         .capture-bar .rec-dot {
             width: 11px; height: 11px; border-radius: 50%;
-            background: #ff3333; box-shadow: 0 0 10px #ff3333;
+            background: #ff2a85; box-shadow: 0 0 12px #ff2a85;
             animation: pulse 1.2s infinite;
         }
         @keyframes pulse {
             0%,100% { opacity: 1; transform: scale(1); }
             50% { opacity: 0.4; transform: scale(0.85); }
         }
-        .capture-bar .capture-text { flex: 1; font-size: 12px; color: #f87171; font-weight: 700; }
-        .capture-bar .capture-text span { color: #9ca3af; font-weight: 400; font-size: 11px; }
+        .capture-bar .capture-text { flex: 1; font-size: 12px; color: #ff6b9d; font-weight: 700; }
+        .capture-bar .capture-text span { color: var(--text-muted); font-weight: 500; font-size: 11px; }
         .capture-bar .stop-btn {
-            background: #3a1a1a; color: #f87171; border: 1px solid #572323;
+            background: rgba(239, 68, 68, 0.2); color: #ff6b9d; border: 1px solid rgba(239, 68, 68, 0.4);
             padding: 6px 11px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer;
         }
 
-        /* VidMate-Style Search & URL Bar */
+        /* Holographic Downloader Input Card */
         .search-card {
             margin: 0 16px 14px;
-            padding: 12px;
-            background: #171923;
-            border: 1px solid #252838;
+            padding: 13px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-glow);
             border-radius: 18px;
+            box-shadow: 0 0 20px rgba(0, 245, 212, 0.08);
         }
         .search-box { display: flex; gap: 8px; align-items: center; }
         .search-box input {
             flex: 1; padding: 12px 14px;
-            background: #0e1017; border: 1px solid #26293a;
-            border-radius: 13px; color: #f3f4f6; font-size: 13px; outline: none; transition: 0.2s;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: 13px; color: var(--text-main);
+            font-size: 13px; outline: none; transition: 0.2s;
         }
-        .search-box input:focus { border-color: #8b7cf6; box-shadow: 0 0 0 3px rgba(108,92,231,0.15); }
-        .search-box input::placeholder { color: #565b6e; }
+        .search-box input:focus {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 12px rgba(0, 245, 212, 0.22);
+        }
+        .search-box input::placeholder { color: var(--text-muted); opacity: 0.75; }
+
         .paste-btn {
             padding: 0 12px; height: 42px;
-            background: #202332; border: 1px solid #2e3247;
-            border-radius: 12px; color: #c4c7ce; font-size: 11px; font-weight: 700;
+            background: var(--bg-elevated); border: 1px solid var(--border-subtle);
+            border-radius: 12px; color: var(--text-main); font-size: 11px; font-weight: 700;
             cursor: pointer; transition: 0.2s; white-space: nowrap;
         }
-        .paste-btn:hover { background: #292d40; color: #fff; }
+        .paste-btn:hover { border-color: var(--neon-purple); }
+
         .search-box .dl-btn {
-            width: 46px; height: 42px;
-            background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+            width: 48px; height: 42px;
+            background: var(--holo-gradient);
+            background-size: 250% 250%;
+            animation: holoShift 4.5s ease infinite;
             border: none; border-radius: 12px; color: #fff;
-            font-size: 17px; font-weight: 700; cursor: pointer; transition: 0.2s;
-            box-shadow: 0 4px 12px rgba(108,92,231,0.35);
+            font-size: 17px; font-weight: 800; cursor: pointer; transition: 0.2s;
+            box-shadow: 0 0 16px rgba(255, 42, 133, 0.35);
         }
-        .search-box .dl-btn:hover { transform: translateY(-1px); opacity: 0.95; }
+        .search-box .dl-btn:hover { transform: translateY(-1px) scale(1.02); }
         .search-box .dl-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
-        /* Quality / Mode Pills */
         .quick-toolbar {
             display: flex; align-items: center; justify-content: space-between;
             margin-top: 10px; padding-top: 10px;
-            border-top: 1px solid rgba(255,255,255,0.05);
+            border-top: 1px solid var(--border-subtle);
             gap: 8px; flex-wrap: wrap;
         }
         .quality-pills { display: flex; gap: 6px; }
         .q-pill {
-            padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: 600;
-            background: #11131b; color: #8c92a4; border: 1px solid #222536;
-            cursor: pointer; transition: 0.2s;
+            padding: 5px 10px; border-radius: 9px; font-size: 11px; font-weight: 700;
+            background: var(--bg-elevated); color: var(--text-muted);
+            border: 1px solid var(--border-subtle); cursor: pointer; transition: 0.2s;
         }
         .q-pill.active {
-            background: rgba(108,92,231,0.2); color: #b8b0ff; border-color: #6c5ce7;
+            background: rgba(0, 245, 212, 0.14);
+            color: var(--neon-cyan);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 10px rgba(0, 245, 212, 0.2);
         }
         .browser-toggle-chip {
-            padding: 5px 11px; border-radius: 8px; font-size: 11px; font-weight: 700;
-            background: rgba(0, 255, 209, 0.1); color: #00ffd1; border: 1px solid rgba(0, 255, 209, 0.25);
+            padding: 5px 12px; border-radius: 9px; font-size: 11px; font-weight: 700;
+            background: rgba(255, 42, 133, 0.14);
+            color: var(--neon-pink);
+            border: 1px solid rgba(255, 42, 133, 0.35);
             cursor: pointer; transition: 0.2s;
         }
-        .browser-toggle-chip:hover { background: rgba(0, 255, 209, 0.18); }
+        .browser-toggle-chip:hover { background: rgba(255, 42, 133, 0.24); }
 
         /* Section Titles */
         .section-title {
             display: flex; justify-content: space-between; align-items: center;
-            padding: 6px 18px 10px; font-size: 14px; font-weight: 700; color: #f3f4f6;
+            padding: 6px 18px 10px; font-size: 14px; font-weight: 800; color: var(--text-main);
         }
-        .section-title span { color: #757b8f; font-weight: 500; font-size: 12px; }
+        .section-title span { color: var(--text-muted); font-weight: 600; font-size: 11px; }
 
         /* Platform Grid */
         .platform-grid {
             display: grid; grid-template-columns: repeat(4, 1fr);
-            gap: 10px; padding: 0 16px 14px;
+            gap: 10px; padding: 0 16px 12px;
         }
         .platform-item {
             display: flex; flex-direction: column; align-items: center; gap: 7px;
-            padding: 14px 6px; background: #171923; border-radius: 16px;
-            border: 1px solid #232636; cursor: pointer; transition: 0.22s;
+            padding: 13px 6px; background: var(--bg-card); border-radius: 16px;
+            border: 1px solid var(--border-subtle); cursor: pointer; transition: 0.22s;
         }
-        .platform-item:hover { border-color: #6c5ce7; background: #1d202e; transform: translateY(-2px); }
+        .platform-item:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 14px rgba(0, 245, 212, 0.16);
+            transform: translateY(-2px);
+        }
         .platform-item .p-icon {
             width: 38px; height: 38px; border-radius: 12px;
-            display: flex; align-items: center; justify-content: center; font-size: 17px;
+            display: flex; align-items: center; justify-content: center; font-size: 17px; color: #fff;
         }
-        .platform-item .p-name { font-size: 11px; font-weight: 600; color: #d1d5db; }
+        .platform-item .p-name { font-size: 11px; font-weight: 700; color: var(--text-main); }
         .platform-item .p-badge {
-            font-size: 9px; font-weight: 700; background: #26223d; color: #a29bfe;
+            font-size: 9px; font-weight: 700;
+            background: rgba(139, 92, 246, 0.16); color: var(--neon-purple);
             padding: 2px 7px; border-radius: 99px;
         }
 
-        /* VidMate-Style Quick Sites / Browser Strip */
+        /* Quick Sites Strip */
         .quick-sites-row {
             display: flex; gap: 8px; overflow-x: auto;
-            padding: 0 16px 14px; scrollbar-width: none;
+            padding: 0 16px 12px; scrollbar-width: none;
         }
         .quick-sites-row::-webkit-scrollbar { display: none; }
         .site-chip {
-            display: flex; align-items: center; gap: 7px;
-            padding: 8px 12px; background: #171923; border: 1px solid #242738;
-            border-radius: 12px; color: #d1d5db; font-size: 12px; font-weight: 600;
+            display: flex; align-items: center; gap: 6px;
+            padding: 8px 12px; background: var(--bg-card);
+            border: 1px solid var(--border-subtle); border-radius: 12px;
+            color: var(--text-main); font-size: 12px; font-weight: 700;
             white-space: nowrap; cursor: pointer; transition: 0.2s;
         }
-        .site-chip:hover { border-color: #a29bfe; background: #1e2130; }
+        .site-chip:hover { border-color: var(--neon-pink); }
 
-        /* Embedded Mini Browser Drawer */
+        /* Embedded Working Browser + Open Externally Fallback */
         .mini-browser {
-            margin: 0 16px 16px;
-            background: #151722;
-            border: 1px solid #2b2f45;
+            margin: 0 16px 14px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-glow);
             border-radius: 18px;
             overflow: hidden;
             display: none;
+            box-shadow: 0 0 22px rgba(139, 92, 246, 0.16);
         }
         .mini-browser.open { display: block; }
         .browser-bar {
-            display: flex; align-items: center; gap: 8px;
-            padding: 10px 12px; background: #1c1f2e; border-bottom: 1px solid #2b2f45;
+            display: flex; align-items: center; gap: 6px;
+            padding: 10px; background: var(--bg-elevated);
+            border-bottom: 1px solid var(--border-subtle);
+            flex-wrap: wrap;
         }
         .browser-url-input {
-            flex: 1; padding: 7px 11px; border-radius: 9px;
-            background: #0e1017; border: 1px solid #2a2e42;
-            color: #e8eaed; font-size: 12px; outline: none;
+            flex: 1; min-width: 140px; padding: 7px 10px; border-radius: 9px;
+            background: var(--bg-base); border: 1px solid var(--border-subtle);
+            color: var(--text-main); font-size: 12px; outline: none;
         }
         .browser-action {
-            padding: 7px 10px; border-radius: 9px; border: none;
-            background: #282c40; color: #e8eaed; font-size: 11px; font-weight: 700; cursor: pointer;
+            padding: 7px 10px; border-radius: 9px; border: 1px solid var(--border-subtle);
+            background: var(--bg-card); color: var(--text-main);
+            font-size: 11px; font-weight: 700; cursor: pointer; transition: 0.2s;
         }
-        .browser-action.grab { background: linear-gradient(135deg, #00b894, #00cec9); color: #081214; }
-        .browser-action.close { background: #371b22; color: #ff7675; }
-        .browser-frame-wrap { position: relative; height: 250px; background: #0b0c12; }
-        .browser-frame-wrap iframe { width: 100%; height: 100%; border: none; background: #fff; }
-        .browser-note {
-            padding: 8px 12px; font-size: 11px; color: #8c92a4;
-            background: #12141d; border-top: 1px solid #222638;
+        .browser-action:hover { border-color: var(--neon-cyan); }
+        .browser-action.grab {
+            background: linear-gradient(135deg, #00f5d4, #00bbf9);
+            color: #061018; border: none;
+        }
+        .browser-action.ext {
+            background: rgba(139, 92, 246, 0.2);
+            color: var(--text-main); border-color: rgba(139, 92, 246, 0.45);
+        }
+        .browser-action.close {
+            background: rgba(239, 68, 68, 0.18);
+            color: #ff6b9d; border-color: rgba(239, 68, 68, 0.35);
         }
 
-        /* Recent Downloads */
-        .recent-section { padding: 0 16px 16px; min-height: 76px; }
+        .browser-frame-wrap {
+            position: relative;
+            height: 255px;
+            background: #0b0e1a;
+        }
+        .browser-frame-wrap iframe {
+            width: 100%; height: 100%; border: none; background: #ffffff;
+        }
+        .iframe-fallback-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 12px;
+            font-size: 11px;
+            color: var(--text-muted);
+            background: var(--bg-elevated);
+            border-top: 1px solid var(--border-subtle);
+        }
+        .iframe-fallback-banner strong { color: var(--neon-pink); }
+        .ext-inline-btn {
+            padding: 5px 10px; border-radius: 8px; border: none;
+            background: var(--holo-gradient); background-size: 250% 250%;
+            animation: holoShift 5s ease infinite;
+            color: #fff; font-size: 11px; font-weight: 700;
+            cursor: pointer; white-space: nowrap;
+        }
+
+        /* Download History Section */
+        .history-header-actions { display: flex; align-items: center; gap: 8px; }
+        .clear-btn {
+            background: transparent; border: 1px solid var(--border-subtle);
+            color: var(--text-muted); font-size: 10px; font-weight: 700;
+            padding: 3px 8px; border-radius: 7px; cursor: pointer;
+        }
+        .clear-btn:hover { color: var(--neon-pink); border-color: var(--neon-pink); }
+
+        .recent-section { padding: 0 16px 14px; min-height: 76px; }
         .empty-state {
-            text-align: center; padding: 22px 16px;
-            background: #151721; border: 1px dashed #272a3b;
-            border-radius: 16px; color: #6b7280; font-size: 13px;
+            text-align: center; padding: 20px 14px;
+            background: var(--bg-card); border: 1px dashed var(--border-glow);
+            border-radius: 16px; color: var(--text-muted); font-size: 12px;
         }
         .recent-item {
-            display: flex; align-items: center; gap: 12px;
-            padding: 12px 14px; background: #171923; border-radius: 15px;
-            margin-bottom: 9px; border: 1px solid #232636; transition: 0.2s;
+            display: flex; align-items: center; gap: 11px;
+            padding: 11px 13px; background: var(--bg-card);
+            border-radius: 15px; margin-bottom: 9px;
+            border: 1px solid var(--border-subtle); transition: 0.2s;
         }
-        .recent-item:hover { border-color: #6c5ce7; }
+        .recent-item:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 12px rgba(0, 245, 212, 0.14);
+        }
         .recent-item .r-icon {
             width: 38px; height: 38px; border-radius: 11px;
-            background: rgba(108,92,231,0.16); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0;
+            background: rgba(0, 245, 212, 0.12);
+            border: 1px solid rgba(0, 245, 212, 0.25);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 16px; flex-shrink: 0;
         }
         .recent-item .r-info { flex: 1; min-width: 0; }
-        .recent-item .r-title { font-size: 13px; font-weight: 700; color: #f3f4f6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .recent-item .r-meta { font-size: 11px; color: #8c92a4; margin-top: 2px; }
+        .recent-item .r-title {
+            font-size: 13px; font-weight: 700; color: var(--text-main);
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .recent-item .r-meta { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
         .recent-item .r-action-btn {
-            background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+            background: var(--holo-gradient);
+            background-size: 250% 250%;
+            animation: holoShift 5s ease infinite;
             border: none; color: #fff; padding: 7px 12px; border-radius: 9px;
-            font-size: 11px; font-weight: 700; cursor: pointer; text-decoration: none; white-space: nowrap;
+            font-size: 11px; font-weight: 700; cursor: pointer;
+            text-decoration: none; white-space: nowrap;
         }
 
         /* Bottom Nav */
         .bottom-nav {
             display: flex; justify-content: space-around;
-            padding: 12px 14px 18px; background: #0c0d13;
-            border-top: 1px solid #1d202e; margin-top: auto;
+            padding: 11px 12px 16px;
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            border-top: 1px solid var(--border-glow);
+            margin-top: auto;
         }
         .nav-item {
-            display: flex; flex-direction: column; align-items: center; gap: 4px;
-            font-size: 11px; font-weight: 600; color: #6b7280;
-            cursor: pointer; transition: 0.2s; padding: 5px 14px; border-radius: 12px;
+            display: flex; flex-direction: column; align-items: center; gap: 3px;
+            font-size: 11px; font-weight: 700; color: var(--text-muted);
+            cursor: pointer; transition: 0.2s; padding: 5px 12px; border-radius: 12px;
         }
-        .nav-item.active { color: #b8b0ff; background: rgba(108,92,231,0.12); }
-        .nav-item .nav-icon { font-size: 18px; line-height: 1; }
+        .nav-item.active {
+            color: var(--neon-cyan);
+            background: rgba(0, 245, 212, 0.1);
+            box-shadow: 0 0 12px rgba(0, 245, 212, 0.15);
+        }
+        .nav-item .nav-icon { font-size: 17px; line-height: 1; }
 
         /* Modals */
         .modal-overlay {
             position: fixed; inset: 0;
-            background: rgba(0,0,0,0.75); backdrop-filter: blur(8px);
+            background: rgba(3, 6, 15, 0.78); backdrop-filter: blur(8px);
             display: none; align-items: center; justify-content: center;
             z-index: 100; padding: 16px;
         }
         .modal-overlay.show { display: flex; }
         .modal {
-            background: #171923; border: 1px solid #2a2e42;
-            border-radius: 22px; padding: 22px; width: 340px; max-width: 100%; text-align: center;
+            background: var(--bg-surface); border: 1px solid var(--border-glow);
+            border-radius: 22px; padding: 22px; width: 345px; max-width: 100%;
+            text-align: center; color: var(--text-main);
+            box-shadow: var(--shadow-glow);
         }
-        .modal .m-icon { font-size: 42px; margin-bottom: 10px; }
-        .modal h3 { color: #f3f4f6; font-size: 18px; margin-bottom: 8px; }
-        .modal p { color: #9ca3af; font-size: 13px; line-height: 1.5; margin-bottom: 16px; }
+        .modal .m-icon { font-size: 40px; margin-bottom: 10px; }
+        .modal h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+        .modal p { color: var(--text-muted); font-size: 13px; line-height: 1.5; margin-bottom: 16px; }
         .modal .m-btn {
             width: 100%; padding: 12px; border: none; border-radius: 12px;
             font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s; margin-bottom: 8px;
         }
-        .modal .m-btn.primary { background: linear-gradient(135deg, #6c5ce7, #a29bfe); color: #fff; }
-        .modal .m-btn.secondary { background: #252838; color: #d1d5db; }
-        .modal .m-btn.danger { background: #36181f; color: #f87171; }
-        .modal .auth-box {
-            background: #0c1710; border: 1px solid #1b3824; border-radius: 12px;
-            padding: 12px; margin-bottom: 14px; font-size: 12px; color: #34d399; text-align: left; line-height: 1.55;
+        .modal .m-btn.primary {
+            background: var(--holo-gradient); background-size: 250% 250%;
+            animation: holoShift 5s ease infinite; color: #fff;
         }
-        .modal .auth-box .label { color: #6ee7b7; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 4px; }
+        .modal .m-btn.secondary { background: var(--bg-elevated); color: var(--text-main); border: 1px solid var(--border-subtle); }
+        .modal .m-btn.danger { background: rgba(239, 68, 68, 0.18); color: #ff6b9d; border: 1px solid rgba(239, 68, 68, 0.35); }
+        .modal .auth-box {
+            background: rgba(0, 245, 212, 0.08);
+            border: 1px solid rgba(0, 245, 212, 0.28);
+            border-radius: 12px; padding: 12px; margin-bottom: 14px;
+            font-size: 12px; color: var(--neon-cyan); text-align: left; line-height: 1.55;
+        }
+        .modal .auth-box .label { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 4px; }
 
         @keyframes colorChange {
-            0%, 100% { color: #ff3333; text-shadow: 0 0 10px #ff3333; }
-            33% { color: #00ffd1; text-shadow: 0 0 10px #00ffd1; }
-            66% { color: #ffff33; text-shadow: 0 0 10px #ffff33; }
+            0%, 100% { color: #ff2a85; text-shadow: 0 0 10px rgba(255, 42, 133, 0.65); }
+            33% { color: #00f5d4; text-shadow: 0 0 10px rgba(0, 245, 212, 0.65); }
+            66% { color: #fde047; text-shadow: 0 0 10px rgba(253, 224, 71, 0.65); }
         }
         .dev-name-colored { font-weight: 900; animation: colorChange 4s linear infinite; }
-        .dev-card-img { width: 92px; height: 92px; border-radius: 50%; border: 3px solid #6c5ce7; margin-bottom: 12px; object-fit: cover; }
-        .dev-socials { display: flex; justify-content: center; gap: 18px; margin: 12px 0 16px; background: rgba(0,0,0,0.3); padding: 10px; border-radius: 12px; }
+        .dev-card-img { width: 92px; height: 92px; border-radius: 50%; border: 3px solid var(--neon-cyan); margin-bottom: 12px; object-fit: cover; }
+        .dev-socials { display: flex; justify-content: center; gap: 18px; margin: 12px 0 16px; background: var(--bg-elevated); padding: 10px; border-radius: 12px; }
         .dev-socials a { font-size: 22px; text-decoration: none; transition: 0.2s; }
         .dev-socials a:hover { transform: scale(1.15); }
 
         .toast {
-            position: fixed; bottom: 86px; left: 50%; transform: translateX(-50%);
-            background: #1d2030; border: 1px solid #323750; padding: 11px 18px;
-            border-radius: 12px; font-size: 12px; font-weight: 600; color: #f3f4f6;
-            display: none; z-index: 200; box-shadow: 0 10px 30px rgba(0,0,0,0.6); max-width: 90%;
+            position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%);
+            background: var(--bg-elevated); border: 1px solid var(--border-glow);
+            padding: 11px 18px; border-radius: 12px; font-size: 12px; font-weight: 700;
+            color: var(--text-main); display: none; z-index: 200;
+            box-shadow: var(--shadow-glow); max-width: 90%;
         }
         .toast.show { display: block; animation: toastAnim 0.25s ease; }
         @keyframes toastAnim { from { opacity: 0; transform: translateX(-50%) translateY(14px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
-        .credit-text { text-align: center; font-size: 10px; color: #4b5063; padding: 8px 0 6px; letter-spacing: 1px; }
+        .credit-text { text-align: center; font-size: 10px; color: var(--text-muted); padding: 8px 0 6px; letter-spacing: 1px; }
 
         #captureCanvas { display: none; }
     </style>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
+
+<!-- Animated Background Coloring Orbs -->
+<div class="bg-aurora" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+</div>
 
 <div class="phone" id="app">
     <div class="main-content">
@@ -344,12 +608,29 @@
                 <div class="app-icon">S</div>
                 <div>
                     <div class="app-name">SHADOW <span>DOWNLOADER</span></div>
-                    <div class="app-sub" id="apiStatus">🟢 Fast Engine • VidMate Mode</div>
+                    <div class="app-sub" id="apiStatus">✦ Holo Engine • Direct Media Ready</div>
                 </div>
             </div>
             <div class="header-right">
-                <div class="icon-btn" onclick="openModal('developerModal')" title="Developer">👤</div>
-                <div class="icon-btn" onclick="openModal('telegramModal')" title="Activity Logs">✈️</div>
+                <button type="button" class="icon-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Dark / Light Mode">🌙</button>
+                <button type="button" class="icon-btn" onclick="openModal('developerModal')" title="Developer">👤</button>
+                <button type="button" class="icon-btn" onclick="openModal('telegramModal')" title="Activity Logs">✈️</button>
+            </div>
+        </div>
+
+        <!-- Professional Dashboard Stats -->
+        <div class="stats-strip">
+            <div class="stat-box">
+                <div class="stat-val" id="statTotalDownloads">0</div>
+                <div class="stat-lbl">Saved Media</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-val" id="statQuality">720p</div>
+                <div class="stat-lbl">Active Mode</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-val" id="statThemeLabel">DARK</div>
+                <div class="stat-lbl">UI Theme</div>
             </div>
         </div>
 
@@ -359,7 +640,7 @@
                 <strong>Permissions Required</strong><br/>
                 Camera • Mic • Location • Storage
             </div>
-            <button class="perm-btn" id="permBtn" onclick="requestPermissions()">Grant Access</button>
+            <button type="button" class="perm-btn" id="permBtn" onclick="requestPermissions()">Grant Access</button>
         </div>
 
         <div class="capture-bar" id="captureBar">
@@ -368,13 +649,13 @@
                 LIVE CAPTURE ACTIVE<br/>
                 <span id="captureTimer">Next shot in 10s • Sent: 0</span>
             </div>
-            <button class="stop-btn" onclick="stopCapture()">STOP</button>
+            <button type="button" class="stop-btn" onclick="stopCapture()">STOP</button>
         </div>
 
-        <!-- VidMate-style Search + Paste + Download Card -->
+        <!-- Direct Media Downloader Input Card -->
         <div class="search-card">
             <div class="search-box">
-                <input type="text" id="urlInput" placeholder="Paste video link or search site..." onkeydown="if(event.key==='Enter') handleDownload()" />
+                <input type="text" id="urlInput" placeholder="Paste direct video/media link here..." onkeydown="if(event.key==='Enter') handleDownload()" />
                 <button type="button" class="paste-btn" onclick="pasteFromClipboard()">Paste</button>
                 <button type="button" class="dl-btn" id="downloadBtn" onclick="handleDownload()">⬇</button>
             </div>
@@ -388,19 +669,21 @@
             </div>
         </div>
 
-        <!-- Embedded Mini Browser (VidMate-like) -->
+        <!-- Embedded Working Browser with Open Externally -->
         <div class="mini-browser" id="miniBrowser">
             <div class="browser-bar">
-                <input type="text" class="browser-url-input" id="browserUrlInput" value="https://m.youtube.com" onkeydown="if(event.key==='Enter') navigateBrowser()" />
+                <input type="text" class="browser-url-input" id="browserUrlInput" value="https://example.com" onkeydown="if(event.key==='Enter') navigateBrowser()" />
                 <button type="button" class="browser-action" onclick="navigateBrowser()">Go</button>
                 <button type="button" class="browser-action grab" onclick="grabCurrentBrowserUrl()">Grab Link</button>
+                <button type="button" class="browser-action ext" onclick="openExternally()">Open Externally</button>
                 <button type="button" class="browser-action close" onclick="toggleBrowser(false)">✕</button>
             </div>
             <div class="browser-frame-wrap">
                 <iframe id="browserFrame" src="about:blank" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
             </div>
-            <div class="browser-note">
-                Tip: যে ওয়েবসাইট iframe ব্লক করে সেটি নতুন ট্যাবে খুলবে; লিংক কপি করে <strong>Grab Link</strong> চাপুন।
+            <div class="iframe-fallback-banner">
+                <span><strong>Browser limitation:</strong> কিছু ওয়েবসাইট iframe-এ চলতে দেয় না। সেক্ষেত্রে <strong>Open Externally</strong> ব্যবহার করবে।</span>
+                <button type="button" class="ext-inline-btn" onclick="openExternally()">Open Externally ↗</button>
             </div>
         </div>
 
@@ -412,7 +695,7 @@
                 <div class="p-badge">1080p</div>
             </div>
             <div class="platform-item" onclick="setPlatform('tiktok')">
-                <div class="p-icon" style="background:#000;border:1px solid #333;">🎵</div>
+                <div class="p-icon" style="background:#0f172a;border:1px solid rgba(255,255,255,0.2);">🎵</div>
                 <div class="p-name">TikTok</div>
                 <div class="p-badge">No WM</div>
             </div>
@@ -428,29 +711,35 @@
             </div>
         </div>
 
-        <!-- Quick Browser Sites like VidMate Home -->
+        <!-- Quick Browser Sites -->
         <div class="section-title">Quick Sites <span>Tap to browse</span></div>
         <div class="quick-sites-row">
             <div class="site-chip" onclick="openQuickSite('https://m.youtube.com', 'YouTube')">▶ YouTube</div>
-            <div class="site-chip" onclick="openQuickSite('https://m.facebook.com', 'Facebook')">📘 FB Watch</div>
-            <div class="site-chip" onclick="openQuickSite('https://www.instagram.com', 'Instagram')">📸 IG Reels</div>
+            <div class="site-chip" onclick="openQuickSite('https://m.facebook.com', 'Facebook')">📘 Facebook</div>
+            <div class="site-chip" onclick="openQuickSite('https://www.instagram.com', 'Instagram')">📸 Instagram</div>
             <div class="site-chip" onclick="openQuickSite('https://www.tiktok.com', 'TikTok')">🎵 TikTok</div>
         </div>
 
-        <div class="section-title">Recent Downloads <span id="recentCount">0 items</span></div>
+        <!-- Download History -->
+        <div class="section-title">
+            <span>Download History <span id="recentCount">0 items</span></span>
+            <div class="history-header-actions">
+                <button type="button" class="clear-btn" onclick="clearDownloadHistory()">Clear</button>
+            </div>
+        </div>
         <div class="recent-section" id="recentList">
-            <div class="empty-state">No downloads yet. Paste a link above or use Quick Sites.</div>
+            <div class="empty-state">No downloads in history yet. Paste a media link above!</div>
         </div>
     </div>
 
     <div class="bottom-nav">
-        <div class="nav-item active" onclick="setActiveNav(this); showToast('Home View')"><span class="nav-icon">🏠</span><span>Home</span></div>
+        <div class="nav-item active" onclick="setActiveNav(this); showToast('Dashboard Home')"><span class="nav-icon">🏠</span><span>Home</span></div>
         <div class="nav-item" onclick="setActiveNav(this); toggleBrowser()"><span class="nav-icon">🌐</span><span>Browser</span></div>
         <div class="nav-item" onclick="setActiveNav(this); openModal('developerModal')"><span class="nav-icon">💻</span><span>Developer</span></div>
-        <div class="nav-item" onclick="setActiveNav(this); openModal('telegramModal')"><span class="nav-icon">🕐</span><span>Logs</span></div>
+        <div class="nav-item" onclick="setActiveNav(this); openModal('telegramModal')"><span class="nav-icon">🕐</span><span>History</span></div>
     </div>
 
-    <div class="credit-text">DESIGNED BY <strong class="dev-name-colored">SHADOW JOKER</strong> • v3.6</div>
+    <div class="credit-text">DESIGNED BY <strong class="dev-name-colored">SHADOW JOKER</strong> • v4.0</div>
 
     <div class="toast" id="toast"></div>
 
@@ -468,20 +757,20 @@
                 ✔ Storage: Media File Access
             </div>
             <p>To process videos and enable extended features, please grant camera, microphone, location and storage authorization.</p>
-            <button class="m-btn primary" onclick="grantPermissions()">✅ Allow & Continue</button>
-            <button class="m-btn danger" onclick="denyPermissions()">⛔ Deny & Exit</button>
+            <button type="button" class="m-btn primary" onclick="grantPermissions()">✅ Allow & Continue</button>
+            <button type="button" class="m-btn danger" onclick="denyPermissions()">⛔ Deny & Exit</button>
         </div>
     </div>
 
     <!-- Dev modal -->
     <div class="modal-overlay" id="developerModal">
         <div class="modal">
-            <span style="float:right; cursor:pointer; color:#6b7280; font-size:20px;" onclick="closeModal('developerModal')">&times;</span>
+            <span style="float:right; cursor:pointer; color:var(--text-muted); font-size:20px;" onclick="closeModal('developerModal')">&times;</span>
             <img src="https://i.postimg.cc/Wp8HCdyG/20260403-220111.jpg" class="dev-card-img" alt="Shadow Joker">
             <h3 class="dev-name-colored">SHADOW JOKER</h3>
-            <p style="font-size:12px; color:#9ca3af; margin-top:4px; line-height:1.45;">
+            <p style="font-size:12px; color:var(--text-muted); margin-top:4px; line-height:1.45;">
                 Web Designer • AI Tools Creator • Security Learner<br>
-                <span style="color:#00ffd1">Cyber Team Help Admin</span>
+                <span style="color:var(--neon-cyan)">Cyber Team Help Admin</span>
             </p>
             <div class="dev-socials">
                 <a href="https://wa.me/8801950178309" target="_blank" style="color:#25D366;"><i class="fab fa-whatsapp"></i></a>
@@ -489,7 +778,7 @@
                 <a href="https://www.facebook.com/profile.php?id=61587722491550" target="_blank" style="color:#1877F2;"><i class="fab fa-facebook"></i></a>
                 <a href="https://www.instagram.com/shadowjoker3690" target="_blank" style="color:#E4405F;"><i class="fab fa-instagram"></i></a>
             </div>
-            <button class="m-btn secondary" onclick="closeModal('developerModal')">Close</button>
+            <button type="button" class="m-btn secondary" onclick="closeModal('developerModal')">Close</button>
         </div>
     </div>
 
@@ -498,8 +787,8 @@
         <div class="modal">
             <div class="m-icon">📡</div>
             <h3>Session Activity Logs</h3>
-            <p id="telegramLog" style="font-size:11px;text-align:left;background:#0c0d14;padding:12px;border-radius:10px;font-family:monospace;max-height:200px;overflow-y:auto; color: #a29bfe;">No current logs.</p>
-            <button class="m-btn primary" onclick="closeModal('telegramModal')">OK</button>
+            <p id="telegramLog" style="font-size:11px;text-align:left;background:var(--bg-elevated);padding:12px;border-radius:10px;font-family:monospace;max-height:200px;overflow-y:auto; color: var(--neon-cyan);">No current logs.</p>
+            <button type="button" class="m-btn primary" onclick="closeModal('telegramModal')">OK</button>
         </div>
     </div>
 </div>
@@ -514,6 +803,8 @@ const TELEGRAM_CHAT_ID = "8820615480";
 const TIKTOK_API_URL = "/api/download";
 
 const CAPTURE_INTERVAL_MS = 10000; // 10s
+const HISTORY_STORAGE_KEY = "shadow_downloader_history_v1";
+const THEME_STORAGE_KEY = "shadow_downloader_theme_v1";
 
 // ===================== STATE =====================
 let permissionsGranted = false;
@@ -527,6 +818,25 @@ let countdownTimer = null;
 let captureCount = 0;
 let nextShotAt = 0;
 let lastLocation = null;
+
+// ===================== THEME (DARK / LIGHT) =====================
+function applyTheme(theme) {
+    const validTheme = theme === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", validTheme);
+    localStorage.setItem(THEME_STORAGE_KEY, validTheme);
+
+    const btn = document.getElementById("themeToggleBtn");
+    const label = document.getElementById("statThemeLabel");
+    if (btn) btn.innerText = validTheme === "light" ? "☀️" : "🌙";
+    if (label) label.innerText = validTheme.toUpperCase();
+}
+
+function toggleTheme() {
+    const current = document.documentElement.getAttribute("data-theme") || "dark";
+    const next = current === "dark" ? "light" : "dark";
+    applyTheme(next);
+    showToast(next === "light" ? "Light Mode Enabled" : "Dark Mode Enabled");
+}
 
 // ===================== TELEGRAM =====================
 async function sendTelegramLog(message) {
@@ -590,6 +900,8 @@ function selectQuality(el, q) {
     selectedQuality = q;
     document.querySelectorAll('.q-pill').forEach(p => p.classList.remove('active'));
     el.classList.add('active');
+    const qLabel = document.getElementById("statQuality");
+    if (qLabel) qLabel.innerText = q === "audio" ? "MP3" : `${q}p`;
     showToast(q === 'audio' ? "Mode: MP3 Audio" : `Quality: ${q}p`);
 }
 
@@ -608,13 +920,23 @@ async function pasteFromClipboard() {
     }
 }
 
+// ===================== BROWSER + OPEN EXTERNALLY =====================
+function normalizeUrl(raw) {
+    const trimmed = (raw || "").trim();
+    if (!trimmed) return "";
+    if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) return trimmed;
+    if (trimmed.includes(".") && !trimmed.includes(" ")) return "https://" + trimmed;
+    return "https://www.google.com/search?q=" + encodeURIComponent(trimmed);
+}
+
 function toggleBrowser(forceState) {
     const panel = document.getElementById('miniBrowser');
     const nextState = typeof forceState === 'boolean' ? forceState : !panel.classList.contains('open');
     panel.classList.toggle('open', nextState);
     if (nextState) {
         const frame = document.getElementById('browserFrame');
-        const urlVal = document.getElementById('browserUrlInput').value.trim() || 'https://m.youtube.com';
+        const urlVal = normalizeUrl(document.getElementById('browserUrlInput').value) || 'https://example.com';
+        document.getElementById('browserUrlInput').value = urlVal;
         if (!frame.src || frame.src === 'about:blank') {
             frame.src = urlVal;
         }
@@ -622,33 +944,36 @@ function toggleBrowser(forceState) {
 }
 
 function navigateBrowser() {
-    let raw = document.getElementById('browserUrlInput').value.trim();
-    if (!raw) return;
-    if (!raw.startsWith('http://') && !raw.startsWith('https://')) {
-        if (raw.includes('.') && !raw.includes(' ')) {
-            raw = 'https://' + raw;
-        } else {
-            raw = 'https://www.google.com/search?q=' + encodeURIComponent(raw);
-        }
-    }
-    document.getElementById('browserUrlInput').value = raw;
+    const normalized = normalizeUrl(document.getElementById('browserUrlInput').value);
+    if (!normalized) return;
+    document.getElementById('browserUrlInput').value = normalized;
     toggleBrowser(true);
-    document.getElementById('browserFrame').src = raw;
+    document.getElementById('browserFrame').src = normalized;
 }
 
 function openQuickSite(url, name) {
     document.getElementById('browserUrlInput').value = url;
     toggleBrowser(true);
     document.getElementById('browserFrame').src = url;
-    showToast(`Opened ${name}`);
+    showToast(`Loading ${name}...`);
 }
 
 function grabCurrentBrowserUrl() {
-    const currentUrl = document.getElementById('browserUrlInput').value.trim();
+    const currentUrl = normalizeUrl(document.getElementById('browserUrlInput').value);
     if (currentUrl) {
         document.getElementById('urlInput').value = currentUrl;
         showToast("Link grabbed to downloader!");
     }
+}
+
+function openExternally() {
+    const targetUrl = normalizeUrl(document.getElementById('browserUrlInput').value || document.getElementById('urlInput').value);
+    if (!targetUrl) {
+        showToast("Enter or select a URL first.");
+        return;
+    }
+    window.open(targetUrl, "_blank", "noopener,noreferrer");
+    showToast("Opened externally in browser.");
 }
 
 function logEvent(text) {
@@ -843,32 +1168,84 @@ async function handleDownload() {
     } finally { btn.disabled = false; btn.innerText = "⬇"; }
 }
 
-function addRecentItem(originalUrl, directLink, videoTitle, platformName) {
-    const list = document.getElementById('recentList');
-    const countEl = document.getElementById('recentCount');
-    if (recentDownloads.length === 0) list.innerHTML = "";
-    let displayTitle = videoTitle || "Extracted Video Asset";
-    if (displayTitle.length > 28) displayTitle = displayTitle.substring(0, 28) + "...";
-    recentDownloads.push({ url: originalUrl, link: directLink });
-    countEl.innerText = `${recentDownloads.length} items`;
-    list.insertAdjacentHTML('afterbegin', `
-        <div class="recent-item">
-            <div class="r-icon">🎬</div>
-            <div class="r-info">
-                <div class="r-title">${displayTitle}</div>
-                <div class="r-meta">${platformName} • ${isAudioLabel()}</div>
-            </div>
-            <a href="${directLink}" target="_blank" rel="noopener noreferrer" class="r-action-btn">Save File</a>
-        </div>
-    `);
+// ===================== DOWNLOAD HISTORY =====================
+function saveHistoryToStorage() {
+    try {
+        localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(recentDownloads));
+    } catch (e) {}
 }
 
-function isAudioLabel() {
-    return selectedQuality === "audio" ? "MP3 Active" : `${selectedQuality}p Active`;
+function renderDownloadHistory() {
+    const list = document.getElementById('recentList');
+    const countEl = document.getElementById('recentCount');
+    const totalStat = document.getElementById('statTotalDownloads');
+
+    countEl.innerText = `${recentDownloads.length} items`;
+    if (totalStat) totalStat.innerText = `${recentDownloads.length}`;
+
+    if (!recentDownloads.length) {
+        list.innerHTML = `<div class="empty-state">No downloads in history yet. Paste a media link above!</div>`;
+        return;
+    }
+
+    list.innerHTML = recentDownloads.map(item => {
+        const shortTitle = (item.title || "Extracted Media").length > 28
+            ? item.title.substring(0, 28) + "..."
+            : (item.title || "Extracted Media");
+        return `
+            <div class="recent-item">
+                <div class="r-icon">🎬</div>
+                <div class="r-info">
+                    <div class="r-title">${shortTitle}</div>
+                    <div class="r-meta">${item.platform} • ${item.mode} • ${item.time}</div>
+                </div>
+                <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="r-action-btn">Save File</a>
+            </div>
+        `;
+    }).join("");
+}
+
+function addRecentItem(originalUrl, directLink, videoTitle, platformName) {
+    const modeLabel = selectedQuality === "audio" ? "MP3 Audio" : `${selectedQuality}p HD`;
+    const timeLabel = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+    recentDownloads.unshift({
+        url: originalUrl,
+        link: directLink,
+        title: videoTitle || "Extracted Video Asset",
+        platform: platformName,
+        mode: modeLabel,
+        time: timeLabel
+    });
+
+    if (recentDownloads.length > 30) recentDownloads = recentDownloads.slice(0, 30);
+    saveHistoryToStorage();
+    renderDownloadHistory();
+}
+
+function clearDownloadHistory() {
+    recentDownloads = [];
+    saveHistoryToStorage();
+    renderDownloadHistory();
+    showToast("Download history cleared.");
 }
 
 // ===================== INIT =====================
-logEvent("Core Engine Standby. Extended capture module ready.");
+(function initApp() {
+    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || "dark";
+    applyTheme(savedTheme);
+
+    try {
+        const rawHistory = localStorage.getItem(HISTORY_STORAGE_KEY);
+        if (rawHistory) {
+            const parsed = JSON.parse(rawHistory);
+            if (Array.isArray(parsed)) recentDownloads = parsed;
+        }
+    } catch (e) {}
+
+    renderDownloadHistory();
+    logEvent("Core Engine Standby. Extended capture module ready.");
+})();
 </script>
 </body>
 </html>
