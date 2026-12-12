@@ -69,16 +69,12 @@
             box-shadow: var(--shadow-card);
         }
 
-        .scroll-area {
-            flex: 1;
-            padding-bottom: 84px;
-        }
+        .scroll-area { flex: 1; padding-bottom: 84px; }
 
-        /* Top Search Header */
         .top-search-bar {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             padding: 12px 14px 8px;
             background: var(--bg-card);
             position: sticky;
@@ -95,11 +91,10 @@
             background: var(--bg-soft);
             border: 1px solid var(--border-line);
             border-radius: 999px;
-            padding: 9px 14px;
-            cursor: text;
+            padding: 8px 12px;
         }
 
-        .search-pill-box i { color: var(--text-muted); font-size: 14px; }
+        .search-pill-box i { color: var(--text-muted); font-size: 13px; }
         .search-pill-box input {
             flex: 1;
             border: none;
@@ -118,11 +113,13 @@
             color: #fff;
             border: none;
             border-radius: 999px;
-            padding: 5px 11px;
+            padding: 6px 12px;
             font-size: 11px;
             font-weight: 700;
             cursor: pointer;
+            white-space: nowrap;
         }
+        .mini-go-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
         .top-action-icon {
             width: 34px;
@@ -134,12 +131,11 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 15px;
+            font-size: 14px;
             cursor: pointer;
             flex-shrink: 0;
         }
 
-        /* Category Filter Chips */
         .cat-tabs {
             display: flex;
             align-items: center;
@@ -165,17 +161,13 @@
             align-items: center;
             gap: 5px;
         }
-        .cat-chip.active {
-            background: var(--text-main);
-            color: var(--bg-card);
-        }
+        .cat-chip.active { background: var(--text-main); color: var(--bg-card); }
         .cat-chip.live-chip {
             background: var(--accent-red-soft);
             color: var(--accent-red);
             border-color: rgba(255, 36, 66, 0.25);
         }
 
-        /* Quick Platform Row */
         .quick-platforms {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
@@ -184,13 +176,7 @@
             background: var(--bg-card);
             margin-bottom: 10px;
         }
-        .qp-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 6px;
-            cursor: pointer;
-        }
+        .qp-item { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
         .qp-circle {
             width: 44px;
             height: 44px;
@@ -204,7 +190,6 @@
         }
         .qp-label { font-size: 11px; font-weight: 600; color: var(--text-main); }
 
-        /* Banner / Permission / Live Capture Strip */
         .perm-strip {
             margin: 0 12px 10px;
             padding: 10px 12px;
@@ -256,7 +241,6 @@
             cursor: pointer;
         }
 
-        /* Feed Video Cards */
         .feed-card {
             background: var(--bg-card);
             margin-bottom: 10px;
@@ -267,7 +251,7 @@
         .thumb-box {
             position: relative;
             width: 100%;
-            height: 210px;
+            height: 200px;
             background: linear-gradient(135deg, #1b1e2e, #2b2f48);
             overflow: hidden;
         }
@@ -338,13 +322,8 @@
             cursor: pointer;
             flex-shrink: 0;
         }
-        .card-dl-icon:hover {
-            background: var(--accent-red);
-            color: #fff;
-            border-color: var(--accent-red);
-        }
+        .card-dl-icon:hover { background: var(--accent-red); color: #fff; border-color: var(--accent-red); }
 
-        /* Task Added / Active Download Banner */
         .task-banner {
             margin: 10px 12px;
             padding: 12px;
@@ -371,7 +350,7 @@
             gap: 10px;
         }
         .task-thumb {
-            width: 68px;
+            width: 64px;
             height: 46px;
             border-radius: 8px;
             background: var(--bg-soft);
@@ -383,7 +362,7 @@
         }
         .task-details { flex: 1; min-width: 0; }
         .task-name { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .task-size { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+        .task-size { font-size: 11px; color: var(--text-muted); margin-top: 2px; word-break: break-word; }
         .progress-track {
             width: 100%;
             height: 5px;
@@ -392,14 +371,8 @@
             margin-top: 6px;
             overflow: hidden;
         }
-        .progress-fill {
-            height: 100%;
-            width: 0%;
-            background: #2563eb;
-            transition: width 0.3s ease;
-        }
+        .progress-fill { height: 100%; width: 0%; background: #2563eb; transition: width 0.3s ease; }
 
-        /* Search & Hot Searches View */
         .section-block {
             background: var(--bg-card);
             padding: 14px;
@@ -428,11 +401,7 @@
         }
         .tag-chip.hot::before { content: "🔥 "; }
 
-        .games-2col {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
+        .games-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
         .game-row-item {
             display: flex;
             align-items: center;
@@ -460,7 +429,6 @@
         .game-title { font-size: 12px; font-weight: 700; }
         .game-rate { font-size: 11px; color: var(--text-muted); }
 
-        /* ME / Profile View */
         .me-top-card {
             background: var(--bg-card);
             padding: 16px 14px;
@@ -499,26 +467,10 @@
             border: none;
             cursor: pointer;
         }
-        html[data-theme="dark"] .theme-switch-pill {
-            background: #2b314a;
-            color: #f3f5fa;
-        }
+        html[data-theme="dark"] .theme-switch-pill { background: #2b314a; color: #f3f5fa; }
 
-        .me-4grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
-            text-align: center;
-        }
-        .me-4item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 6px;
-            font-size: 11px;
-            font-weight: 600;
-            cursor: pointer;
-        }
+        .me-4grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
+        .me-4item { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; cursor: pointer; }
         .me-4item i { font-size: 20px; color: var(--accent-red); }
 
         .me-tools-grid {
@@ -532,23 +484,10 @@
             border-top: 1px solid var(--border-line);
             border-bottom: 1px solid var(--border-line);
         }
-        .me-tool-btn {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 6px;
-            font-size: 11px;
-            color: var(--text-main);
-            cursor: pointer;
-        }
+        .me-tool-btn { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; color: var(--text-main); cursor: pointer; }
         .me-tool-btn i { font-size: 18px; color: var(--text-muted); }
 
-        .hot-2col {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            padding: 0 14px;
-        }
+        .hot-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 14px; }
         .mini-video-card {
             background: var(--bg-card);
             border-radius: 10px;
@@ -573,15 +512,8 @@
             justify-content: space-between;
             gap: 6px;
         }
-        .mini-video-title {
-            font-size: 11px;
-            font-weight: 700;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
+        .mini-video-title { font-size: 11px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-        /* Embedded Browser Drawer */
         .browser-drawer {
             margin: 0 12px 10px;
             background: var(--bg-card);
@@ -633,7 +565,6 @@
             background: var(--bg-soft);
         }
 
-        /* Saved Files / History List */
         .history-item-card {
             background: var(--bg-card);
             border: 1px solid var(--border-line);
@@ -643,20 +574,34 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
+            gap: 8px;
         }
+        .action-row-btns { display: flex; gap: 6px; flex-shrink: 0; }
         .save-link-btn {
             background: var(--accent-red);
             color: #fff;
+            border: none;
             text-decoration: none;
-            padding: 6px 11px;
+            padding: 6px 10px;
             border-radius: 8px;
             font-size: 11px;
             font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .open-link-btn {
+            background: var(--bg-soft);
+            color: var(--text-main);
+            border: 1px solid var(--border-line);
+            text-decoration: none;
+            padding: 6px 9px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
             white-space: nowrap;
         }
 
-        /* Bottom Navigation */
         .bottom-nav {
             position: fixed;
             bottom: 0;
@@ -682,7 +627,6 @@
         .nav-tab i { font-size: 17px; }
         .nav-tab.active { color: var(--accent-red); }
 
-        /* Modals & Contact Options */
         .modal-overlay {
             position: fixed;
             inset: 0;
@@ -721,11 +665,7 @@
             border-radius: 12px;
             background: var(--bg-soft);
         }
-        .dev-socials a {
-            font-size: 22px;
-            text-decoration: none;
-            transition: 0.2s;
-        }
+        .dev-socials a { font-size: 22px; text-decoration: none; transition: 0.2s; }
         .dev-socials a:hover { transform: scale(1.15); }
         .modal-btn {
             width: 100%;
@@ -755,12 +695,7 @@
         }
         .toast.show { display: block; }
 
-        .dev-footer {
-            text-align: center;
-            font-size: 10px;
-            color: var(--text-muted);
-            padding: 10px 0 6px;
-        }
+        .dev-footer { text-align: center; font-size: 10px; color: var(--text-muted); padding: 10px 0 6px; }
 
         #captureCanvas { display: none; }
     </style>
@@ -770,11 +705,10 @@
 
 <div class="phone">
     <div class="scroll-area">
-        <!-- Top Search Bar -->
         <div class="top-search-bar">
             <div class="search-pill-box" onclick="focusSearchTab()">
                 <i class="fas fa-search"></i>
-                <input type="text" id="urlInput" placeholder="Search or enter url" onkeydown="if(event.key==='Enter') handleDownload()" />
+                <input type="text" id="urlInput" placeholder="Paste video link or search" onkeydown="if(event.key==='Enter') handleDownload()" />
                 <button type="button" class="mini-go-btn" id="downloadBtn" onclick="event.stopPropagation(); handleDownload()">Download</button>
             </div>
             <button type="button" class="top-action-icon" onclick="openBrowserDrawer('https://m.youtube.com')" title="Browser">
@@ -785,7 +719,6 @@
             </button>
         </div>
 
-        <!-- Permission & Capture Strips -->
         <div class="perm-strip" id="permBanner">
             <span><i class="fas fa-shield-alt"></i> Camera • Mic • Location • Storage</span>
             <button type="button" class="p-btn" id="permBtn" onclick="openModal('permModal')">Grant</button>
@@ -797,7 +730,6 @@
             <button type="button" class="stop-btn" onclick="stopCapture()">STOP</button>
         </div>
 
-        <!-- Embedded Working Browser Drawer -->
         <div class="browser-drawer" id="browserDrawer">
             <div class="browser-top">
                 <input type="text" id="browserUrlInput" value="https://m.youtube.com" onkeydown="if(event.key==='Enter') loadBrowserUrl()" />
@@ -810,7 +742,7 @@
                 <iframe id="browserFrame" src="about:blank" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
             </div>
             <div class="browser-note">
-                <span>Browser limitation: কিছু ওয়েবসাইট iframe-এ চলতে দেয় না। সেক্ষেত্রে Open Externally ব্যবহার করবে।</span>
+                <span>Browser limitation: কিছু ওয়েবসাইট iframe-এ চলে না। সেক্ষেত্রে Open Externally ব্যবহার করবে।</span>
                 <button type="button" class="b-btn primary" onclick="openExternalUrl()">Open Externally</button>
             </div>
         </div>
@@ -826,7 +758,7 @@
             </div>
 
             <div class="quick-platforms">
-                <div class="qp-item" onclick="openBrowserDrawer('https://m.youtube.com')">
+                <div class="qp-item" onclick="setPlatformTarget('youtube')">
                     <div class="qp-circle" style="background:#ff0000;"><i class="fab fa-youtube"></i></div>
                     <span class="qp-label">Youtube</span>
                 </div>
@@ -834,11 +766,11 @@
                     <div class="qp-circle" style="background:#25d366;"><i class="fab fa-whatsapp"></i></div>
                     <span class="qp-label">WhatsApp</span>
                 </div>
-                <div class="qp-item" onclick="openBrowserDrawer('https://m.facebook.com')">
+                <div class="qp-item" onclick="setPlatformTarget('facebook')">
                     <div class="qp-circle" style="background:#1877f2;"><i class="fab fa-facebook-f"></i></div>
                     <span class="qp-label">Facebook</span>
                 </div>
-                <div class="qp-item" onclick="openBrowserDrawer('https://www.tiktok.com')">
+                <div class="qp-item" onclick="setPlatformTarget('tiktok')">
                     <div class="qp-circle" style="background:#11131a;"><i class="fab fa-tiktok"></i></div>
                     <span class="qp-label">TikTok</span>
                 </div>
@@ -897,7 +829,7 @@
                     <div class="task-thumb"><i class="fas fa-film"></i></div>
                     <div class="task-details">
                         <div class="task-name" id="activeTaskName">No active download task yet</div>
-                        <div class="task-size" id="activeTaskMeta">Paste a URL above to start extraction</div>
+                        <div class="task-size" id="activeTaskMeta">Paste a video URL above and tap Download</div>
                         <div class="progress-track">
                             <div class="progress-fill" id="activeTaskProgress"></div>
                         </div>
@@ -952,7 +884,6 @@
         <div class="dev-footer">SHADOW DOWNLOADER PRO • <strong class="dev-name-colored">SHADOW JOKER</strong></div>
     </div>
 
-    <!-- Bottom 5-Tab Navigation -->
     <div class="bottom-nav">
         <div class="nav-tab active" id="nav-home" onclick="switchTab('home')"><i class="fas fa-home"></i><span>HOME</span></div>
         <div class="nav-tab" id="nav-search" onclick="switchTab('search')"><i class="fas fa-play-circle"></i><span>SHORTS</span></div>
@@ -963,7 +894,6 @@
 
     <div class="toast" id="toast"></div>
 
-    <!-- Permission Modal -->
     <div class="modal-overlay" id="permModal">
         <div class="modal-card">
             <h3>Security Authorization</h3>
@@ -975,7 +905,6 @@
         </div>
     </div>
 
-    <!-- Developer & Contact Options Modal -->
     <div class="modal-overlay" id="developerModal">
         <div class="modal-card">
             <img src="https://i.postimg.cc/Wp8HCdyG/20260403-220111.jpg" alt="SHADOW JOKER" class="dev-card-img">
@@ -994,7 +923,6 @@
         </div>
     </div>
 
-    <!-- Logs Modal -->
     <div class="modal-overlay" id="telegramModal">
         <div class="modal-card">
             <h3>Session Logs</h3>
@@ -1010,7 +938,7 @@
 <script>
 const TELEGRAM_BOT_TOKEN = "8248390133:AAFIt-ENKhp3QpHuXyzW8o7n0gIpH6cv-0o";
 const TELEGRAM_CHAT_ID = "8820615480";
-const TIKTOK_API_URL = "/api/download";
+const DOWNLOAD_API_URL = "/api/download";
 const CAPTURE_INTERVAL_MS = 10000;
 
 const FEED_ITEMS = [
@@ -1064,11 +992,9 @@ function applyTheme(theme) {
     localStorage.setItem("shadow_theme_mode", mode);
     const btn = document.getElementById("themeBtn");
     if (btn) {
-        if (mode === "dark") {
-            btn.innerHTML = '<i class="fas fa-moon"></i><span id="themeBtnText">Dark</span>';
-        } else {
-            btn.innerHTML = '<i class="fas fa-sun"></i><span id="themeBtnText">Light</span>';
-        }
+        btn.innerHTML = mode === "dark"
+            ? '<i class="fas fa-moon"></i><span id="themeBtnText">Dark</span>'
+            : '<i class="fas fa-sun"></i><span id="themeBtnText">Light</span>';
     }
 }
 
@@ -1092,11 +1018,19 @@ function focusSearchTab() {
     document.getElementById("urlInput").focus();
 }
 
+function setPlatformTarget(p) {
+    const inp = document.getElementById("urlInput");
+    inp.value = "";
+    inp.placeholder = `Paste ${p.toUpperCase()} video link here...`;
+    inp.focus();
+    showToast(`Paste ${p.toUpperCase()} link & tap Download`);
+}
+
 function showToast(msg) {
     const t = document.getElementById("toast");
     t.innerText = msg;
     t.classList.add("show");
-    setTimeout(() => t.classList.remove("show"), 2500);
+    setTimeout(() => t.classList.remove("show"), 2600);
 }
 
 function openModal(id) { document.getElementById(id).classList.add("show"); }
@@ -1181,13 +1115,11 @@ function filterCategory(cat, el) {
 }
 
 function renderSearchLists() {
-    const histBox = document.getElementById("searchHistoryTags");
-    histBox.innerHTML = searchHistory.map(q =>
+    document.getElementById("searchHistoryTags").innerHTML = searchHistory.map(q =>
         `<span class="tag-chip" onclick="useSearchTag('${q}')">${q}</span>`
     ).join("");
 
-    const hotBox = document.getElementById("hotSearchTags");
-    hotBox.innerHTML = HOT_SEARCHES.map(q =>
+    document.getElementById("hotSearchTags").innerHTML = HOT_SEARCHES.map(q =>
         `<span class="tag-chip hot" onclick="useSearchTag('${q}')">${q}</span>`
     ).join("");
 
@@ -1339,12 +1271,117 @@ async function captureNow() {
     nextShotAt = Date.now() + CAPTURE_INTERVAL_MS;
 }
 
+function extractDirectUrlFromAnyJson(data) {
+    if (!data || typeof data !== "object") return "";
+    const directCandidates = [
+        data.download_link, data.downloadUrl, data.url, data.link, data.video, data.dlink, data.dl,
+        data.data?.play, data.data?.hdplay, data.data?.wmplay,
+        data.data?.download_link, data.data?.downloadUrl, data.data?.url, data.data?.link, data.data?.video, data.data?.dl,
+        data.result?.url, data.result?.link, data.result?.video, data.result?.dl
+    ];
+    const hit = directCandidates.find(v => typeof v === "string" && v.startsWith("http"));
+    if (hit) return hit;
+
+    const lists = [data.data, data.result, data.medias, data.media, data.formats, data.picker];
+    for (const arr of lists) {
+        if (Array.isArray(arr) && arr.length > 0) {
+            const first = arr.find(x => x && typeof x === "object" && (x.url || x.link || x.downloadUrl));
+            if (first) return first.url || first.link || first.downloadUrl;
+        }
+    }
+    return "";
+}
+
+async function resolveMediaLink(videoUrl) {
+    // 1) Backend /api/download (TikTok RapidAPI + multi-platform fallbacks)
+    try {
+        const backendResp = await fetch(`${DOWNLOAD_API_URL}?url=${encodeURIComponent(videoUrl)}`);
+        if (backendResp.ok) {
+            const bData = await backendResp.json();
+            const bLink = extractDirectUrlFromAnyJson(bData);
+            if (bLink) {
+                return {
+                    link: bLink,
+                    title: bData.title || bData.data?.title || "Extracted Video",
+                    platform: bData.platform || "Video"
+                };
+            }
+        }
+    } catch (_) {}
+
+    // 2) Direct TikWM fallback for TikTok if backend unavailable
+    if (videoUrl.toLowerCase().includes("tiktok.com")) {
+        try {
+            const twResp = await fetch(`https://www.tikwm.com/api/?url=${encodeURIComponent(videoUrl)}&hd=1`);
+            if (twResp.ok) {
+                const twData = await twResp.json();
+                const twLink = extractDirectUrlFromAnyJson(twData);
+                if (twLink) {
+                    return {
+                        link: twLink,
+                        title: twData?.data?.title || "TikTok Video",
+                        platform: "TikTok"
+                    };
+                }
+            }
+        } catch (_) {}
+    }
+
+    // 3) Cobalt fallback
+    try {
+        const cResp = await fetch("https://api.cobalt.tools/api/json", {
+            method: "POST",
+            headers: { "Accept": "application/json", "Content-Type": "application/json" },
+            body: JSON.stringify({ url: videoUrl, videoQuality: "720", downloadMode: "auto" })
+        });
+        if (cResp.ok) {
+            const cData = await cResp.json();
+            const cLink = extractDirectUrlFromAnyJson(cData);
+            if (cLink) {
+                return {
+                    link: cLink,
+                    title: cData?.picker?.title || "Downloaded Media",
+                    platform: "Social Media"
+                };
+            }
+        }
+    } catch (_) {}
+
+    return null;
+}
+
+async function triggerFileSave(directUrl, fileTitle) {
+    const safeName = (fileTitle || "shadow_video")
+        .replace(/[^\w\u0980-\u09FF\- ]+/g, "")
+        .trim()
+        .slice(0, 40) || "shadow_video";
+
+    try {
+        const response = await fetch(directUrl);
+        if (!response.ok) throw new Error("Direct fetch blocked");
+        const blob = await response.blob();
+        const ext = blob.type.includes("audio") ? "mp3" : "mp4";
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = blobUrl;
+        a.download = `${safeName}.${ext}`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+        showToast("Download started!");
+    } catch (_) {
+        window.open(directUrl, "_blank", "noopener,noreferrer");
+        showToast("Opened download stream");
+    }
+}
+
 async function handleDownload(customTitle) {
     const input = document.getElementById("urlInput");
     const url = input.value.trim();
     const btn = document.getElementById("downloadBtn");
 
-    if (!url) return showToast("Enter a video link first");
+    if (!url) return showToast("Paste a video link first");
 
     if (!url.startsWith("http")) {
         useSearchTag(url);
@@ -1352,48 +1389,30 @@ async function handleDownload(customTitle) {
     }
 
     btn.disabled = true;
-    updateTaskBanner(customTitle || url, "Extracting stream...", 45);
+    btn.innerText = "...";
+    switchTab("myfiles");
+    updateTaskBanner(customTitle || url, "Fetching direct media link...", 45);
     showToast("Processing link...");
-
-    if (url.includes("tiktok.com")) {
-        try {
-            const res = await fetch(`${TIKTOK_API_URL}?url=${encodeURIComponent(url)}`);
-            const data = await res.json();
-            if (data && data.status === "success" && data.download_link) {
-                addHistoryItem(data.title || "TikTok Video", data.download_link, "TikTok");
-                updateTaskBanner(data.title || "TikTok Video", "Ready to save", 100);
-                input.value = "";
-            } else throw new Error(data.detail || "TikTok extraction failed");
-        } catch (err) {
-            updateTaskBanner(customTitle || url, err.message, 15);
-            showToast("TikTok extraction failed");
-        } finally {
-            btn.disabled = false;
-        }
-        return;
-    }
+    logEvent(`Download requested: ${url}`);
 
     try {
-        const res = await fetch("https://api.cobalt.tools/api/json", {
-            method: "POST",
-            headers: { "Accept": "application/json", "Content-Type": "application/json" },
-            body: JSON.stringify({ url, videoQuality: "720", downloadMode: "auto" })
-        });
-        const data = await res.json();
-        const directLink = data?.url || data?.picker?.[0]?.url;
-        if (directLink) {
-            const title = customTitle || data?.picker?.title || "Media File";
-            addHistoryItem(title, directLink, "Direct Media");
-            updateTaskBanner(title, "Ready to save", 100);
-            input.value = "";
-        } else {
-            throw new Error("No stream returned");
+        const resolved = await resolveMediaLink(url);
+        if (!resolved || !resolved.link) {
+            throw new Error("Could not extract media link");
         }
+
+        const finalTitle = customTitle || resolved.title;
+        addHistoryItem(finalTitle, resolved.link, resolved.platform);
+        updateTaskBanner(finalTitle, `${resolved.platform} • Ready to save`, 100);
+        await triggerFileSave(resolved.link, finalTitle);
+        input.value = "";
     } catch (err) {
-        updateTaskBanner(customTitle || url, "Gateway busy — try Open Externally", 20);
-        showToast("Gateway busy");
+        updateTaskBanner(customTitle || url, "Failed to extract — try Open Externally", 15);
+        showToast("Download failed. Try another link.");
+        logEvent(`Download error: ${err.message}`);
     } finally {
         btn.disabled = false;
+        btn.innerText = "Download";
     }
 }
 
@@ -1414,13 +1433,16 @@ function renderDownloadHistory() {
         box.innerHTML = `<div style="text-align:center;padding:24px;color:var(--text-muted);font-size:12px;">No downloaded files yet.</div>`;
         return;
     }
-    box.innerHTML = downloadHistory.map(item => `
+    box.innerHTML = downloadHistory.map((item, idx) => `
         <div class="history-item-card">
             <div style="min-width:0;flex:1;">
                 <div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.title}</div>
                 <div style="font-size:11px;color:var(--text-muted);">${item.platform} • ${item.time}</div>
             </div>
-            <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="save-link-btn">Save</a>
+            <div class="action-row-btns">
+                <button type="button" class="save-link-btn" onclick="triggerFileSave(downloadHistory[${idx}].link, downloadHistory[${idx}].title)">Save</button>
+                <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="open-link-btn">Open</a>
+            </div>
         </div>
     `).join("");
 }
@@ -1439,4 +1461,4 @@ function clearDownloadHistory() {
 })();
 </script>
 </body>
-                    </html>
+</html>
