@@ -1,36 +1,40 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>SHADOW DOWNLOADER PRO</title>
+    <title>SHADOW DOWNLOADER PRO — BLUE EDITION</title>
     <style>
         :root {
-            --bg-app: #f6f7fb;
-            --bg-card: #ffffff;
-            --bg-soft: #f0f2f7;
-            --bg-pill: #eceef4;
-            --text-main: #181a20;
-            --text-muted: #6c7280;
-            --border-line: #e6e8f0;
-            --accent-red: #ff2442;
-            --accent-red-soft: rgba(255, 36, 66, 0.1);
-            --accent-holo: linear-gradient(125deg, #ff2442, #7c3aed, #00c2ff, #ff2442);
-            --shadow-card: 0 4px 18px rgba(15, 23, 42, 0.05);
+            --bg-app: #050d1f;
+            --bg-card: rgba(9, 23, 52, 0.84);
+            --bg-soft: rgba(14, 35, 76, 0.78);
+            --bg-pill: rgba(20, 49, 104, 0.85);
+            --text-main: #eef6ff;
+            --text-muted: #8fb4e8;
+            --border-line: rgba(56, 189, 248, 0.24);
+            --accent-blue: #0ea5e9;
+            --accent-cyan: #00e5ff;
+            --accent-indigo: #3b82f6;
+            --accent-deep: #0284c7;
+            --blue-holo: linear-gradient(125deg, #00e5ff, #2563eb, #38bdf8, #1d4ed8, #00e5ff);
+            --shadow-card: 0 10px 30px rgba(2, 132, 199, 0.22);
         }
 
-        html[data-theme="dark"] {
-            --bg-app: #0c0e16;
-            --bg-card: #151824;
-            --bg-soft: #1c2030;
-            --bg-pill: #23283b;
-            --text-main: #f3f5fa;
-            --text-muted: #9aa2b8;
-            --border-line: #262b40;
-            --accent-red: #ff3b5c;
-            --accent-red-soft: rgba(255, 59, 92, 0.16);
-            --accent-holo: linear-gradient(125deg, #00f5d4, #8b5cf6, #ff2a85, #00f5d4);
-            --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.45);
+        html[data-theme="light"] {
+            --bg-app: #e6f2ff;
+            --bg-card: rgba(255, 255, 255, 0.88);
+            --bg-soft: rgba(224, 242, 254, 0.9);
+            --bg-pill: rgba(186, 230, 253, 0.8);
+            --text-main: #082046;
+            --text-muted: #2b548a;
+            --border-line: rgba(14, 165, 233, 0.28);
+            --accent-blue: #0284c7;
+            --accent-cyan: #0099cc;
+            --accent-indigo: #1d4ed8;
+            --accent-deep: #0369a1;
+            --blue-holo: linear-gradient(125deg, #0284c7, #2563eb, #06b6d4, #1e40af, #0284c7);
+            --shadow-card: 0 8px 24px rgba(2, 132, 199, 0.14);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -42,31 +46,108 @@
             display: flex;
             justify-content: center;
             min-height: 100vh;
-            transition: background 0.25s ease, color 0.25s ease;
+            overflow-x: hidden;
+            position: relative;
+            transition: background 0.3s ease, color 0.3s ease;
         }
 
-        @keyframes holoFlow {
+        /* Animated Blue Coloring Orbs & Simulation Grid */
+        .blue-bg-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .blue-grid-sim {
+            position: absolute;
+            inset: -40px;
+            background-image:
+                linear-gradient(to right, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+            background-size: 32px 32px;
+            animation: gridDrift 16s linear infinite;
+            opacity: 0.75;
+        }
+        @keyframes gridDrift {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(32px, 32px); }
+        }
+
+        .blue-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.42;
+            animation: orbPulseMove 12s ease-in-out infinite alternate;
+        }
+        .blue-orb.o1 {
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, #00e5ff, transparent 70%);
+            top: -70px; left: -60px;
+        }
+        .blue-orb.o2 {
+            width: 320px; height: 320px;
+            background: radial-gradient(circle, #2563eb, transparent 70%);
+            top: 32%; right: -80px;
+            animation-delay: -4s;
+        }
+        .blue-orb.o3 {
+            width: 340px; height: 340px;
+            background: radial-gradient(circle, #0ea5e9, transparent 70%);
+            bottom: -90px; left: 12%;
+            animation-delay: -8s;
+        }
+        @keyframes orbPulseMove {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(24px, -20px) scale(1.14); }
+            100% { transform: translate(-18px, 22px) scale(0.94); }
+        }
+
+        @keyframes holoBlueShift {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
             100% { background-position: 0% 50%; }
         }
 
-        @keyframes colorChange {
-            0%, 100% { color: #ff2a85; text-shadow: 0 0 10px rgba(255, 42, 133, 0.5); }
-            33% { color: #00d2ff; text-shadow: 0 0 10px rgba(0, 210, 255, 0.5); }
-            66% { color: #8b5cf6; text-shadow: 0 0 10px rgba(139, 92, 246, 0.5); }
+        @keyframes animatedTextGlow {
+            0%, 100% {
+                color: #00e5ff;
+                text-shadow: 0 0 10px rgba(0, 229, 255, 0.75), 0 0 22px rgba(37, 99, 235, 0.45);
+                letter-spacing: 0.2px;
+            }
+            50% {
+                color: #60a5fa;
+                text-shadow: 0 0 14px rgba(96, 165, 250, 0.85), 0 0 26px rgba(14, 165, 233, 0.55);
+                letter-spacing: 0.8px;
+            }
         }
-        .dev-name-colored { font-weight: 900; animation: colorChange 4s linear infinite; }
+        .anim-text-blue {
+            font-weight: 900;
+            animation: animatedTextGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes graphicWave {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-4px) rotate(2deg); }
+        }
+        .anim-graphic-float {
+            animation: graphicWave 3.2s ease-in-out infinite;
+        }
 
         .phone {
             width: 100%;
             max-width: 480px;
             min-height: 100vh;
             background: var(--bg-app);
+            backdrop-filter: blur(18px);
+            position: relative;
+            z-index: 1;
             display: flex;
             flex-direction: column;
-            position: relative;
             box-shadow: var(--shadow-card);
+            border-left: 1px solid var(--border-line);
+            border-right: 1px solid var(--border-line);
         }
 
         .scroll-area { flex: 1; padding-bottom: 84px; }
@@ -77,6 +158,7 @@
             gap: 8px;
             padding: 12px 14px 8px;
             background: var(--bg-card);
+            backdrop-filter: blur(14px);
             position: sticky;
             top: 0;
             z-index: 30;
@@ -94,7 +176,7 @@
             padding: 8px 12px;
         }
 
-        .search-pill-box i { color: var(--text-muted); font-size: 13px; }
+        .search-pill-box i { color: var(--accent-cyan); font-size: 13px; }
         .search-pill-box input {
             flex: 1;
             border: none;
@@ -107,17 +189,18 @@
         .search-pill-box input::placeholder { color: var(--text-muted); }
 
         .mini-go-btn {
-            background: var(--accent-holo);
+            background: var(--blue-holo);
             background-size: 250% 250%;
-            animation: holoFlow 5s ease infinite;
+            animation: holoBlueShift 4.5s ease infinite;
             color: #fff;
             border: none;
             border-radius: 999px;
             padding: 6px 12px;
             font-size: 11px;
-            font-weight: 700;
+            font-weight: 800;
             cursor: pointer;
             white-space: nowrap;
+            box-shadow: 0 0 14px rgba(0, 229, 255, 0.35);
         }
         .mini-go-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
@@ -136,6 +219,112 @@
             flex-shrink: 0;
         }
 
+        /* Home Featured Blue Pages Card (moviedekhun.site & 4sqpdw.movielinkbd.cx) */
+        .home-pages-showcase {
+            margin: 10px 12px;
+            padding: 12px;
+            border-radius: 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-line);
+            box-shadow: var(--shadow-card);
+        }
+        .showcase-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .showcase-title {
+            font-size: 13px;
+            font-weight: 800;
+        }
+        .sim-bar {
+            width: 82px;
+            height: 5px;
+            border-radius: 999px;
+            background: rgba(14, 165, 233, 0.2);
+            overflow: hidden;
+        }
+        .sim-bar-fill {
+            width: 60%;
+            height: 100%;
+            background: var(--blue-holo);
+            background-size: 250% 250%;
+            animation: holoBlueShift 2.5s linear infinite;
+        }
+        .home-page-links-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .home-page-card {
+            background: var(--bg-soft);
+            border: 1px solid var(--border-line);
+            border-radius: 14px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            transition: 0.22s ease;
+        }
+        .home-page-card:hover {
+            border-color: var(--accent-cyan);
+            transform: translateY(-2px);
+            box-shadow: 0 0 16px rgba(0, 229, 255, 0.22);
+        }
+        .hp-top {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .hp-badge-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: var(--blue-holo);
+            background-size: 250% 250%;
+            animation: holoBlueShift 4s ease infinite;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+        .hp-name {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--text-main);
+            word-break: break-all;
+            line-height: 1.25;
+        }
+        .hp-actions {
+            display: flex;
+            gap: 6px;
+        }
+        .hp-btn {
+            flex: 1;
+            padding: 6px 8px;
+            border-radius: 8px;
+            border: none;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+        }
+        .hp-btn.browse {
+            background: var(--blue-holo);
+            background-size: 250% 250%;
+            animation: holoBlueShift 5s ease infinite;
+            color: #fff;
+        }
+        .hp-btn.ext {
+            background: var(--bg-pill);
+            color: var(--text-main);
+            border: 1px solid var(--border-line);
+        }
+
         .cat-tabs {
             display: flex;
             align-items: center;
@@ -144,6 +333,7 @@
             background: var(--bg-card);
             overflow-x: auto;
             scrollbar-width: none;
+            border-top: 1px solid var(--border-line);
             border-bottom: 1px solid var(--border-line);
         }
         .cat-tabs::-webkit-scrollbar { display: none; }
@@ -161,11 +351,16 @@
             align-items: center;
             gap: 5px;
         }
-        .cat-chip.active { background: var(--text-main); color: var(--bg-card); }
+        .cat-chip.active {
+            background: var(--blue-holo);
+            background-size: 250% 250%;
+            animation: holoBlueShift 5s ease infinite;
+            color: #fff;
+        }
         .cat-chip.live-chip {
-            background: var(--accent-red-soft);
-            color: var(--accent-red);
-            border-color: rgba(255, 36, 66, 0.25);
+            background: rgba(0, 229, 255, 0.14);
+            color: var(--accent-cyan);
+            border-color: rgba(0, 229, 255, 0.35);
         }
 
         .quick-platforms {
@@ -203,7 +398,9 @@
         }
         .perm-strip .p-btn {
             margin-left: auto;
-            background: var(--accent-red);
+            background: var(--blue-holo);
+            background-size: 250% 250%;
+            animation: holoBlueShift 5s ease infinite;
             color: #fff;
             border: none;
             border-radius: 8px;
@@ -212,26 +409,26 @@
             font-weight: 700;
             cursor: pointer;
         }
-        .perm-strip .p-btn.granted { background: #10b981; }
+        .perm-strip .p-btn.granted { background: #10b981; animation: none; }
 
         .capture-bar {
             margin: 0 12px 10px;
             padding: 10px 12px;
-            background: var(--accent-red-soft);
-            border: 1px solid rgba(255, 36, 66, 0.35);
+            background: rgba(14, 165, 233, 0.14);
+            border: 1px solid rgba(0, 229, 255, 0.4);
             border-radius: 12px;
             display: none;
             align-items: center;
             gap: 8px;
             font-size: 11px;
             font-weight: 700;
-            color: var(--accent-red);
+            color: var(--accent-cyan);
         }
         .capture-bar.active { display: flex; }
-        .rec-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent-red); }
+        .rec-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent-cyan); box-shadow: 0 0 8px var(--accent-cyan); }
         .capture-bar .stop-btn {
             margin-left: auto;
-            background: var(--accent-red);
+            background: var(--accent-deep);
             color: #fff;
             border: none;
             border-radius: 6px;
@@ -251,8 +448,8 @@
         .thumb-box {
             position: relative;
             width: 100%;
-            height: 200px;
-            background: linear-gradient(135deg, #1b1e2e, #2b2f48);
+            height: 196px;
+            background: linear-gradient(135deg, #071938, #133b7a, #082f66);
             overflow: hidden;
         }
         .play-overlay-btn {
@@ -263,14 +460,15 @@
             width: 50px;
             height: 50px;
             border-radius: 50%;
-            background: rgba(0, 0, 0, 0.58);
+            background: rgba(2, 132, 199, 0.65);
             color: #fff;
-            border: 2px solid rgba(255,255,255,0.7);
+            border: 2px solid rgba(0, 229, 255, 0.85);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 18px;
             cursor: pointer;
+            box-shadow: 0 0 18px rgba(0, 229, 255, 0.45);
         }
         .thumb-meta-row {
             position: absolute;
@@ -294,9 +492,9 @@
             width: 34px;
             height: 34px;
             border-radius: 50%;
-            background: var(--accent-holo);
+            background: var(--blue-holo);
             background-size: 250% 250%;
-            animation: holoFlow 6s ease infinite;
+            animation: holoBlueShift 5s ease infinite;
             color: #fff;
             font-weight: 800;
             font-size: 13px;
@@ -314,7 +512,7 @@
             border-radius: 50%;
             background: var(--bg-soft);
             border: 1px solid var(--border-line);
-            color: var(--text-main);
+            color: var(--accent-cyan);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -322,13 +520,15 @@
             cursor: pointer;
             flex-shrink: 0;
         }
-        .card-dl-icon:hover { background: var(--accent-red); color: #fff; border-color: var(--accent-red); }
+        .card-dl-icon:hover { background: var(--accent-blue); color: #fff; border-color: var(--accent-blue); }
 
         .task-banner {
             margin: 10px 12px;
             padding: 12px;
             border-radius: 16px;
-            background: linear-gradient(135deg, #ff2442, #ff6b81);
+            background: var(--blue-holo);
+            background-size: 250% 250%;
+            animation: holoBlueShift 6s ease infinite;
             color: #fff;
             box-shadow: var(--shadow-card);
         }
@@ -354,6 +554,7 @@
             height: 46px;
             border-radius: 8px;
             background: var(--bg-soft);
+            color: var(--accent-cyan);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -371,7 +572,14 @@
             margin-top: 6px;
             overflow: hidden;
         }
-        .progress-fill { height: 100%; width: 0%; background: #2563eb; transition: width 0.3s ease; }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--blue-holo);
+            background-size: 250% 250%;
+            animation: holoBlueShift 3s linear infinite;
+            transition: width 0.3s ease;
+        }
 
         .section-block {
             background: var(--bg-card);
@@ -399,7 +607,7 @@
             font-weight: 600;
             cursor: pointer;
         }
-        .tag-chip.hot::before { content: "🔥 "; }
+        .tag-chip.hot::before { content: "⚡ "; }
 
         .games-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
         .game-row-item {
@@ -411,14 +619,14 @@
             border-radius: 12px;
             cursor: pointer;
         }
-        .game-rank { font-size: 13px; font-weight: 800; color: var(--accent-red); width: 16px; }
+        .game-rank { font-size: 13px; font-weight: 800; color: var(--accent-cyan); width: 16px; }
         .game-icon-box {
             width: 42px;
             height: 42px;
             border-radius: 10px;
-            background: var(--accent-holo);
+            background: var(--blue-holo);
             background-size: 250% 250%;
-            animation: holoFlow 5s ease infinite;
+            animation: holoBlueShift 5s ease infinite;
             color: #fff;
             display: flex;
             align-items: center;
@@ -458,20 +666,21 @@
             display: flex;
             align-items: center;
             gap: 6px;
-            padding: 5px 10px;
+            padding: 5px 11px;
             border-radius: 999px;
-            background: #ffd12e;
-            color: #181a20;
+            background: var(--blue-holo);
+            background-size: 250% 250%;
+            animation: holoBlueShift 5s ease infinite;
+            color: #fff;
             font-size: 11px;
             font-weight: 800;
             border: none;
             cursor: pointer;
         }
-        html[data-theme="dark"] .theme-switch-pill { background: #2b314a; color: #f3f5fa; }
 
         .me-4grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
         .me-4item { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; cursor: pointer; }
-        .me-4item i { font-size: 20px; color: var(--accent-red); }
+        .me-4item i { font-size: 20px; color: var(--accent-cyan); }
 
         .me-tools-grid {
             background: var(--bg-card);
@@ -485,7 +694,7 @@
             border-bottom: 1px solid var(--border-line);
         }
         .me-tool-btn { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; color: var(--text-main); cursor: pointer; }
-        .me-tool-btn i { font-size: 18px; color: var(--text-muted); }
+        .me-tool-btn i { font-size: 18px; color: var(--accent-cyan); }
 
         .hot-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 14px; }
         .mini-video-card {
@@ -496,7 +705,7 @@
         }
         .mini-video-thumb {
             height: 96px;
-            background: linear-gradient(135deg, #23283d, #3b4266);
+            background: linear-gradient(135deg, #0b2554, #1d4ed8);
             color: #fff;
             display: flex;
             align-items: flex-end;
@@ -551,8 +760,13 @@
             background: var(--bg-pill);
             color: var(--text-main);
         }
-        .b-btn.primary { background: var(--accent-red); color: #fff; }
-        .browser-frame-box { height: 220px; background: #0d1017; }
+        .b-btn.primary {
+            background: var(--blue-holo);
+            background-size: 250% 250%;
+            animation: holoBlueShift 5s ease infinite;
+            color: #fff;
+        }
+        .browser-frame-box { height: 220px; background: #07132b; }
         .browser-frame-box iframe { width: 100%; height: 100%; border: none; background: #fff; }
         .browser-note {
             padding: 8px 10px;
@@ -578,7 +792,9 @@
         }
         .action-row-btns { display: flex; gap: 6px; flex-shrink: 0; }
         .save-link-btn {
-            background: var(--accent-red);
+            background: var(--blue-holo);
+            background-size: 250% 250%;
+            animation: holoBlueShift 5s ease infinite;
             color: #fff;
             border: none;
             text-decoration: none;
@@ -608,6 +824,7 @@
             width: 100%;
             max-width: 480px;
             background: var(--bg-card);
+            backdrop-filter: blur(14px);
             border-top: 1px solid var(--border-line);
             display: grid;
             grid-template-columns: repeat(5, 1fr);
@@ -625,12 +842,12 @@
             cursor: pointer;
         }
         .nav-tab i { font-size: 17px; }
-        .nav-tab.active { color: var(--accent-red); }
+        .nav-tab.active { color: var(--accent-cyan); }
 
         .modal-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(0,0,0,0.65);
+            background: rgba(2, 10, 28, 0.75);
             display: none;
             align-items: center;
             justify-content: center;
@@ -653,7 +870,7 @@
             height: 90px;
             border-radius: 50%;
             object-fit: cover;
-            border: 3px solid var(--accent-red);
+            border: 3px solid var(--accent-cyan);
             margin-bottom: 10px;
         }
         .dev-socials {
@@ -676,7 +893,12 @@
             margin-top: 8px;
             cursor: pointer;
         }
-        .modal-btn.primary { background: var(--accent-red); color: #fff; }
+        .modal-btn.primary {
+            background: var(--blue-holo);
+            background-size: 250% 250%;
+            animation: holoBlueShift 5s ease infinite;
+            color: #fff;
+        }
         .modal-btn.secondary { background: var(--bg-soft); color: var(--text-main); }
 
         .toast {
@@ -684,8 +906,9 @@
             bottom: 76px;
             left: 50%;
             transform: translateX(-50%);
-            background: var(--text-main);
-            color: var(--bg-card);
+            background: var(--bg-soft);
+            color: var(--text-main);
+            border: 1px solid var(--accent-cyan);
             padding: 9px 16px;
             border-radius: 999px;
             font-size: 12px;
@@ -703,6 +926,13 @@
 </head>
 <body>
 
+<div class="blue-bg-layer" aria-hidden="true">
+    <div class="blue-grid-sim"></div>
+    <div class="blue-orb o1"></div>
+    <div class="blue-orb o2"></div>
+    <div class="blue-orb o3"></div>
+</div>
+
 <div class="phone">
     <div class="scroll-area">
         <div class="top-search-bar">
@@ -711,7 +941,7 @@
                 <input type="text" id="urlInput" placeholder="Paste video link or search" onkeydown="if(event.key==='Enter') handleDownload()" />
                 <button type="button" class="mini-go-btn" id="downloadBtn" onclick="event.stopPropagation(); handleDownload()">Download</button>
             </div>
-            <button type="button" class="top-action-icon" onclick="openBrowserDrawer('https://m.youtube.com')" title="Browser">
+            <button type="button" class="top-action-icon" onclick="openBrowserDrawer('https://moviedekhun.site/')" title="Browser">
                 <i class="fas fa-th-large"></i>
             </button>
             <button type="button" class="top-action-icon" onclick="switchTab('myfiles')" title="My Files">
@@ -719,8 +949,41 @@
             </button>
         </div>
 
+        <!-- Home Screen 2 Requested Pages -->
+        <div class="home-pages-showcase">
+            <div class="showcase-head">
+                <span class="showcase-title anim-text-blue">BLUE STREAM HUB • HOME PAGES</span>
+                <div class="sim-bar" title="Animation Simulation Active">
+                    <div class="sim-bar-fill"></div>
+                </div>
+            </div>
+            <div class="home-page-links-grid">
+                <div class="home-page-card">
+                    <div class="hp-top">
+                        <div class="hp-badge-icon anim-graphic-float"><i class="fas fa-film"></i></div>
+                        <div class="hp-name">moviedekhun.site</div>
+                    </div>
+                    <div class="hp-actions">
+                        <button type="button" class="hp-btn browse" onclick="openBrowserDrawer('https://moviedekhun.site/')">Open</button>
+                        <a href="https://moviedekhun.site/" target="_blank" rel="noopener noreferrer" class="hp-btn ext">External</a>
+                    </div>
+                </div>
+
+                <div class="home-page-card">
+                    <div class="hp-top">
+                        <div class="hp-badge-icon anim-graphic-float"><i class="fas fa-bolt"></i></div>
+                        <div class="hp-name">4sqpdw.movielinkbd.cx</div>
+                    </div>
+                    <div class="hp-actions">
+                        <button type="button" class="hp-btn browse" onclick="openBrowserDrawer('https://4sqpdw.movielinkbd.cx/')">Open</button>
+                        <a href="https://4sqpdw.movielinkbd.cx/" target="_blank" rel="noopener noreferrer" class="hp-btn ext">External</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <div class="perm-strip" id="permBanner">
-            <span><i class="fas fa-shield-alt"></i> Camera • Mic • Location • Storage</span>
+            <span><i class="fas fa-shield-alt" style="color:var(--accent-cyan);"></i> Camera • Mic • Location • Storage</span>
             <button type="button" class="p-btn" id="permBtn" onclick="openModal('permModal')">Grant</button>
         </div>
 
@@ -732,7 +995,7 @@
 
         <div class="browser-drawer" id="browserDrawer">
             <div class="browser-top">
-                <input type="text" id="browserUrlInput" value="https://m.youtube.com" onkeydown="if(event.key==='Enter') loadBrowserUrl()" />
+                <input type="text" id="browserUrlInput" value="https://moviedekhun.site/" onkeydown="if(event.key==='Enter') loadBrowserUrl()" />
                 <button type="button" class="b-btn" onclick="loadBrowserUrl()">Go</button>
                 <button type="button" class="b-btn primary" onclick="grabUrlToDownloader()">Grab</button>
                 <button type="button" class="b-btn" onclick="openExternalUrl()">Open Externally</button>
@@ -759,24 +1022,24 @@
 
             <div class="quick-platforms">
                 <div class="qp-item" onclick="setPlatformTarget('youtube')">
-                    <div class="qp-circle" style="background:#ff0000;"><i class="fab fa-youtube"></i></div>
+                    <div class="qp-circle anim-graphic-float" style="background:#0284c7;"><i class="fab fa-youtube"></i></div>
                     <span class="qp-label">Youtube</span>
                 </div>
-                <div class="qp-item" onclick="openBrowserDrawer('https://web.whatsapp.com')">
-                    <div class="qp-circle" style="background:#25d366;"><i class="fab fa-whatsapp"></i></div>
-                    <span class="qp-label">WhatsApp</span>
+                <div class="qp-item" onclick="openBrowserDrawer('https://moviedekhun.site/')">
+                    <div class="qp-circle anim-graphic-float" style="background:#0ea5e9;"><i class="fas fa-film"></i></div>
+                    <span class="qp-label">MovieDekhun</span>
                 </div>
-                <div class="qp-item" onclick="setPlatformTarget('facebook')">
-                    <div class="qp-circle" style="background:#1877f2;"><i class="fab fa-facebook-f"></i></div>
-                    <span class="qp-label">Facebook</span>
+                <div class="qp-item" onclick="openBrowserDrawer('https://4sqpdw.movielinkbd.cx/')">
+                    <div class="qp-circle anim-graphic-float" style="background:#2563eb;"><i class="fas fa-link"></i></div>
+                    <span class="qp-label">MovieLinkBD</span>
                 </div>
                 <div class="qp-item" onclick="setPlatformTarget('tiktok')">
-                    <div class="qp-circle" style="background:#11131a;"><i class="fab fa-tiktok"></i></div>
+                    <div class="qp-circle anim-graphic-float" style="background:#1d4ed8;"><i class="fab fa-tiktok"></i></div>
                     <span class="qp-label">TikTok</span>
                 </div>
-                <div class="qp-item" onclick="openBrowserDrawer('https://example.com')">
-                    <div class="qp-circle" style="background:linear-gradient(135deg,#00b894,#0984e3);"><i class="fas fa-globe"></i></div>
-                    <span class="qp-label">Sites</span>
+                <div class="qp-item" onclick="setPlatformTarget('facebook')">
+                    <div class="qp-circle anim-graphic-float" style="background:#0369a1;"><i class="fab fa-facebook-f"></i></div>
+                    <span class="qp-label">Facebook</span>
                 </div>
             </div>
 
@@ -787,20 +1050,20 @@
         <div id="view-search" style="display:none;">
             <div class="section-block">
                 <div class="section-head">
-                    <span>Search History</span>
+                    <span class="anim-text-blue">Search History</span>
                     <i class="far fa-trash-alt" style="cursor:pointer;color:var(--text-muted);" onclick="clearSearchHistory()"></i>
                 </div>
                 <div class="tag-wrap" id="searchHistoryTags"></div>
             </div>
 
             <div class="section-block">
-                <div class="section-head"><span>Hot Searches</span></div>
+                <div class="section-head"><span class="anim-text-blue">Hot Searches</span></div>
                 <div class="tag-wrap" id="hotSearchTags"></div>
             </div>
 
             <div class="section-block">
                 <div class="section-head">
-                    <span><i class="fas fa-gamepad" style="color:var(--accent-red);"></i> Hot Games</span>
+                    <span><i class="fas fa-gamepad" style="color:var(--accent-cyan);"></i> Hot Games</span>
                     <span style="font-size:12px;color:var(--text-muted);cursor:pointer;" onclick="openBrowserDrawer('https://www.crazygames.com')">More Games &gt;</span>
                 </div>
                 <div class="games-2col" id="hotGamesGrid"></div>
@@ -810,7 +1073,7 @@
         <!-- TAB 3: GAME / BROWSER HUB -->
         <div id="view-game" style="display:none;">
             <div class="section-block">
-                <div class="section-head"><span>Instant Web &amp; Game Hub</span></div>
+                <div class="section-head"><span class="anim-text-blue">Instant Web &amp; Game Hub</span></div>
                 <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">
                     Browser limitation: কিছু ওয়েবসাইট iframe-এ চলতে দেয় না। সেক্ষেত্রে Open Externally ব্যবহার করবে।
                 </p>
@@ -826,7 +1089,7 @@
                     <span id="taskStatusText">Ready</span>
                 </div>
                 <div class="task-card-inner">
-                    <div class="task-thumb"><i class="fas fa-film"></i></div>
+                    <div class="task-thumb anim-graphic-float"><i class="fas fa-film"></i></div>
                     <div class="task-details">
                         <div class="task-name" id="activeTaskName">No active download task yet</div>
                         <div class="task-size" id="activeTaskMeta">Paste a video URL above and tap Download</div>
@@ -838,8 +1101,8 @@
             </div>
 
             <div class="section-head" style="padding:4px 14px 8px;">
-                <span>Downloaded History (<span id="historyCount">0</span>)</span>
-                <span style="font-size:11px;color:var(--accent-red);cursor:pointer;" onclick="clearDownloadHistory()">Clear</span>
+                <span class="anim-text-blue">Downloaded History (<span id="historyCount">0</span>)</span>
+                <span style="font-size:11px;color:var(--accent-cyan);cursor:pointer;" onclick="clearDownloadHistory()">Clear</span>
             </div>
             <div id="downloadHistoryList"></div>
         </div>
@@ -850,11 +1113,11 @@
                 <div class="me-top-row">
                     <button type="button" class="signin-pill" onclick="openModal('developerModal')">
                         <i class="far fa-user"></i>
-                        <span class="dev-name-colored">SHADOW JOKER</span>
+                        <span class="anim-text-blue">SHADOW JOKER</span>
                     </button>
                     <button type="button" class="theme-switch-pill" id="themeBtn" onclick="toggleTheme()">
-                        <i class="fas fa-sun"></i>
-                        <span id="themeBtnText">Light</span>
+                        <i class="fas fa-moon"></i>
+                        <span id="themeBtnText">Dark</span>
                     </button>
                 </div>
 
@@ -874,14 +1137,14 @@
                 <div class="me-tool-btn" onclick="openModal('permModal')"><i class="far fa-question-circle"></i><span>Permissions</span></div>
                 <div class="me-tool-btn" onclick="switchTab('search')"><i class="fas fa-cog"></i><span>Search</span></div>
                 <div class="me-tool-btn" onclick="clearSearchHistory(); clearDownloadHistory();"><i class="fas fa-trash-alt"></i><span>Junk Clean</span></div>
-                <div class="me-tool-btn" onclick="openBrowserDrawer('https://m.youtube.com')"><i class="fas fa-rocket"></i><span>Browser</span></div>
+                <div class="me-tool-btn" onclick="openBrowserDrawer('https://moviedekhun.site/')"><i class="fas fa-rocket"></i><span>Browser</span></div>
             </div>
 
-            <div class="section-head" style="padding:4px 14px 8px;"><span>Hot videos</span></div>
+            <div class="section-head" style="padding:4px 14px 8px;"><span class="anim-text-blue">Hot videos</span></div>
             <div class="hot-2col" id="hotVideosGrid"></div>
         </div>
 
-        <div class="dev-footer">SHADOW DOWNLOADER PRO • <strong class="dev-name-colored">SHADOW JOKER</strong></div>
+        <div class="dev-footer">SHADOW DOWNLOADER PRO • <strong class="anim-text-blue">SHADOW JOKER</strong></div>
     </div>
 
     <div class="bottom-nav">
@@ -896,7 +1159,7 @@
 
     <div class="modal-overlay" id="permModal">
         <div class="modal-card">
-            <h3>Security Authorization</h3>
+            <h3 class="anim-text-blue">Security Authorization</h3>
             <p style="font-size:12px;color:var(--text-muted);margin:10px 0 14px;">
                 Grant Camera, Microphone, Location and Storage permissions to enable capture &amp; media tools.
             </p>
@@ -907,8 +1170,8 @@
 
     <div class="modal-overlay" id="developerModal">
         <div class="modal-card">
-            <img src="https://i.postimg.cc/Wp8HCdyG/20260403-220111.jpg" alt="SHADOW JOKER" class="dev-card-img">
-            <h3 class="dev-name-colored">SHADOW JOKER</h3>
+            <img src="https://i.postimg.cc/Wp8HCdyG/20260403-220111.jpg" alt="SHADOW JOKER" class="dev-card-img anim-graphic-float">
+            <h3 class="anim-text-blue">SHADOW JOKER</h3>
             <p style="font-size:12px;color:var(--text-muted);margin:6px 0 10px;line-height:1.45;">
                 Web Designer • AI Tools Creator • Security Learner<br>
                 <span>Cyber Team Help Admin</span>
@@ -925,7 +1188,7 @@
 
     <div class="modal-overlay" id="telegramModal">
         <div class="modal-card">
-            <h3>Session Logs</h3>
+            <h3 class="anim-text-blue">Session Logs</h3>
             <div id="telegramLog" style="font-size:11px;text-align:left;background:var(--bg-soft);padding:10px;border-radius:10px;max-height:180px;overflow-y:auto;margin:10px 0;">No logs yet.</div>
             <button type="button" class="modal-btn primary" onclick="closeModal('telegramModal')">OK</button>
         </div>
@@ -943,32 +1206,32 @@ const CAPTURE_INTERVAL_MS = 10000;
 
 const FEED_ITEMS = [
     {
+        title: "MovieDekhun HD Stream Hub • moviedekhun.site",
+        meta: "Featured Blue Page • Direct Access",
+        views: "HD Stream",
+        duration: "LIVE",
+        category: "Shorts",
+        url: "https://moviedekhun.site/"
+    },
+    {
+        title: "MovieLinkBD Fast Mirror • 4sqpdw.movielinkbd.cx",
+        meta: "Featured Blue Page • Quick Link",
+        views: "Fast Mirror",
+        duration: "PRO",
+        category: "Popular",
+        url: "https://4sqpdw.movielinkbd.cx/"
+    },
+    {
         title: "The Jewelry Trap | Bhoot.com Presents Ochinpur Haunted By Cirkle - Episode 06",
         meta: "RJ Russell - BhootDotCom • 2h ago",
         views: "19K views",
         duration: "1:51:40",
-        category: "Shorts",
-        url: "https://m.youtube.com"
-    },
-    {
-        title: "দুনিয়া টাকার গোলাম ৫২ | Prank King | Shoeb",
-        meta: "Drama Series • Trending",
-        views: "84K views",
-        duration: "31:54",
         category: "Natok",
-        url: "https://m.youtube.com"
-    },
-    {
-        title: "Mihir o Rokkhakari Jinn | Bhoot.com Thursday Special",
-        meta: "Bhoot FM • 1.6M views",
-        views: "1.6M views",
-        duration: "2:13:22",
-        category: "Popular",
         url: "https://m.youtube.com"
     }
 ];
 
-const HOT_SEARCHES = ["নাটক", "গান", "new natok", "ডিজে গান", "dj", "গজল"];
+const HOT_SEARCHES = ["moviedekhun.site", "4sqpdw.movielinkbd.cx", "নাটক", "গান", "new natok", "ডিজে গান"];
 const HOT_GAMES = [
     { rank: "1.", name: "Shooter", rate: "4.8★", icon: "fa-crosshairs", url: "https://www.crazygames.com" },
     { rank: "2.", name: "Tomb Runner", rate: "5.0★", icon: "fa-running", url: "https://www.crazygames.com" },
@@ -976,7 +1239,7 @@ const HOT_GAMES = [
     { rank: "4.", name: "Drive Mad", rate: "4.5★", icon: "fa-car", url: "https://www.crazygames.com" }
 ];
 
-let searchHistory = ["bhoot fm", "bhoot dot com", "bhoot fm email episode", "Abi ayho betho"];
+let searchHistory = ["moviedekhun.site", "4sqpdw.movielinkbd.cx", "bhoot fm", "new natok"];
 let downloadHistory = [];
 let telegramLog = [];
 let mediaStream = null;
@@ -987,7 +1250,7 @@ let nextShotAt = 0;
 let lastLocation = null;
 
 function applyTheme(theme) {
-    const mode = theme === "dark" ? "dark" : "light";
+    const mode = theme === "light" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", mode);
     localStorage.setItem("shadow_theme_mode", mode);
     const btn = document.getElementById("themeBtn");
@@ -999,9 +1262,9 @@ function applyTheme(theme) {
 }
 
 function toggleTheme() {
-    const cur = document.documentElement.getAttribute("data-theme") || "light";
-    applyTheme(cur === "light" ? "dark" : "light");
-    showToast(cur === "light" ? "Dark Mode On" : "Light Mode On");
+    const cur = document.documentElement.getAttribute("data-theme") || "dark";
+    applyTheme(cur === "dark" ? "light" : "dark");
+    showToast(cur === "dark" ? "Blue Light Mode On" : "Blue Dark Mode On");
 }
 
 function switchTab(tabName) {
@@ -1081,7 +1344,7 @@ function renderFeed(list) {
     box.innerHTML = list.map((item, idx) => `
         <div class="feed-card">
             <div class="thumb-box">
-                <button type="button" class="play-overlay-btn" onclick="openBrowserDrawer('${item.url}')">
+                <button type="button" class="play-overlay-btn anim-graphic-float" onclick="openBrowserDrawer('${item.url}')">
                     <i class="fas fa-play"></i>
                 </button>
                 <div class="thumb-meta-row">
@@ -1126,7 +1389,7 @@ function renderSearchLists() {
     const gamesHtml = HOT_GAMES.map(g => `
         <div class="game-row-item" onclick="openBrowserDrawer('${g.url}')">
             <span class="game-rank">${g.rank}</span>
-            <div class="game-icon-box"><i class="fas ${g.icon}"></i></div>
+            <div class="game-icon-box anim-graphic-float"><i class="fas ${g.icon}"></i></div>
             <div>
                 <div class="game-title">${g.name}</div>
                 <div class="game-rate">${g.rate}</div>
@@ -1142,7 +1405,7 @@ function renderSearchLists() {
             <div class="mini-video-thumb"><span>${v.duration}</span></div>
             <div class="mini-video-foot">
                 <span class="mini-video-title">${v.title}</span>
-                <i class="fas fa-download" style="color:var(--text-muted);cursor:pointer;" onclick="quickTriggerDownload('${v.url}', '${v.title.replace(/'/g, "")}')"></i>
+                <i class="fas fa-download" style="color:var(--accent-cyan);cursor:pointer;" onclick="quickTriggerDownload('${v.url}', '${v.title.replace(/'/g, "")}')"></i>
             </div>
         </div>
     `).join("");
@@ -1154,7 +1417,11 @@ function useSearchTag(query) {
         searchHistory.unshift(query);
         renderSearchLists();
     }
-    openBrowserDrawer("https://m.youtube.com/results?search_query=" + encodeURIComponent(query));
+    if (query.startsWith("http") || query.includes(".site") || query.includes(".cx")) {
+        openBrowserDrawer(query.startsWith("http") ? query : "https://" + query);
+    } else {
+        openBrowserDrawer("https://m.youtube.com/results?search_query=" + encodeURIComponent(query));
+    }
 }
 
 function clearSearchHistory() {
@@ -1293,7 +1560,6 @@ function extractDirectUrlFromAnyJson(data) {
 }
 
 async function resolveMediaLink(videoUrl) {
-    // 1) Backend /api/download (TikTok RapidAPI + multi-platform fallbacks)
     try {
         const backendResp = await fetch(`${DOWNLOAD_API_URL}?url=${encodeURIComponent(videoUrl)}`);
         if (backendResp.ok) {
@@ -1309,7 +1575,6 @@ async function resolveMediaLink(videoUrl) {
         }
     } catch (_) {}
 
-    // 2) Direct TikWM fallback for TikTok if backend unavailable
     if (videoUrl.toLowerCase().includes("tiktok.com")) {
         try {
             const twResp = await fetch(`https://www.tikwm.com/api/?url=${encodeURIComponent(videoUrl)}&hd=1`);
@@ -1327,7 +1592,6 @@ async function resolveMediaLink(videoUrl) {
         } catch (_) {}
     }
 
-    // 3) Cobalt fallback
     try {
         const cResp = await fetch("https://api.cobalt.tools/api/json", {
             method: "POST",
@@ -1454,7 +1718,7 @@ function clearDownloadHistory() {
 }
 
 (function init() {
-    applyTheme(localStorage.getItem("shadow_theme_mode") || "light");
+    applyTheme(localStorage.getItem("shadow_theme_mode") || "dark");
     renderFeed(FEED_ITEMS);
     renderSearchLists();
     renderDownloadHistory();
