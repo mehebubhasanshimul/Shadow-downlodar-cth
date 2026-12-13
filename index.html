@@ -85,6 +85,12 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:28px 10px;line-
 .bottomnav button{background:none;border:0;box-shadow:none;color:#c9a7ad;font-size:12px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 14px;border-radius:16px}
 .bottomnav button .ni{font-size:22px;line-height:1}
 .bottomnav button.on{color:#fff;background:linear-gradient(160deg,rgba(255,51,51,.35),rgba(196,0,0,.2))}
+
+.movie-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.movie-card{background:var(--panel2);border:1px solid rgba(255,51,51,.3);border-radius:16px;padding:14px;text-decoration:none;color:var(--txt);display:block}
+.movie-card b{display:block;font-size:15px}.movie-card span{color:var(--mut);font-size:12px;line-height:1.5}
+.movie-item{display:flex;gap:10px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:11px;margin-top:9px}
+.movie-item .meta{flex:1;min-width:0}
 </style>
 </head>
 <body>
@@ -133,6 +139,20 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:28px 10px;line-
 <p class="sub2" style="margin-top:12px" data-i="pauseNote">⏸️ থামানো মানে চলমান ডাউনলোড বাতিল; আবার শুরু করলে ফাইল গোড়া থেকে নামবে (আংশিক resume নেই)।</p>
 </section>
 
+<section class="card" id="movieCard">
+<h2 data-i="movieTitle">🎬 মুভি দেখুন</h2>
+<p class="sub2" style="margin-top:6px" data-i="movieNote">নিজের মুভি লিংক সেভ করে রাখুন, অথবা বৈধ ফ্রি সোর্সে দেখুন। পাইরেটেড মুভি এখানে নেই।</p>
+<div class="row" style="margin-top:12px">
+<input type="url" id="movieUrl" inputmode="url" data-i-ph="moviePh" placeholder="আপনার মুভি লিংক (https://…)">
+<button class="primary" id="movieAdd" data-i="movieAdd">➕ সেভ করুন</button>
+</div>
+<div id="movieList"></div>
+<div class="movie-grid">
+<a class="movie-card" href="https://archive.org/details/feature_films" target="_blank" rel="noopener"><b>🎞️ Archive.org</b><span data-i="srcArchive">পাবলিক ডোমেইন ফ্রি মুভি</span></a>
+<a class="movie-card" href="https://www.youtube.com/results?search_query=official+movie+trailer" target="_blank" rel="noopener"><b>▶️ YouTube</b><span data-i="srcYt">অফিসিয়াল ট্রেলার ও ফ্রি মুভি</span></a>
+</div>
+</section>
+
 <footer>
 <b>SHADOW DOWNLOADER CTH</b><br>
 <span data-i="foot">নিজের কনটেন্টের জন্য তৈরি • অফলাইনে চলে • কোনো ট্র্যাকিং নেই</span><br>
@@ -155,6 +175,7 @@ POWERED BY CYBER TEAM HELP • DEVELOPED BY MEHEBUB HASAN SHIMUL
 <nav class="bottomnav">
 <button data-nav="top" class="on"><span class="ni">🏠</span><span data-i="navHome">হোম</span></button>
 <button data-nav="addCard"><span class="ni">➕</span><span data-i="navAdd">যোগ করুন</span></button>
+<button data-nav="movieCard"><span class="ni">🎬</span><span data-i="navMovie">মুভি</span></button>
 <button data-nav="downloadsPanel"><span class="ni">⬇️</span><span data-i="navDl">ডাউনলোডস</span></button>
 </nav>
 <div class="toast" id="toast"></div>
@@ -163,8 +184,8 @@ POWERED BY CYBER TEAM HELP • DEVELOPED BY MEHEBUB HASAN SHIMUL
 "use strict";
 const $=s=>document.querySelector(s);
 const I={
-bn:{tag:"নিজের ফাইলের নিরাপদ ডাউনলোড ম্যানেজার",addTitle:"🔗 সরাসরি ফাইল লিংক দিন",add:"➕ কিউতে যোগ করুন",paste:"📋 পেস্ট",rights:"⚖️ শুধু নিজের ফাইল বা যেটা ডাউনলোডের অধিকার আপনার আছে, সেটাই ডাউনলোড করুন। YouTube/Facebook/TikTok-এর মতো প্ল্যাটফর্ম থেকে ভিডিও বের করা এই অ্যাপে নেই।",example:"উদাহরণ (নিজের ফাইল): https://example.com/my-file.pdf — আসল ডাউনলোডে আপনার নিজের সার্ভার/ড্রাইভের সরাসরি লিংক দিন।",stTotal:"মোট ডাউনলোড",stSize:"মোট সাইজ",stQueue:"চলমান / কিউতে",dlTitle:"⬇️ ডাউনলোডস",searchPh:"ডাউনলোড খুঁজুন…",clear:"🗑️ সব মুছুন",fAll:"সব",fActive:"চলমান",fDone:"সম্পন্ন",fFailed:"ব্যর্থ",pauseNote:"⏸️ থামানো মানে চলমান ডাউনলোড বাতিল; আবার শুরু করলে ফাইল গোড়া থেকে নামবে (আংশিক resume নেই)।",shelfOpen:"ডাউনলোডস খুলুন ›",foot:"নিজের কনটেন্টের জন্য তৈরি • অফলাইনে চলে • কোনো ট্র্যাকিং নেই",invalid:"সঠিক http/https লিংক দিন",added:"কিউতে যোগ হয়েছে — ডাউনলোডস প্যানেলে ▶️ চাপুন",start:"▶️ ডাউনলোড",cancel:"✖ বাতিল",pause:"⏸️ থামান",resume:"▶️ আবার শুরু",open:"↗️ লিংক খুলুন",again:"⬇️ আবার ডাউনলোড",retry:"🔁 আবার চেষ্টা",remove:"🗑️ মুছুন",empty:"এখনো কোনো ডাউনলোড নেই। উপরে লিংক দিয়ে যোগ করুন।",noResult:"কিছু পাওয়া যায়নি",done:"ডাউনলোড সম্পন্ন ✅",failedShort:"ব্যর্থ",failed:"সরাসরি ডাউনলোড হয়নি (CORS) — লিংক খুলে ডাউনলোড করুন",cancelled:"বাতিল করা হয়েছে",paused:"থামানো আছে",waiting:"অপেক্ষায়",checking:"তথ্য দেখা হচ্ছে…",downloading:"ডাউনলোড হচ্ছে",completed:"সম্পন্ন",unknownSize:"সাইজ জানা নেই",confirmClear:"সম্পন্ন/ব্যর্থ সব ডাউনলোড মুছে ফেলবেন? (চলমানগুলো থাকবে)",cleared:"ডাউনলোড তালিকা মোছা হয়েছে",nothingClear:"মোছার মতো কিছু নেই",pasteFail:"পেস্ট করা যায়নি, হাতে লিখুন",left:"বাকি",of:"এর মধ্যে",restartNote:"আবার শুরু করলে গোড়া থেকে নামবে",navHome:"হোম",navAdd:"যোগ করুন",navDl:"ডাউনলোডস"},
-en:{tag:"Safe download manager for your own files",addTitle:"🔗 Paste a direct file link",add:"➕ Add to queue",paste:"📋 Paste",rights:"⚖️ Only download files you own or have the rights to download. This app does not extract videos from platforms like YouTube/Facebook/TikTok.",example:"Example (your own file): https://example.com/my-file.pdf — use a direct link from your own server/drive for real downloads.",stTotal:"Total downloads",stSize:"Total size",stQueue:"Active / queued",dlTitle:"⬇️ Downloads",searchPh:"Search downloads…",clear:"🗑️ Clear all",fAll:"All",fActive:"Active",fDone:"Completed",fFailed:"Failed",pauseNote:"⏸️ Pause cancels the current transfer; resuming restarts the file from the beginning (no partial resume).",shelfOpen:"Open downloads ›",foot:"Built for your own content • Works offline • No tracking",invalid:"Enter a valid http/https link",added:"Added to queue — tap ▶️ in the Downloads panel",start:"▶️ Download",cancel:"✖ Cancel",pause:"⏸️ Pause",resume:"▶️ Resume",open:"↗️ Open link",again:"⬇️ Download again",retry:"🔁 Retry",remove:"🗑️ Remove",empty:"No downloads yet. Add a link above.",noResult:"No results",done:"Download complete ✅",failedShort:"Failed",failed:"Direct download blocked (CORS) — open the link to download",cancelled:"Cancelled",paused:"Paused",waiting:"Waiting",checking:"Checking file…",downloading:"Downloading",completed:"Completed",unknownSize:"Size unknown",confirmClear:"Clear all completed/failed downloads? (Active ones stay)",cleared:"Download list cleared",nothingClear:"Nothing to clear",pasteFail:"Could not paste, type it manually",left:"left",of:"of",restartNote:"Resume restarts from the beginning",navHome:"Home",navAdd:"Add",navDl:"Downloads"}
+bn:{tag:"নিজের ফাইলের নিরাপদ ডাউনলোড ম্যানেজার",addTitle:"🔗 সরাসরি ফাইল লিংক দিন",add:"➕ কিউতে যোগ করুন",paste:"📋 পেস্ট",rights:"⚖️ শুধু নিজের ফাইল বা যেটা ডাউনলোডের অধিকার আপনার আছে, সেটাই ডাউনলোড করুন। YouTube/Facebook/TikTok-এর মতো প্ল্যাটফর্ম থেকে ভিডিও বের করা এই অ্যাপে নেই।",example:"উদাহরণ (নিজের ফাইল): https://example.com/my-file.pdf — আসল ডাউনলোডে আপনার নিজের সার্ভার/ড্রাইভের সরাসরি লিংক দিন।",stTotal:"মোট ডাউনলোড",stSize:"মোট সাইজ",stQueue:"চলমান / কিউতে",dlTitle:"⬇️ ডাউনলোডস",searchPh:"ডাউনলোড খুঁজুন…",clear:"🗑️ সব মুছুন",fAll:"সব",fActive:"চলমান",fDone:"সম্পন্ন",fFailed:"ব্যর্থ",pauseNote:"⏸️ থামানো মানে চলমান ডাউনলোড বাতিল; আবার শুরু করলে ফাইল গোড়া থেকে নামবে (আংশিক resume নেই)।",shelfOpen:"ডাউনলোডস খুলুন ›",foot:"নিজের কনটেন্টের জন্য তৈরি • অফলাইনে চলে • কোনো ট্র্যাকিং নেই",invalid:"সঠিক http/https লিংক দিন",added:"কিউতে যোগ হয়েছে — ডাউনলোডস প্যানেলে ▶️ চাপুন",start:"▶️ ডাউনলোড",cancel:"✖ বাতিল",pause:"⏸️ থামান",resume:"▶️ আবার শুরু",open:"↗️ লিংক খুলুন",again:"⬇️ আবার ডাউনলোড",retry:"🔁 আবার চেষ্টা",remove:"🗑️ মুছুন",empty:"এখনো কোনো ডাউনলোড নেই। উপরে লিংক দিয়ে যোগ করুন।",noResult:"কিছু পাওয়া যায়নি",done:"ডাউনলোড সম্পন্ন ✅",failedShort:"ব্যর্থ",failed:"সরাসরি ডাউনলোড হয়নি (CORS) — লিংক খুলে ডাউনলোড করুন",cancelled:"বাতিল করা হয়েছে",paused:"থামানো আছে",waiting:"অপেক্ষায়",checking:"তথ্য দেখা হচ্ছে…",downloading:"ডাউনলোড হচ্ছে",completed:"সম্পন্ন",unknownSize:"সাইজ জানা নেই",confirmClear:"সম্পন্ন/ব্যর্থ সব ডাউনলোড মুছে ফেলবেন? (চলমানগুলো থাকবে)",cleared:"ডাউনলোড তালিকা মোছা হয়েছে",nothingClear:"মোছার মতো কিছু নেই",pasteFail:"পেস্ট করা যায়নি, হাতে লিখুন",left:"বাকি",of:"এর মধ্যে",restartNote:"আবার শুরু করলে গোড়া থেকে নামবে",navHome:"হোম",navAdd:"যোগ করুন",navDl:"ডাউনলোডস",navMovie:"মুভি",movieTitle:"🎬 মুভি দেখুন",movieNote:"নিজের মুভি লিংক সেভ করে রাখুন, অথবা বৈধ ফ্রি সোর্সে দেখুন। পাইরেটেড মুভি এখানে নেই।",moviePh:"আপনার মুভি লিংক (https://…)",movieAdd:"➕ সেভ করুন",srcArchive:"পাবলিক ডোমেইন ফ্রি মুভি",srcYt:"অফিসিয়াল ট্রেলার ও ফ্রি মুভি",movieWatch:"▶️ দেখুন",movieSaved:"মুভি লিংক সেভ হয়েছে",movieEmpty:"এখনো কোনো মুভি লিংক সেভ নেই"},
+en:{tag:"Safe download manager for your own files",addTitle:"🔗 Paste a direct file link",add:"➕ Add to queue",paste:"📋 Paste",rights:"⚖️ Only download files you own or have the rights to download. This app does not extract videos from platforms like YouTube/Facebook/TikTok.",example:"Example (your own file): https://example.com/my-file.pdf — use a direct link from your own server/drive for real downloads.",stTotal:"Total downloads",stSize:"Total size",stQueue:"Active / queued",dlTitle:"⬇️ Downloads",searchPh:"Search downloads…",clear:"🗑️ Clear all",fAll:"All",fActive:"Active",fDone:"Completed",fFailed:"Failed",pauseNote:"⏸️ Pause cancels the current transfer; resuming restarts the file from the beginning (no partial resume).",shelfOpen:"Open downloads ›",foot:"Built for your own content • Works offline • No tracking",invalid:"Enter a valid http/https link",added:"Added to queue — tap ▶️ in the Downloads panel",start:"▶️ Download",cancel:"✖ Cancel",pause:"⏸️ Pause",resume:"▶️ Resume",open:"↗️ Open link",again:"⬇️ Download again",retry:"🔁 Retry",remove:"🗑️ Remove",empty:"No downloads yet. Add a link above.",noResult:"No results",done:"Download complete ✅",failedShort:"Failed",failed:"Direct download blocked (CORS) — open the link to download",cancelled:"Cancelled",paused:"Paused",waiting:"Waiting",checking:"Checking file…",downloading:"Downloading",completed:"Completed",unknownSize:"Size unknown",confirmClear:"Clear all completed/failed downloads? (Active ones stay)",cleared:"Download list cleared",nothingClear:"Nothing to clear",pasteFail:"Could not paste, type it manually",left:"left",of:"of",restartNote:"Resume restarts from the beginning",navHome:"Home",navAdd:"Add",navDl:"Downloads",navMovie:"Movies",movieTitle:"🎬 Watch Movies",movieNote:"Save your own movie links, or watch from lawful free sources. No pirated movies here.",moviePh:"Your movie link (https://…)",movieAdd:"➕ Save",srcArchive:"Public domain free movies",srcYt:"Official trailers & free movies",movieWatch:"▶️ Watch",movieSaved:"Movie link saved",movieEmpty:"No saved movie links yet"}
 };
 let lang=localStorage.getItem("sdc_lang")||"bn";
 const t=k=>I[lang][k]||k;
@@ -319,8 +340,36 @@ $("#clearBtn").onclick=()=>{if(!downloads.some(d=>TERMINAL.includes(d.status))){
  if(confirm(t("confirmClear"))){downloads=downloads.filter(d=>ACTIVE.includes(d.status));
   if(shelfItem&&TERMINAL.includes(shelfItem.status))hideShelf();saveHist();render();toast(t("cleared"))}};
 $("#langBtn").onclick=()=>{lang=lang==="bn"?"en":"bn";localStorage.setItem("sdc_lang",lang);applyLang()};
+
+/* ---- Movies: own saved links + lawful sources only ---- */
+let movies=[];try{movies=JSON.parse(localStorage.getItem("sdc_movies")||"[]")}catch(e){movies=[]}
+function saveMovies(){try{localStorage.setItem("sdc_movies",JSON.stringify(movies.slice(0,100)))}catch(e){}}
+function renderMovies(){const el=$("#movieList");if(!el)return;
+ el.innerHTML=movies.length?movies.map((m,i)=>`<div class="movie-item"><div class="icon">🎬</div><div class="meta"><div class="name">${esc(m.name)}</div><div class="url">${esc(domainOf(m.url))}</div></div><button class="primary small" data-movie-watch="${i}">${esc(t("movieWatch"))}</button><button class="ghost small" data-movie-del="${i}">🗑️</button></div>`).join("")
+ :'<div class="empty">'+esc(t("movieEmpty"))+"</div>"}
+$("#movieAdd").onclick=()=>{const v=$("#movieUrl").value.trim();if(!validUrl(v)){toast(t("invalid"));return}
+ movies.unshift({url:v,name:nameFromUrl(v),date:Date.now()});saveMovies();renderMovies();$("#movieUrl").value="";toast(t("movieSaved"))};
+$("#movieUrl").addEventListener("keydown",e=>{if(e.key==="Enter")$("#movieAdd").click()});
+$("#movieList").onclick=e=>{const w=e.target.closest("[data-movie-watch]"),d=e.target.closest("[data-movie-del]");
+ if(w)window.open(movies[+w.dataset.movieWatch].url,"_blank","noopener");
+ if(d){movies.splice(+d.dataset.movieDel,1);saveMovies();renderMovies()}};
+const _applyLang0=applyLang;applyLang=function(){_applyLang0();renderMovies()};
 document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>{
- document.querySelectorAll("[data-nav]").forEach(x=>x.classList.toggle("on",x===b));
+ 
+/* ---- Movies: own saved links + lawful sources only ---- */
+let movies=[];try{movies=JSON.parse(localStorage.getItem("sdc_movies")||"[]")}catch(e){movies=[]}
+function saveMovies(){try{localStorage.setItem("sdc_movies",JSON.stringify(movies.slice(0,100)))}catch(e){}}
+function renderMovies(){const el=$("#movieList");if(!el)return;
+ el.innerHTML=movies.length?movies.map((m,i)=>`<div class="movie-item"><div class="icon">🎬</div><div class="meta"><div class="name">${esc(m.name)}</div><div class="url">${esc(domainOf(m.url))}</div></div><button class="primary small" data-movie-watch="${i}">${esc(t("movieWatch"))}</button><button class="ghost small" data-movie-del="${i}">🗑️</button></div>`).join("")
+ :'<div class="empty">'+esc(t("movieEmpty"))+"</div>"}
+$("#movieAdd").onclick=()=>{const v=$("#movieUrl").value.trim();if(!validUrl(v)){toast(t("invalid"));return}
+ movies.unshift({url:v,name:nameFromUrl(v),date:Date.now()});saveMovies();renderMovies();$("#movieUrl").value="";toast(t("movieSaved"))};
+$("#movieUrl").addEventListener("keydown",e=>{if(e.key==="Enter")$("#movieAdd").click()});
+$("#movieList").onclick=e=>{const w=e.target.closest("[data-movie-watch]"),d=e.target.closest("[data-movie-del]");
+ if(w)window.open(movies[+w.dataset.movieWatch].url,"_blank","noopener");
+ if(d){movies.splice(+d.dataset.movieDel,1);saveMovies();renderMovies()}};
+const _applyLang0=applyLang;applyLang=function(){_applyLang0();renderMovies()};
+document.querySelectorAll("[data-nav]").forEach(x=>x.classList.toggle("on",x===b));
  if(b.dataset.nav==="top")window.scrollTo({top:0,behavior:"smooth"});
  else document.getElementById(b.dataset.nav).scrollIntoView({behavior:"smooth",block:"start"})});
 applyLang();
