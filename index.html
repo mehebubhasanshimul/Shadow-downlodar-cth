@@ -14,18 +14,19 @@ body{font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;backgrou
 .orb.a{width:14px;height:14px;background:var(--acc);left:12%;top:22%}.orb.b{width:10px;height:10px;background:var(--acc2);left:84%;top:34%;animation-delay:-3s}.orb.c{width:8px;height:8px;background:#b79cff;left:68%;top:78%;animation-delay:-5s}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-26px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.wrap{max-width:960px;margin:auto;padding:20px 16px 96px}
+.wrap{max-width:960px;margin:auto;padding:20px 16px 120px}
 header{text-align:center;padding:26px 8px 10px}
-.logo{box-shadow:0 0 0 1px rgba(101,231,242,.35),0 22px 60px rgba(101,231,242,.28);width:84px;height:84px;margin:auto;border-radius:24px;display:grid;place-items:center;font-size:42px;background:linear-gradient(145deg,rgba(101,231,242,.25),rgba(120,240,194,.15));border:1px solid var(--line);box-shadow:0 18px 50px rgba(101,231,242,.18);animation:float 6s ease-in-out infinite}
+.logo{width:84px;height:84px;margin:auto;border-radius:24px;display:grid;place-items:center;font-size:42px;background:linear-gradient(145deg,rgba(101,231,242,.25),rgba(120,240,194,.15));border:1px solid var(--line);box-shadow:0 0 0 1px rgba(101,231,242,.35),0 22px 60px rgba(101,231,242,.28);animation:float 6s ease-in-out infinite}
 h1{font-size:clamp(28px,6vw,46px);letter-spacing:.5px;margin-top:14px;background:linear-gradient(90deg,#fff,var(--acc),var(--acc2),#fff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
 @keyframes shine{to{background-position:200% 0}}
 .sub{color:var(--mut);margin-top:6px}
 .credit{font-size:12px;letter-spacing:2px;color:var(--acc);margin-top:10px;font-weight:700}
-.card{position:relative;background:linear-gradient(160deg,rgba(101,231,242,.08),transparent 40%),var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-top:16px;backdrop-filter:blur(14px);box-shadow:0 16px 44px rgba(0,0,0,.35)}
+.card{position:relative;background:linear-gradient(160deg,rgba(101,231,242,.08),transparent 40%),var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-top:16px;backdrop-filter:blur(14px);box-shadow:0 16px 44px rgba(0,0,0,.35);transition:box-shadow .4s,border-color .4s}
+.card.flash{border-color:var(--acc);box-shadow:0 0 0 2px rgba(101,231,242,.45),0 16px 44px rgba(0,0,0,.35)}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 input[type=url],input[type=search]{flex:1;min-width:220px;background:rgba(0,0,0,.32);border:1px solid var(--line);color:var(--txt);border-radius:14px;padding:15px;font-size:16px;outline:none}
 input:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(101,231,242,.18)}
-button{box-shadow:0 10px 26px rgba(0,0,0,.25);border:0;border-radius:14px;padding:14px 18px;font-weight:800;cursor:pointer;font-size:15px;transition:.18s}
+button{box-shadow:0 10px 26px rgba(0,0,0,.25);border:0;border-radius:14px;padding:14px 18px;font-weight:800;cursor:pointer;font-size:15px;transition:.18s;font-family:inherit}
 button:active{transform:scale(.97)}
 .primary{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#04141a}
 .ghost{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}
@@ -36,21 +37,48 @@ button:active{transform:scale(.97)}
 .stat{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
 .stat b{font-size:24px;display:block;color:var(--acc)}
 .stat span{color:var(--mut);font-size:13px}
-h2{font-size:19px;margin-bottom:12px}
-.item{display:flex;gap:12px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:13px;margin-top:10px}
+h2{font-size:19px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.panel-head button{flex:0 0 auto}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{padding:8px 14px;border-radius:99px;font-size:13px;background:var(--panel2);color:var(--mut);border:1px solid var(--line);box-shadow:none}
+.chip.on{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#04141a;border-color:transparent}
+.chip .n{opacity:.75;font-weight:700}
+.item{display:flex;gap:12px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:13px;margin-top:10px}
 .icon{width:48px;height:48px;flex:0 0 48px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:rgba(101,231,242,.12)}
-.meta{flex:1;min-width:0}.name{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.url,.sub2{color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+.meta{flex:1;min-width:0}.name{font-weight:800;overflow:hidden;word-break:break-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.url,.sub2{color:var(--mut);font-size:12px;margin-top:3px;line-height:1.5;word-break:break-word}
+.url{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar{height:10px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;margin-top:9px}
 .fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .25s;position:relative}
 .fill:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:shine 1.2s linear infinite}
-.badge{font-size:11px;padding:4px 8px;border-radius:99px;background:rgba(101,231,242,.14);color:var(--acc);font-weight:800}
+.fill.indet{width:40%!important;animation:slide 1.1s ease-in-out infinite alternate}
+@keyframes slide{from{margin-left:0}to{margin-left:60%}}
+.fill.bad{background:linear-gradient(90deg,#ff7a90,#ffb3c0)}
+.fill.pausedfill{background:linear-gradient(90deg,var(--warn),#ffe3a3)}
+.badge{font-size:11px;padding:4px 8px;border-radius:99px;background:rgba(101,231,242,.14);color:var(--acc);font-weight:800;white-space:nowrap}
+.badge.done{background:rgba(120,240,194,.15);color:var(--acc2)}
+.badge.failed,.badge.cancelled{background:rgba(255,122,144,.15);color:#ffb3c0}
+.badge.paused{background:rgba(255,209,102,.15);color:var(--warn)}
+.actions{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
+.actions button{flex:0 0 auto;white-space:nowrap}
 .empty{color:var(--mut);text-align:center;padding:22px 8px}
 .topbar{display:flex;justify-content:flex-end;gap:8px}
 footer{text-align:center;color:var(--mut);font-size:13px;padding:28px 10px;line-height:1.8}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#10243a;border:1px solid var(--line);color:#fff;padding:13px 18px;border-radius:14px;z-index:9;transition:.3s;max-width:92vw;text-align:center}
-.toast.show{transform:translate(-50%,0)}
-@media(max-width:560px){.stats{grid-template-columns:1fr 1fr 1fr}.stat b{font-size:19px}button{flex:1}.item{align-items:flex-start}.actions{display:flex;flex-direction:column;gap:6px}}
+.toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,80px);background:#10243a;border:1px solid var(--line);color:#fff;padding:13px 18px;border-radius:14px;z-index:30;transition:.3s;max-width:92vw;text-align:center;opacity:0;pointer-events:none}
+.toast.show{transform:translate(-50%,0);opacity:1}
+/* Chrome-like bottom download shelf */
+.shelf{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(10,18,34,.92);backdrop-filter:blur(16px);border-top:1px solid rgba(101,231,242,.35);box-shadow:0 -14px 44px rgba(0,0,0,.5);transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.9,.25,1);padding-bottom:env(safe-area-inset-bottom)}
+.shelf.show{transform:translateY(0)}
+.shelf-in{max-width:960px;margin:auto;display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer}
+.shelf .icon{width:42px;height:42px;flex-basis:42px;font-size:21px;border-radius:12px}
+.shelf-meta{flex:1;min-width:0}
+.shelf-name{font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shelf-sub{color:var(--mut);font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shelf .bar{height:6px;margin-top:7px}
+.shelf-open{flex:0 0 auto;color:var(--acc);font-weight:800;font-size:13px}
+.shelf-x{flex:0 0 auto;width:36px;height:36px;padding:0;border-radius:50%;background:var(--panel2);color:var(--txt);border:1px solid var(--line);font-size:16px;box-shadow:none}
+@media(max-width:560px){.item{flex-wrap:wrap}.meta{flex:1 1 55%}.actions{flex-direction:row;flex-wrap:wrap;width:100%;padding-left:60px}.actions button{flex:1}.stat b{font-size:19px}.row>button{flex:1}.panel-head button{flex:0 0 auto}.shelf-open{display:none}input[type=url],input[type=search]{min-width:160px}}
 </style>
 </head>
 <body>
@@ -65,7 +93,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:28px 10px;line-
 </header>
 
 <section class="card">
-<h2 data-i="addTitle">🔗 সরাসরি ফাইল লিংক দিন</h2>
+<h2 data-i="addTitle" style="margin-bottom:12px">🔗 সরাসরি ফাইল লিংক দিন</h2>
 <div class="row">
 <input type="url" id="urlInput" inputmode="url" placeholder="https://example.com/my-file.pdf" autocomplete="off">
 <button class="primary" id="addBtn" data-i="add">➕ কিউতে যোগ করুন</button>
@@ -78,21 +106,25 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:28px 10px;line-
 <section class="card"><div class="stats">
 <div class="stat"><b id="stTotal">0</b><span data-i="stTotal">মোট ডাউনলোড</span></div>
 <div class="stat"><b id="stSize">0 B</b><span data-i="stSize">মোট সাইজ</span></div>
-<div class="stat"><b id="stQueue">0</b><span data-i="stQueue">কিউতে আছে</span></div>
+<div class="stat"><b id="stQueue">0</b><span data-i="stQueue">চলমান / কিউতে</span></div>
 </div></section>
 
-<section class="card">
-<h2 data-i="queueTitle">⏳ ডাউনলোড কিউ</h2>
-<div id="queueList"><div class="empty" data-i="queueEmpty">কিউ খালি। উপরে লিংক দিয়ে যোগ করুন।</div></div>
-</section>
-
-<section class="card">
-<h2 data-i="histTitle">🕘 ডাউনলোড হিস্ট্রি</h2>
-<div class="row">
-<input type="search" id="searchInput" data-i-ph="searchPh" placeholder="হিস্ট্রিতে খুঁজুন…">
-<button class="danger" id="clearBtn" data-i="clear">🗑️ সব মুছুন</button>
+<section class="card" id="downloadsPanel">
+<div class="panel-head">
+<h2 data-i="dlTitle">⬇️ ডাউনলোডস</h2>
+<button class="danger small" id="clearBtn" data-i="clear">🗑️ সব মুছুন</button>
 </div>
-<div id="histList"></div>
+<div class="row">
+<input type="search" id="searchInput" data-i-ph="searchPh" placeholder="ডাউনলোড খুঁজুন…">
+</div>
+<div class="chips" id="chips">
+<button class="chip on" data-filter="all"><span data-i="fAll">সব</span> <span class="n" data-count="all"></span></button>
+<button class="chip" data-filter="active"><span data-i="fActive">চলমান</span> <span class="n" data-count="active"></span></button>
+<button class="chip" data-filter="completed"><span data-i="fDone">সম্পন্ন</span> <span class="n" data-count="completed"></span></button>
+<button class="chip" data-filter="failed"><span data-i="fFailed">ব্যর্থ</span> <span class="n" data-count="failed"></span></button>
+</div>
+<div id="dlList"></div>
+<p class="sub2" style="margin-top:12px" data-i="pauseNote">⏸️ থামানো মানে চলমান ডাউনলোড বাতিল; আবার শুরু করলে ফাইল গোড়া থেকে নামবে (আংশিক resume নেই)।</p>
 </section>
 
 <footer>
@@ -101,113 +133,180 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:28px 10px;line-
 POWERED BY CYBER TEAM HELP • DEVELOPED BY MEHEBUB HASAN SHIMUL
 </footer>
 </main>
+
+<div class="shelf" id="shelf" role="status">
+<div class="shelf-in" id="shelfIn" title="">
+<div class="icon" id="shelfIcon">📁</div>
+<div class="shelf-meta">
+<div class="shelf-name" id="shelfName"></div>
+<div class="shelf-sub" id="shelfSub"></div>
+<div class="bar" id="shelfBarWrap"><div class="fill" id="shelfFill"></div></div>
+</div>
+<div class="shelf-open" data-i="shelfOpen">ডাউনলোডস খুলুন ›</div>
+<button class="shelf-x" id="shelfClose" aria-label="Close">✕</button>
+</div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
 "use strict";
 const $=s=>document.querySelector(s);
 const I={
-bn:{tag:"নিজের ফাইলের নিরাপদ ডাউনলোড ম্যানেজার",addTitle:"🔗 সরাসরি ফাইল লিংক দিন",add:"➕ কিউতে যোগ করুন",paste:"📋 পেস্ট",rights:"⚖️ শুধু নিজের ফাইল বা যেটা ডাউনলোডের অধিকার আপনার আছে, সেটাই ডাউনলোড করুন। YouTube/Facebook/TikTok-এর মতো প্ল্যাটফর্ম থেকে ভিডিও বের করা এই অ্যাপে নেই।",example:"উদাহরণ (নিজের ফাইল): https://example.com/my-file.pdf — আসল ডাউনলোডে আপনার নিজের সার্ভার/ড্রাইভের সরাসরি লিংক দিন।",stTotal:"মোট ডাউনলোড",stSize:"মোট সাইজ",stQueue:"কিউতে আছে",queueTitle:"⏳ ডাউনলোড কিউ",queueEmpty:"কিউ খালি। উপরে লিংক দিয়ে যোগ করুন।",histTitle:"🕘 ডাউনলোড হিস্ট্রি",searchPh:"হিস্ট্রিতে খুঁজুন…",clear:"🗑️ সব মুছুন",foot:"নিজের কনটেন্টের জন্য তৈরি • অফলাইনে চলে • কোনো ট্র্যাকিং নেই",invalid:"সঠিক http/https লিংক দিন",added:"কিউতে যোগ হয়েছে",start:"▶️ ডাউনলোড",cancel:"✖ বাতিল",pause:"⏸️ থামান",resume:"▶️ আবার",open:"↗️ লিংক খুলুন",again:"⬇️ আবার ডাউনলোড",del:"🗑️",histEmpty:"হিস্ট্রি খালি",noResult:"কিছু পাওয়া যায়নি",done:"ডাউনলোড সম্পন্ন ✅",failed:"সরাসরি ডাউনলোড হয়নি (CORS) — লিংক খুলে ডাউনলোড করুন",cancelled:"বাতিল করা হয়েছে",paused:"থামানো আছে",waiting:"অপেক্ষায়",checking:"তথ্য দেখা হচ্ছে…",downloading:"ডাউনলোড হচ্ছে",unknownSize:"সাইজ জানা নেই",confirmClear:"সব হিস্ট্রি মুছে ফেলবেন?",cleared:"হিস্ট্রি মোছা হয়েছে",pasteFail:"পেস্ট করা যায়নি, হাতে লিখুন"},
-en:{tag:"Safe download manager for your own files",addTitle:"🔗 Paste a direct file link",add:"➕ Add to queue",paste:"📋 Paste",rights:"⚖️ Only download files you own or have the rights to download. This app does not extract videos from platforms like YouTube/Facebook/TikTok.",example:"Example (your own file): https://example.com/my-file.pdf — use a direct link from your own server/drive for real downloads.",stTotal:"Total downloads",stSize:"Total size",stQueue:"In queue",queueTitle:"⏳ Download queue",queueEmpty:"Queue is empty. Add a link above.",histTitle:"🕘 Download history",searchPh:"Search history…",clear:"🗑️ Clear all",foot:"Built for your own content • Works offline • No tracking",invalid:"Enter a valid http/https link",added:"Added to queue",start:"▶️ Download",cancel:"✖ Cancel",pause:"⏸️ Pause",resume:"▶️ Resume",open:"↗️ Open link",again:"⬇️ Download again",del:"🗑️",histEmpty:"History is empty",noResult:"No results",done:"Download complete ✅",failed:"Direct download blocked (CORS) — open the link to download",cancelled:"Cancelled",paused:"Paused",waiting:"Waiting",checking:"Checking file…",downloading:"Downloading",unknownSize:"Size unknown",confirmClear:"Clear all history?",cleared:"History cleared",pasteFail:"Could not paste, type it manually"}
+bn:{tag:"নিজের ফাইলের নিরাপদ ডাউনলোড ম্যানেজার",addTitle:"🔗 সরাসরি ফাইল লিংক দিন",add:"➕ কিউতে যোগ করুন",paste:"📋 পেস্ট",rights:"⚖️ শুধু নিজের ফাইল বা যেটা ডাউনলোডের অধিকার আপনার আছে, সেটাই ডাউনলোড করুন। YouTube/Facebook/TikTok-এর মতো প্ল্যাটফর্ম থেকে ভিডিও বের করা এই অ্যাপে নেই।",example:"উদাহরণ (নিজের ফাইল): https://example.com/my-file.pdf — আসল ডাউনলোডে আপনার নিজের সার্ভার/ড্রাইভের সরাসরি লিংক দিন।",stTotal:"মোট ডাউনলোড",stSize:"মোট সাইজ",stQueue:"চলমান / কিউতে",dlTitle:"⬇️ ডাউনলোডস",searchPh:"ডাউনলোড খুঁজুন…",clear:"🗑️ সব মুছুন",fAll:"সব",fActive:"চলমান",fDone:"সম্পন্ন",fFailed:"ব্যর্থ",pauseNote:"⏸️ থামানো মানে চলমান ডাউনলোড বাতিল; আবার শুরু করলে ফাইল গোড়া থেকে নামবে (আংশিক resume নেই)।",shelfOpen:"ডাউনলোডস খুলুন ›",foot:"নিজের কনটেন্টের জন্য তৈরি • অফলাইনে চলে • কোনো ট্র্যাকিং নেই",invalid:"সঠিক http/https লিংক দিন",added:"কিউতে যোগ হয়েছে — ডাউনলোডস প্যানেলে ▶️ চাপুন",start:"▶️ ডাউনলোড",cancel:"✖ বাতিল",pause:"⏸️ থামান",resume:"▶️ আবার শুরু",open:"↗️ লিংক খুলুন",again:"⬇️ আবার ডাউনলোড",retry:"🔁 আবার চেষ্টা",remove:"🗑️ মুছুন",empty:"এখনো কোনো ডাউনলোড নেই। উপরে লিংক দিয়ে যোগ করুন।",noResult:"কিছু পাওয়া যায়নি",done:"ডাউনলোড সম্পন্ন ✅",failedShort:"ব্যর্থ",failed:"সরাসরি ডাউনলোড হয়নি (CORS) — লিংক খুলে ডাউনলোড করুন",cancelled:"বাতিল করা হয়েছে",paused:"থামানো আছে",waiting:"অপেক্ষায়",checking:"তথ্য দেখা হচ্ছে…",downloading:"ডাউনলোড হচ্ছে",completed:"সম্পন্ন",unknownSize:"সাইজ জানা নেই",confirmClear:"সম্পন্ন/ব্যর্থ সব ডাউনলোড মুছে ফেলবেন? (চলমানগুলো থাকবে)",cleared:"ডাউনলোড তালিকা মোছা হয়েছে",nothingClear:"মোছার মতো কিছু নেই",pasteFail:"পেস্ট করা যায়নি, হাতে লিখুন",left:"বাকি",of:"এর মধ্যে",restartNote:"আবার শুরু করলে গোড়া থেকে নামবে"},
+en:{tag:"Safe download manager for your own files",addTitle:"🔗 Paste a direct file link",add:"➕ Add to queue",paste:"📋 Paste",rights:"⚖️ Only download files you own or have the rights to download. This app does not extract videos from platforms like YouTube/Facebook/TikTok.",example:"Example (your own file): https://example.com/my-file.pdf — use a direct link from your own server/drive for real downloads.",stTotal:"Total downloads",stSize:"Total size",stQueue:"Active / queued",dlTitle:"⬇️ Downloads",searchPh:"Search downloads…",clear:"🗑️ Clear all",fAll:"All",fActive:"Active",fDone:"Completed",fFailed:"Failed",pauseNote:"⏸️ Pause cancels the current transfer; resuming restarts the file from the beginning (no partial resume).",shelfOpen:"Open downloads ›",foot:"Built for your own content • Works offline • No tracking",invalid:"Enter a valid http/https link",added:"Added to queue — tap ▶️ in the Downloads panel",start:"▶️ Download",cancel:"✖ Cancel",pause:"⏸️ Pause",resume:"▶️ Resume",open:"↗️ Open link",again:"⬇️ Download again",retry:"🔁 Retry",remove:"🗑️ Remove",empty:"No downloads yet. Add a link above.",noResult:"No results",done:"Download complete ✅",failedShort:"Failed",failed:"Direct download blocked (CORS) — open the link to download",cancelled:"Cancelled",paused:"Paused",waiting:"Waiting",checking:"Checking file…",downloading:"Downloading",completed:"Completed",unknownSize:"Size unknown",confirmClear:"Clear all completed/failed downloads? (Active ones stay)",cleared:"Download list cleared",nothingClear:"Nothing to clear",pasteFail:"Could not paste, type it manually",left:"left",of:"of",restartNote:"Resume restarts from the beginning"}
 };
 let lang=localStorage.getItem("sdc_lang")||"bn";
 const t=k=>I[lang][k]||k;
-let queue=[]; // {id,url,name,size,type,status,progress,speed,controller,paused}
-let history=[];
-try{history=JSON.parse(localStorage.getItem("sdc_history")||"[]")}catch(e){history=[]}
-const saveHist=()=>localStorage.setItem("sdc_history",JSON.stringify(history.slice(0,200)));
-function toast(m){const el=$("#toast");el.textContent=m;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),3200)}
+const ACTIVE=["waiting","checking","downloading","paused"];
+const TERMINAL=["completed","failed","cancelled"];
+let filter="all";
+let downloads=[]; // unified Chrome-like list; terminal items persisted, active in-memory only
+try{downloads=(JSON.parse(localStorage.getItem("sdc_history")||"[]")).map(h=>({id:h.id,url:h.url,name:h.name,size:h.size||0,type:h.type||"",status:TERMINAL.includes(h.status)?h.status:"completed",progress:h.status==="completed"||!h.status?100:0,received:h.size||0,speed:0,date:h.date||Date.now(),controller:null}))}catch(e){downloads=[]}
+function saveHist(){try{localStorage.setItem("sdc_history",JSON.stringify(downloads.filter(d=>TERMINAL.includes(d.status)).slice(0,200).map(d=>({id:d.id,name:d.name,url:d.url,size:d.size,type:d.type,status:d.status,date:d.date}))))}catch(e){}}
+function toast(m){const el=$("#toast");el.textContent=m;el.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove("show"),3200)}
 function fmtSize(n){if(!n||n<=0)return t("unknownSize");const u=["B","KB","MB","GB"];let i=0;while(n>=1024&&i<3){n/=1024;i++}return n.toFixed(i?1:0)+" "+u[i]}
+function fmtEta(sec){if(!isFinite(sec)||sec<0)return"";sec=Math.round(sec);if(sec<60)return sec+"s";const m=Math.floor(sec/60),s=sec%60;if(m<60)return m+"m "+s+"s";return Math.floor(m/60)+"h "+(m%60)+"m"}
 function iconFor(name,type){const s=((name||"")+" "+(type||"")).toLowerCase();
  if(/mp4|webm|mov|mkv|video/.test(s))return"🎬"; if(/mp3|wav|ogg|audio/.test(s))return"🎵";
  if(/jpg|jpeg|png|gif|webp|image/.test(s))return"🖼️"; if(/pdf/.test(s))return"📕";
  if(/zip|rar|7z|tar|gz/.test(s))return"🗜️"; if(/apk/.test(s))return"📱";
  if(/doc|docx|txt|md/.test(s))return"📄"; if(/xls|csv/.test(s))return"📊"; return"📁"}
 function nameFromUrl(u){try{const p=new URL(u).pathname.split("/").filter(Boolean);return decodeURIComponent(p[p.length-1]||"download")}catch(e){return"download"}}
+function domainOf(u){try{return new URL(u).hostname}catch(e){return""}}
 function validUrl(u){try{const x=new URL(u);return x.protocol==="http:"||x.protocol==="https:"}catch(e){return false}}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function statusLabel(d){return d.status==="failed"?t("failedShort"):t(d.status)}
+function etaText(d){if(d.status!=="downloading"||!d.size||!d.speed)return"";const e=fmtEta((d.size-(d.received||0))/d.speed);return e?" • "+e+" "+t("left"):""}
+function sizeText(d){
+ if(d.status==="downloading"||d.status==="paused")return fmtSize(d.received||0)+(d.size?" "+t("of")+" "+fmtSize(d.size):"");
+ return d.size?fmtSize(d.size):t("unknownSize")}
+function dateText(d){return d.date?new Date(d.date).toLocaleString(lang==="bn"?"bn-BD":"en-GB",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}):""}
 function applyLang(){document.documentElement.lang=lang;$("#langBtn").textContent=lang==="bn"?"EN":"বাংলা";
  document.querySelectorAll("[data-i]").forEach(el=>el.textContent=t(el.dataset.i));
- document.querySelectorAll("[data-i-ph]").forEach(el=>el.placeholder=t(el.dataset.iPh));render()}
-function stats(){$("#stTotal").textContent=history.length;
- const ts=history.reduce((a,h)=>a+(h.size||0),0);$("#stSize").textContent=ts?fmtSize(ts):"0 B";
- $("#stQueue").textContent=queue.filter(q=>q.status!=="done").length}
-function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+ document.querySelectorAll("[data-i-ph]").forEach(el=>el.placeholder=t(el.dataset.iPh));render();updateShelf()}
+function stats(){$("#stTotal").textContent=downloads.length;
+ const ts=downloads.filter(d=>d.status==="completed").reduce((a,d)=>a+(d.size||0),0);
+ $("#stSize").textContent=ts?fmtSize(ts):"0 B";
+ $("#stQueue").textContent=downloads.filter(d=>ACTIVE.includes(d.status)).length}
+function counts(){return{all:downloads.length,active:downloads.filter(d=>ACTIVE.includes(d.status)).length,
+ completed:downloads.filter(d=>d.status==="completed").length,
+ failed:downloads.filter(d=>d.status==="failed"||d.status==="cancelled").length}}
+function matchesFilter(d){if(filter==="all")return true;if(filter==="active")return ACTIVE.includes(d.status);
+ if(filter==="completed")return d.status==="completed";return d.status==="failed"||d.status==="cancelled"}
+function actionsHtml(d){
+ const b=(act,label,cls)=>`<button class="${cls||"ghost"} small" data-act="${act}" data-id="${d.id}">${esc(label)}</button>`;
+ if(d.status==="waiting"||d.status==="checking")return b("start",t("start"),"primary")+b("cancel",t("cancel"));
+ if(d.status==="downloading")return b("pause",t("pause"))+b("cancel",t("cancel"));
+ if(d.status==="paused")return b("start",t("resume"),"primary")+b("cancel",t("cancel"));
+ if(d.status==="failed")return b("retry",t("retry"),"primary")+b("open",t("open"))+b("remove",t("remove"));
+ if(d.status==="cancelled")return b("retry",t("retry"),"primary")+b("remove",t("remove"));
+ return b("again",t("again"),"primary")+b("open",t("open"))+b("remove",t("remove"))}
+function rowHtml(d){
+ const showBar=ACTIVE.includes(d.status);
+ const fillCls=d.status==="paused"?"fill pausedfill":(d.size?"fill":"fill indet");
+ const speed=d.status==="downloading"&&d.speed?" • "+fmtSize(d.speed)+"/s":"";
+ const pct=showBar&&d.size?" • "+Math.round(d.progress||0)+"%":"";
+ const note=d.status==="paused"?"<br>⏸️ "+esc(t("restartNote")):"";
+ return `<div class="item"><div class="icon">${iconFor(d.name,d.type)}</div>
+ <div class="meta"><div class="name" title="${esc(d.name)}">${esc(d.name)}</div>
+ <div class="url">${esc(domainOf(d.url))} • ${esc(d.url)}</div>
+ <div class="sub2"><span class="badge ${esc(d.status)}">${esc(statusLabel(d))}</span> ${esc(sizeText(d))}${esc(pct)}${esc(speed)}${esc(etaText(d))}${d.date?" • "+esc(dateText(d)):""}${note}</div>
+ ${showBar?`<div class="bar"><div class="${fillCls}" style="width:${d.progress||0}%"></div></div>`:""}
+ </div><div class="actions">${actionsHtml(d)}</div></div>`}
 function render(){
- const ql=$("#queueList");
- if(!queue.length){ql.innerHTML='<div class="empty">'+esc(t("queueEmpty"))+"</div>"}
- else ql.innerHTML=queue.map(q=>`<div class="item"><div class="icon">${iconFor(q.name,q.type)}</div>
-  <div class="meta"><div class="name">${esc(q.name)}</div>
-  <div class="url">${esc(q.url)}</div>
-  <div class="sub2"><span class="badge">${esc(t(q.status)||q.status)}</span> ${q.size?esc(fmtSize(q.size)):""} ${q.speed?"• "+esc(fmtSize(q.speed))+"/s":""} ${q.progress?("• "+Math.round(q.progress)+"%"):""}</div>
-  <div class="bar"><div class="fill" style="width:${q.progress||0}%"></div></div></div>
-  <div class="actions">
-  ${q.status==="waiting"||q.status==="paused"?`<button class="primary small" data-act="start" data-id="${q.id}">${esc(q.status==="paused"?t("resume"):t("start"))}</button>`:""}
-  ${q.status==="downloading"?`<button class="ghost small" data-act="pause" data-id="${q.id}">${esc(t("pause"))}</button>`:""}
-  ${q.status==="failed"?`<button class="primary small" data-act="open" data-id="${q.id}">${esc(t("open"))}</button>`:""}
-  <button class="ghost small" data-act="cancel" data-id="${q.id}">${esc(t("cancel"))}</button>
-  </div></div>`).join("");
+ const c=counts();
+ document.querySelectorAll("[data-count]").forEach(el=>el.textContent=c[el.dataset.count]?"("+c[el.dataset.count]+")":"");
+ document.querySelectorAll("#chips .chip").forEach(el=>el.classList.toggle("on",el.dataset.filter===filter));
  const term=($("#searchInput").value||"").toLowerCase();
- const list=history.filter(h=>!term||(h.name+" "+h.url).toLowerCase().includes(term));
- $("#histList").innerHTML=list.length?list.map(h=>`<div class="item"><div class="icon">${iconFor(h.name,h.type)}</div>
-  <div class="meta"><div class="name">${esc(h.name)}</div><div class="url">${esc(h.url)}</div>
-  <div class="sub2">${esc(new Date(h.date).toLocaleString())} ${h.size?"• "+esc(fmtSize(h.size)):""}</div></div>
-  <div class="actions"><button class="primary small" data-hact="again" data-id="${h.id}">${esc(t("again"))}</button>
-  <button class="ghost small" data-hact="del" data-id="${h.id}">${esc(t("del"))}</button></div></div>`).join("")
-  :'<div class="empty">'+esc(history.length?t("noResult"):t("histEmpty"))+"</div>";
+ const list=downloads.filter(d=>matchesFilter(d)&&(!term||(d.name+" "+d.url+" "+domainOf(d.url)).toLowerCase().includes(term)));
+ $("#dlList").innerHTML=list.length?list.map(rowHtml).join("")
+  :'<div class="empty">'+esc(downloads.length?t("noResult"):t("empty"))+"</div>";
  stats();
 }
-async function probe(q){q.status="checking";render();
- try{const r=await fetch(q.url,{method:"HEAD"});if(r.ok){
-   const len=+r.headers.get("content-length")||0; if(len)q.size=len;
-   q.type=r.headers.get("content-type")||q.type;
+let renderQueued=false;
+function scheduleRender(){if(renderQueued)return;renderQueued=true;setTimeout(()=>{renderQueued=false;render();updateShelf()},250)}
+/* ---- Chrome-like bottom shelf ---- */
+let shelfItem=null,shelfTimer=null;
+function showShelf(d){shelfItem=d;clearTimeout(shelfTimer);updateShelf();
+ $("#shelf").classList.add("show");
+ if(TERMINAL.includes(d.status))shelfTimer=setTimeout(hideShelf,10000)}
+function hideShelf(){$("#shelf").classList.remove("show");clearTimeout(shelfTimer)}
+function updateShelf(){const d=shelfItem;if(!d)return;
+ $("#shelfIcon").textContent=iconFor(d.name,d.type);
+ $("#shelfName").textContent=d.name;
+ const speed=d.status==="downloading"&&d.speed?" • "+fmtSize(d.speed)+"/s":"";
+ const pct=d.size&&ACTIVE.includes(d.status)?" • "+Math.round(d.progress||0)+"%":"";
+ $("#shelfSub").textContent=statusLabel(d)+" • "+sizeText(d)+pct+speed+etaText(d)+(d.status==="paused"?" • "+t("restartNote"):"");
+ const wrap=$("#shelfBarWrap"),fill=$("#shelfFill");
+ wrap.style.display=ACTIVE.includes(d.status)?"block":"none";
+ fill.className=d.status==="paused"?"fill pausedfill":(d.size?"fill":"fill indet");
+ fill.style.width=(d.progress||0)+"%"}
+$("#shelfClose").onclick=e=>{e.stopPropagation();hideShelf()};
+$("#shelfIn").onclick=()=>{const p=$("#downloadsPanel");p.scrollIntoView({behavior:"smooth",block:"start"});
+ p.classList.add("flash");setTimeout(()=>p.classList.remove("flash"),1400)};
+/* ---- download engine (direct link only, fetch + AbortController) ---- */
+async function probe(d){if(d.status!=="waiting")return;d.status="checking";render();
+ try{const r=await fetch(d.url,{method:"HEAD"});if(r.ok){
+   const len=+r.headers.get("content-length")||0;if(len)d.size=len;
+   d.type=r.headers.get("content-type")||d.type;
    const cd=r.headers.get("content-disposition")||"";const m=cd.match(/filename\*?=(?:UTF-8'')?"?([^";]+)/i);
-   if(m)q.name=decodeURIComponent(m[1]);
- }}catch(e){/* CORS or offline: keep URL-derived info, download will fallback */}
- if(q.status==="checking")q.status="waiting";render()}
-function addToQueue(url){if(!validUrl(url)){toast(t("invalid"));return}
- const q={id:Date.now()+Math.random(),url,name:nameFromUrl(url),size:0,type:"",status:"waiting",progress:0,speed:0,controller:null};
- queue.unshift(q);render();toast(t("added"));probe(q)}
-async function startDownload(q){
- q.controller=new AbortController();q.status="downloading";q.progress=0;q.speed=0;render();
- const started=Date.now();let received=0;
+   if(m)d.name=decodeURIComponent(m[1]);
+ }}catch(e){/* CORS or offline: keep URL-derived info; download falls back to open-link */}
+ if(d.status==="checking")d.status="waiting";render()}
+function addToQueue(url){if(!validUrl(url)){toast(t("invalid"));return null}
+ const d={id:Date.now()+Math.random(),url,name:nameFromUrl(url),size:0,type:"",status:"waiting",progress:0,received:0,speed:0,date:Date.now(),controller:null};
+ downloads.unshift(d);render();toast(t("added"));probe(d);return d}
+async function startDownload(d){
+ if(d.status==="downloading")return;
+ d.controller=new AbortController();d.status="downloading";d.progress=0;d.received=0;d.speed=0;d.date=Date.now();
+ d._pause=false;d._cancel=false;render();showShelf(d);
+ const started=Date.now();let lastT=started,lastBytes=0;
  try{
-  const res=await fetch(q.url,{signal:q.controller.signal});
+  const res=await fetch(d.url,{signal:d.controller.signal});
   if(!res.ok)throw new Error("HTTP "+res.status);
-  const total=+res.headers.get("content-length")||q.size||0; if(total)q.size=total;
-  q.type=res.headers.get("content-type")||q.type;
+  const total=+res.headers.get("content-length")||d.size||0;if(total)d.size=total;
+  d.type=res.headers.get("content-type")||d.type;
   let blob;
   if(res.body&&res.body.getReader){const reader=res.body.getReader();const chunks=[];
-   while(true){const{done,value}=await reader.read();if(done)break;chunks.push(value);received+=value.length;
-    const sec=(Date.now()-started)/1000; if(sec>0)q.speed=received/sec;
-    q.progress=total?Math.min(100,received/total*100):Math.min(95,q.progress+2);render()}
-   blob=new Blob(chunks,{type:q.type||"application/octet-stream"});
-  }else{blob=await res.blob();received=blob.size}
-  q.progress=100;q.status="done";q.size=received||q.size;render();
-  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=q.name||"download";
+   while(true){const{done,value}=await reader.read();if(done)break;chunks.push(value);d.received+=value.length;
+    const now=Date.now();
+    if(now-lastT>=400){const inst=(d.received-lastBytes)/((now-lastT)/1000);
+     d.speed=d.speed?d.speed*0.6+inst*0.4:inst;lastT=now;lastBytes=d.received}
+    d.progress=d.size?Math.min(100,d.received/d.size*100):0;scheduleRender()}
+   blob=new Blob(chunks,{type:d.type||"application/octet-stream"});
+  }else{blob=await res.blob();d.received=blob.size}
+  d.progress=100;d.status="completed";d.size=d.received||d.size;d.speed=0;d.date=Date.now();
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=d.name||"download";
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-  history.unshift({id:Date.now()+Math.random(),name:q.name,url:q.url,size:q.size,type:q.type,date:Date.now()});
-  saveHist();toast(t("done"));render();
+  saveHist();render();showShelf(d);toast(t("done"));
  }catch(e){
-  if(e&&e.name==="AbortError"){q.status=q.paused?"paused":"waiting";q.paused=false;toast(t(q.status==="paused"?"paused":"cancelled"))}
-  else{q.status="failed";toast(t("failed"))}
-  render();
+  d.speed=0;d.date=Date.now();
+  if(e&&e.name==="AbortError"&&d._pause){d.status="paused";render();showShelf(d);toast(t("paused")+" — "+t("restartNote"))}
+  else if(e&&e.name==="AbortError"){d.status="cancelled";saveHist();render();showShelf(d);toast(t("cancelled"))}
+  else{d.status="failed";saveHist();render();showShelf(d);toast(t("failed"))}
  }
 }
-$("#addBtn").onclick=()=>{const v=$("#urlInput").value.trim();addToQueue(v);if(validUrl(v))$("#urlInput").value=""};
+function cancelDownload(d){
+ if(d.status==="downloading"){d._cancel=true;if(d.controller)d.controller.abort()}
+ else{d.status="cancelled";d.speed=0;d.date=Date.now();saveHist();render();showShelf(d);toast(t("cancelled"))}}
+$("#addBtn").onclick=()=>{const v=$("#urlInput").value.trim();if(addToQueue(v))$("#urlInput").value=""};
 $("#urlInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("#addBtn").click()});
 $("#pasteBtn").onclick=async()=>{try{$("#urlInput").value=await navigator.clipboard.readText()}catch(e){toast(t("pasteFail"))}};
-$("#queueList").onclick=e=>{const b=e.target.closest("button");if(!b)return;
- const q=queue.find(x=>String(x.id)===b.dataset.id);if(!q)return;
- if(b.dataset.act==="start")startDownload(q);
- if(b.dataset.act==="pause"){q.paused=true;if(q.controller)q.controller.abort()}
- if(b.dataset.act==="open")window.open(q.url,"_blank","noopener");
- if(b.dataset.act==="cancel"){if(q.controller)q.controller.abort();queue=queue.filter(x=>x!==q);render()}};
-$("#histList").onclick=e=>{const b=e.target.closest("button");if(!b)return;
- const h=history.find(x=>String(x.id)===b.dataset.id);if(!h)return;
- if(b.dataset.hact==="again")addToQueue(h.url);
- if(b.dataset.hact==="del"){history=history.filter(x=>x!==h);saveHist();render()}};
+$("#dlList").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+ const d=downloads.find(x=>String(x.id)===b.dataset.id);if(!d)return;
+ const act=b.dataset.act;
+ if(act==="start")startDownload(d);
+ if(act==="retry"){d.progress=0;d.received=0;startDownload(d)}
+ if(act==="pause"){d._pause=true;if(d.controller)d.controller.abort()}
+ if(act==="cancel")cancelDownload(d);
+ if(act==="open")window.open(d.url,"_blank","noopener");
+ if(act==="again"){const n=addToQueue(d.url);if(n)setTimeout(()=>startDownload(n),50)}
+ if(act==="remove"){downloads=downloads.filter(x=>x!==d);if(shelfItem===d)hideShelf();saveHist();render()}};
+$("#chips").onclick=e=>{const b=e.target.closest("[data-filter]");if(!b)return;filter=b.dataset.filter;render()};
 $("#searchInput").oninput=render;
-$("#clearBtn").onclick=()=>{if(confirm(t("confirmClear"))){history=[];saveHist();render();toast(t("cleared"))}};
+$("#clearBtn").onclick=()=>{if(!downloads.some(d=>TERMINAL.includes(d.status))){toast(t("nothingClear"));return}
+ if(confirm(t("confirmClear"))){downloads=downloads.filter(d=>ACTIVE.includes(d.status));
+  if(shelfItem&&TERMINAL.includes(shelfItem.status))hideShelf();saveHist();render();toast(t("cleared"))}};
 $("#langBtn").onclick=()=>{lang=lang==="bn"?"en":"bn";localStorage.setItem("sdc_lang",lang);applyLang()};
 applyLang();
 </script>
